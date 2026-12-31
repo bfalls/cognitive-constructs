@@ -119,7 +119,7 @@ The [architecture](ARCHITECTURE.md#candidate-architecture) assigns responsibilit
 
 ### Storage tradeoffs
 
-Typed logical records allow reference and role checks but need explicit version handling. A single JSON fixture could make a small snapshot readable. JSONL could replay ordered batches if batch boundaries and duplicate handling are explicit. Neither supplies identity or temporal semantics. An in-memory graph of references makes alternate paths easy to inspect but needs cycle bounds and replay after loss. SQLite could later provide atomic persistence if restart or history tests warrant it, at the cost of mapping references and maintaining indexes. Compare reconstructed judgments and traces across representations before optimizing. All options remain provisional.
+The [adapter contract](STORAGE-ARCHITECTURE.md#storage-boundary-and-equivalence) uses full in-memory rebuilding as the comparison baseline. A proposed SQLite adapter could test atomic restart and replay. Readable JSON fixtures and ordered JSONL batches require explicit identity, boundaries and temporal interpretation. Preserve alternative grounded paths and check cycle withdrawal after reload. The current inspection budget still excludes snapshot copying and validation.
 
 ## Time in knowledge representation
 

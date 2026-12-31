@@ -9,13 +9,15 @@ Working conceptual architecture. [D-003](DECISIONS.md#d-003--automated-learning-
 1. Maintain the tested kernel as the finite reference throughout.
 2. Define the [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md) and choose a scoped scientific vocabulary and semantic boundary.
 3. Implement Bronze acquisition and Silver compilation under [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). Require pinned sources and traceable, replayable mappings.
-4. Establish persistent Gold storage and bounded retrieval after verifying the compiled records. Compare reuse with full rebuilding.
+4. Evaluate [persistent Gold storage and bounded retrieval](STORAGE-ARCHITECTURE.md) after verifying compiled records. Require semantic agreement with the reference.
 5. Integrate and evaluate scientific reasoning against controlled counterexamples, including dependency changes and incomplete searches.
 6. Develop [active acquisition and task reasoning](ACTIVE-KNOWLEDGE-ACQUISITION.md) on those evidence and revision contracts. Evaluate retention and plan verification before relying on them.
 7. Develop natural language interaction grounded in explicit tasks, judgments and explanations. Structured inputs can support earlier tests.
 8. Progress toward reliable autonomous software engineering with independent evaluation of changes, prerequisites and transfer. Earlier [E-006](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain) trials can use restricted interfaces.
 
 The kernel can call on a scoped working set supplied by its caller. The scientific baseline, acquired memory and personal views have separate admission and visibility rules. The proposed components above the kernel coordinate requests and checks. An optional teacher can supply instruction. Inference and task evaluation must operate without a runtime LLM.
+
+The owner’s longer-term aim is collaborative maintenance of one shared body of knowledge. The [publication proposal](STORAGE-ARCHITECTURE.md#collaborative-revision-and-release) separates review and publication from distributed reasoning. The [task workspace](ACTIVE-KNOWLEDGE-ACQUISITION.md) retains its own scope.
 
 ## Truth seeking in the learning cycle
 

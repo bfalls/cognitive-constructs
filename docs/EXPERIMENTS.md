@@ -149,6 +149,10 @@ Proposed structured checks within the above IDs. Inspect judgment, stated uncert
 - Independence: core reasoning continues without an LLM or network service.
 - Learning efficiency: measure observations and interventions required to acquire a concept.
 
+## Future storage comparison
+
+**Unrun, separate from E-007.** After validating the bounded ingestion cases, compare persistent replay and distributed snapshot readers with the in-memory controls using the [storage evaluation protocol](STORAGE-ARCHITECTURE.md#proposed-evaluation). Use E-003 late dependency discovery and E-001 historical score correction to challenge explanation reuse. A missing opposing route disqualifies a completed result regardless of latency. The engineering targets have no measured pass status.
+
 ## Execution records
 
 ### 2026-12-31 run 1 — E-001, E-003 and E-005

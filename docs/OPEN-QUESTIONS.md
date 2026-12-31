@@ -151,6 +151,10 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 
 **Open.** How can the [task controller](ACTIVE-KNOWLEDGE-ACQUISITION.md) recognize an unknown prerequisite, safely interpret a manual, identify missing stages in demonstrations and select an independent falsification test? What evidence justifies generalizing a procedure across versions? When must cost, privacy or risk end the search or prevent retention?
 
+## Q-014 — Shared publication and scalable reads
+
+**Open.** Under the [storage proposal](STORAGE-ARCHITECTURE.md), which index can certify opposing coverage after a newly discovered origin link? What freshness and rollback rules should govern disconnected readers after a critical correction? How should expert review, public challenges and disclosure restrictions interact? Which measured workload would justify moving beyond local persistence, and which percentile should govern each target?
+
 ## Stage 3 contract boundaries
 
 The [Stage 3 draft](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) proposes full rebuilding, finite instants and frozen opposition checks. Does blocking a clean deduction because of an opposing route through a disputed premise cause excessive suspension? Can incremental evaluation reproduce all exclusions, alternatives and pending states?
