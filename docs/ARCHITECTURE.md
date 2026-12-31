@@ -233,4 +233,4 @@ The long-term architecture should not require an LLM to perform inference or pro
 | Environment | Provide observations, actions, simulations, and experimental feedback. |
 | Language interface | Map language to semantic representations and semantic results back to language. |
 
-No programming language, graph database, inference formalism, or implementation technology has been selected. A graph is a candidate representation, not necessarily a complete solution for every kind of knowledge.
+The [first executable slice](COGNITIVE-KERNEL.md#first-executable-slice) uses standard-library Python and finite ground rules for bounded experiments. Production storage and verification remain open. A graph is a candidate representation, not necessarily a complete solution for every kind of knowledge.

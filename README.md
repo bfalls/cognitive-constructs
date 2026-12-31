@@ -10,10 +10,10 @@ This repository, `bfalls/cognitive-constructs`, is the single authoritative sour
 | --- | --- |
 | [Vision](docs/VISION.md) | Goals, developmental motivation, prior work, and references. |
 | [Architecture](docs/ARCHITECTURE.md) | Components, terminology, grounding, learning, and values proposal. |
-| [Axioms](docs/AXIOMS.md) | Five draft principles for truth, evidence, and belief revision, with their discussion history. |
-| [Cognitive kernel](docs/COGNITIVE-KERNEL.md) | Candidate primitives and the proposed minimal kernel. |
+| [Axioms](docs/AXIOMS.md) | Accepted A-000 and five draft principles for truth, evidence, and belief revision, with their discussion history. |
+| [Cognitive kernel](docs/COGNITIVE-KERNEL.md) | Candidate primitives and the first executable kernel. |
 | [Decisions](docs/DECISIONS.md) | Accepted decisions and supersession history. |
-| [Experiments](docs/EXPERIMENTS.md) | Experiment proposals, candidate domains, evaluation criteria, and future run records. |
+| [Experiments](docs/EXPERIMENTS.md) | Experiment proposals, candidate domains, evaluation criteria, and run records. |
 | [Open questions](docs/OPEN-QUESTIONS.md) | Unresolved scientific, philosophical, and technical issues. |
 | [Status](docs/STATUS.md) | Current state and next research steps. |
 | [Agent instructions](AGENTS.md) | Discussion handoffs, evidence discipline, and repository working rules. |
@@ -22,4 +22,36 @@ This repository, `bfalls/cognitive-constructs`, is the single authoritative sour
 
 Read [status](docs/STATUS.md) before choosing the next task and [agent instructions](AGENTS.md) before editing. Research content remains exploratory; the adopted documentation decisions do not adopt the draft axioms or implementation choices.
 
-The reserved [src](src/), [tests](tests/), and [experiments](experiments/) directories contain only placeholders. See [experiment plans](docs/EXPERIMENTS.md) before conducting work. Existing [MIT licensing](LICENSE) and `.gitattributes` are retained.
+## Try your own evidence
+
+From the repository root run `python3 -B -m experiments.console` with Python 3.11+. This local evaluation tool starts empty. Type `help` for commands. Inputs and history live in memory until you quit.
+
+Enter these lines one at a time, substituting your own temperatures.
+
+```text
+probe A -2.0
+probe B 3.0
+why below 1
+why alert 1
+evidence
+withdraw 2 failed calibration
+why alert 1
+back
+why alert 1
+latest
+restore 2
+```
+
+A and B measure the same sample at instant 1 by default. Each reading spans ±0.1 °C. Try `probe A -0.1 2` at a new instant, then `why below 2` to see what happens when the range touches zero. A conflict means both sides have support. An unknown alert means the rules give no settled answer either way.
+
+For scores, enter `score 16:05 21 17`, then `why lead 16:05`. Enter a different score at the same time to challenge it. The advantage cycle applies at 14:00 and the lead-loss rule compares 14:00 with 14:30. Score reports apply only at the reported time.
+
+Each new report adds evidence. Use `evidence` for report IDs, `withdraw ID` to exclude an old reading and `restore ID` to reinstate it. Use `show` for question numbers and `why NUMBER` for the rules and evidence. Browse with `history`, `go 2`, `back` and `forward`. Return with `latest` before editing. Type `quit` to end the session.
+
+For an optional replay, run `python3 -B -m experiments.console < experiments/sample.txt`. Edit the [sample script](experiments/sample.txt) or paste its commands into a fresh session. If you change the sequence, check report IDs before withdrawing.
+
+## Run the bounded kernel experiments
+
+From the repository root with Python 3.11+ run `python3 -B -m unittest discover -s tests -v`. Only the standard library is required. [Kernel](src/kernel.py) contains the generic in-memory evaluator. [Fixtures](experiments/fixtures.py) supply score and probe rules. [Tests](tests/test_kernel.py) supply controls and external expectations. [Results](docs/EXPERIMENTS.md#execution-records) describe the limits of these cases.
+
+[Experiments](experiments/) contains the local console, shared fixtures and sample. See [experiment plans](docs/EXPERIMENTS.md) before conducting work. Existing [MIT licensing](LICENSE) and `.gitattributes` are retained.

@@ -1,6 +1,22 @@
 # Cognitive kernel
 
-Conceptual proposal, not an implementation or a finalized specification. The [axioms](AXIOMS.md) and [architecture](ARCHITECTURE.md) supply related draft constraints. No language, inference formalism, database, or verification technology is selected.
+The [axioms](AXIOMS.md) and [architecture](ARCHITECTURE.md) constrain this provisional design.
+
+## First executable slice
+
+Use Python 3.11+ standard library for this experiment. Frozen typed dataclasses, structural equality and unittest make it quick to inspect and change contracts without build dependencies. Explicit ordered rounds and immutable snapshots allow comparison with a future finite formal model. Python relies on runtime checks and full scans limit scale. Go offers static types and faster compiled execution with more work to isolate mutable slices. Rust offers stronger ownership checks at higher initial development cost. Reconsider after measuring larger cases. No proof or production storage choice follows from this trial.
+
+### Executable scope
+
+[Kernel](../src/kernel.py) uses one in-memory view per interpretation, clock and holder. A concept ID pins a predicate signature and permitted subject IDs inside that view. Roles fix argument order and units. Instants are exact integers and missing time means explicitly timeless here. Supply finite ground instances with guards on integer slots. Bind domain conversions and cross-time mappings before admission. The [score and probe fixtures](../experiments/fixtures.py) provide these rules, including comparison ranges in tenths of a degree. Arbitrary patterns, learned rule authorization, uncertain interval expansion and automatic identity resolution remain future work.
+
+Create a Kernel with trusted Policy settings. Submit Evidence and Audit batches via revise with actor, expected tick and reason. Tick zero is the empty store. Each accepted event adds a snapshot, also on identical resubmission, with IDs deduplicated. The first snapshot containing a record fixes its recording tick. Evaluate returns A, R, C or U relative to the signed query or an incomplete answer. Read the returned snapshot’s trace from the target and opposite through support, warrants, premise references and evidence bundles. Select paths descending in depth to see finite witnesses. Compare adjacent history snapshots for changes. The full snapshot covers one authorized view. Returned dictionaries are detached copies.
+
+The steward configures L0 rules and source permissions and can import attributed reports. The checker issues targeted audits, including reversals. Other actors submit as themselves or under explicit delegation. Caller authentication, signed checks, origin verification and calibration judgments are trusted inputs. L1 requires pairs of independent direct origins, L2 and private L3 require one. These thresholds cover roots. Rule authorization must separately justify any derived use. Each relay has its own report ID. To withdraw a reading across copies the checker must enumerate each affected ID. Later copies require fresh review. A retry after inspection exhaustion must preserve actor, batch and settings except for a steward budget change. The work counter covers closure inspections only. Grounding, evidence combinations and snapshot copies have separate unbounded costs.
+
+A-000 is exercised through explicit uncertainty, evidence checks, discrepancy prompts and revisable explanations. Prompts are supplied per predicate. Investigation, interpreting reports and obtaining corrections still require an external caller. The [runs](EXPERIMENTS.md#execution-records) evaluate bounded contracts.
+
+The [evaluation console](../README.md#try-your-own-evidence) starts with no observations. It supplies comparisons for each new score or reading and an alert rule per sample instant. It simulates trusted imports and checker actions locally. User-entered reasons stand in for external audits. Python is for evaluation only. Production technology will be evaluated separately.
 
 ## Provably correct cognitive constructs
 
@@ -135,7 +151,7 @@ Creativity may emerge from existing mechanisms, but the required representations
 
 ## Evidence evaluation and protected revision contracts
 
-[D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) establishes requirements for automated learning, differentiated evaluation/protection, and knowledge integrity. The following operational contract requirements are elaborated above and remain untested; they do not select representations, schemas, or implementation technologies.
+[D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) establishes requirements for automated learning, differentiated evaluation/protection, and knowledge integrity. The following operational contract requirements are elaborated above and are partially exercised by the fixtures; they do not select representations, schemas, or implementation technologies.
 
 - Keep a reported assertion, admitted evidence, provisional acceptance, and a validated task result distinguishable. Evaluate under [EP-001–EP-005](AXIOMS.md#provisional-evidence-acceptance-policies), recording the applied policy and its assumptions so acceptance can be explained and reevaluated.
 - Retain relevant category memberships, source and domain context, personal/conversation scope, protection assignment, independent and shared support, and [temporal conditions](#time-in-knowledge-representation). Missing classification or reliability is not permission to invent it.

@@ -1,16 +1,16 @@
 # Experiments
 
-Experiment register for [Cognitive Constructs](../README.md). All experiments below are proposals; E-006 is a provisional candidate domain added to the original five. None has a documented execution, result, or conclusion. Read prior run records before planning work and preserve negative findings. See [architecture](ARCHITECTURE.md) and [open questions](OPEN-QUESTIONS.md).
+Experiment register for [Cognitive Constructs](../README.md). See [execution records](#execution-records) for the tested subsets. Read prior run records before planning work and preserve negative findings. See [architecture](ARCHITECTURE.md) and [open questions](OPEN-QUESTIONS.md).
 
 ## Register
 
 | ID | Experiment | Status | Results and conclusions |
 | --- | --- | --- | --- |
-| E-001 | Minimal cognitive kernel | Proposed | Not run; none recorded. |
+| E-001 | Minimal cognitive kernel | Bounded run | Score correction and cycle withdrawal reproduced. |
 | E-002 | Discover an ordered dimension | Proposed | Not run; none recorded. |
-| E-003 | Contradictory testimony | Proposed | Not run; none recorded. |
+| E-003 | Contradictory testimony | Bounded run | Probe conflict contained. Concealed dependence defeated the threshold. |
 | E-004 | Concept composition and causal learning | Proposed | Not run; none recorded. |
-| E-005 | LLM-assisted acquisition | Proposed | Not run; none recorded. |
+| E-005 | LLM-assisted acquisition | Bounded run | Structured lesson corrected and reused offline. |
 | E-006 | Software engineering as a learning domain | Provisional proposal | Not run; none recorded. |
 
 ## Initial proof-of-concept experiments
@@ -23,7 +23,7 @@ Implement a small candidate set of operations and specify their input/output sem
 
 #### E-001 temporal reasoning scenarios
 
-**Status: Proposed tests within E-001; none has been run.** Use the [kernel time distinctions](COGNITIVE-KERNEL.md#time-in-knowledge-representation) to specify fixture inputs, query target and evaluation times, known validity bounds, and expected judgments before execution. These scenarios do not add an experiment or an axiom.
+**Status: Broader E-001 proposals. The Stage 3 game tests a subset.** Use the [kernel time distinctions](COGNITIVE-KERNEL.md#time-in-knowledge-representation) to specify fixture inputs, query target and evaluation times, known validity bounds, and expected judgments before execution. These scenarios do not add an experiment or an axiom.
 
 A fictional football fixture can specify a score of 1–0 at match minute 10, 1–1 at minute 20, and 2–1 at minute 30. Keep the evaluator's complete event history separate from the reports supplied to the learner. Point observations do not by themselves disclose intervening transitions or current validity. Declare any complete transition history, interval evidence, persistence rule, or trusted correction separately; do not embed those answers in the observation interface.
 
@@ -59,7 +59,7 @@ Compare a learner receiving candidate assertions from an LLM with a learner rece
 
 ## Trust and continuous-learning test coverage
 
-**Status: Unexecuted proposed extensions to E-001, E-003, and E-005; no new experiment ID or passing result.** Use explicit fixtures for eligibility policies, source/domain scope, category assignments, protection levels, and expected outcomes. Do not assume that the draft mechanisms already work. Preserve the existing E-001 temporal scenarios and test validity and personal scope alongside acceptance.
+**Status: Broader proposed extensions to E-001, E-003, and E-005; no new experiment ID or passing result.** Use explicit fixtures for eligibility policies, source/domain scope, category assignments, protection levels, and expected outcomes. Do not assume that the draft mechanisms already work. Preserve the existing E-001 temporal scenarios and test validity and personal scope alongside acceptance.
 
 | Experiment | Proposed coverage and expected behavior to specify |
 | --- | --- |
@@ -75,7 +75,7 @@ Measure acceptance errors, detected and missed conflicts, explanation completene
 
 ## Stage 2 contract checks
 
-Proposed assertions for the [kernel contracts](COGNITIVE-KERNEL.md#stage-2-representation-and-contracts). No runs. Pin scope, authority, definitions, source eligibility, work limits and ordered snapshots. Declare one eligible direct reading sufficient in the simple cases and suspend on unresolved material conflict. These are fixture assumptions.
+Proposed assertions for the [kernel contracts](COGNITIVE-KERNEL.md#stage-2-representation-and-contracts). Partial coverage in Stage 3. Pin scope, authority, definitions, source eligibility, work limits and ordered snapshots. Declare one eligible direct reading sufficient in the simple cases and suspend on unresolved material conflict. These are fixture assumptions.
 
 | Case | Input and expected observation |
 | --- | --- |
@@ -89,7 +89,7 @@ The bounded cases below supply reference policies and trace expectations. Hidden
 
 ## Stage 3 fixtures
 
-**Proposed, never run.** Test whether the [reference algorithm](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) reproduces every listed judgment and dependency after revision. Keep the evaluator’s world histories, correctness labels, held-out tasks and expected traces outside learner state. Send only the named reports, checks, rules and queries as scheduled. Domain comparisons and mappings are supplied knowledge.
+**Bounded executions recorded below.** Test whether the [reference algorithm](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) reproduces every listed judgment and dependency after revision. Keep the evaluator’s world histories, correctness labels, held-out tasks and expected traces outside learner state. Send only the named reports, checks, rules and queries as scheduled. Domain comparisons and mappings are supplied knowledge.
 
 Start each independent case empty except for listed rules and policies. Use shared L2 unless specified, exact typed identities, one fixed interpretation per case and no persistence. Event n records and evaluates at tick n after the represented observations, with reports issued at observation unless specified. Each numbered step is one ordered atomic batch. Only listed eligible origins in their specified roles count, one sufficient per sign unless overridden. Ordinary users can submit reports. Only the fixture steward can change L0 settings or activate rules. A scoped signed audit from the designated independent checker disables the named evidential use until reversed. Keep the report. No other withdrawal by assertion.
 
@@ -150,6 +150,39 @@ Proposed structured checks within the above IDs. Inspect judgment, stated uncert
 
 ## Execution records
 
+### 2026-12-31 run 1 — E-001, E-003 and E-005
+
+Pre-run plan. On Python 3.15.2 darwin/arm64 use python3 -B -m unittest discover -s tests -v with the [Stage 3 fixtures](#stage-3-fixtures), empty isolated stores and supplied ground rules. Hypothesis per ID: full rebuilding recovers the corrected score without cyclic support, isolates the probe dispute while allowing audited recovery, and transfers the corrected base offline respectively. Use the listed controls, ordered branches, hidden labels, inspection limits and bounded targets above. Compare complete replay snapshots and check strict witness depth descent. Count the initial wrong score, wrong model prediction, K3 and its wrong first index separately. Challenge independence with falsely distinct origins. Record deviations and failures below.
+
+
+**Run 1 outcome.** 11 of 12 tests passed. E-001 and E-003 passed their assertions. E-005 stopped at step 3 with PermissionError because the checker had no authority to import D in the joint audit batch. Transfer unmeasured in this attempt. The authorization check exposed a missing fixture grant. The original text leaves batch submission separate from source attribution implicit.
+
+### 2026-12-31 run 2 — E-001, E-003 and E-005
+
+Repeat run 1 configuration and targets to check the scoped D delegation, denial of teacher impersonation, actual single-answer patch, immutable input validation and query-domain uniqueness under the same budget. Audit B and each known relay ID together. Preserve the original thresholds. Add rule permutation, self-opposition and exact inspection boundary checks.
+
+**Run 2 outcome.** 15/15 passed including correction, offline transfer, no-audit conflict, answer-only patch and teacher-free control. The hidden-dependence case accepted the coordinated claim. This meets the predicted vulnerability check and fails the goal of resisting concealed coordination. No schedule or scale conclusion follows.
+
+### 2026-12-31 run 3 — E-001, E-003 and E-005
+
+Replicate run 2 with explicit evaluator scoring of the four named erroneous acceptances and subsequent corrections, a fresh offline control, stronger audit and pending-retry checks and separate hash seeds 17 and 91 for ordering. Same machine, command, bounds and targets. Verify the clock and scope constraints and require that a failed revision cannot be silently displaced by a different submission.
+
+**Run 3 observations.** 18/18 tests passed under each seed (0.174 and 0.175 seconds respectively). No observed unauthorized publication, private disclosure or missing grounded witness in the asserted cases. Replay equality covers the two score histories and the main instruction history within each process. Both seeds passed the same assertions. No bytewise cross-process comparison was made.
+
+| ID | Observed behavior | Limits on interpretation |
+| --- | --- | --- |
+| E-001 | The original score was provisionally wrong. Uniqueness exposed conflict, then the audit reversed it. Independent observation sustained the cycle until both seeds were withdrawn. Pressure left rejection and missing coverage intact. | One fictional game and exact instants. Interval expansion and arbitrary transitions untested. |
+| E-003 | Conflict blocked the alert while the game retained its lead. Auditing B and its 1,002 duplicates and relays restored the alert. The false prediction reversed. L1 moved through insufficient, accepted, contested and rejected as evidence changed. | One concealed common feed yielded one spurious acceptance in one adversarial trial. Known dependence is supplied. Checker authority and bath interpretation are simulated. |
+| E-005 | The initial one-based claim and first index were wrong. Execution caused suspension. Definition and audit restored zero-based inference. Offline second index 1 returned 4. Teacher-free control matched and the answer patch left transfer unknown. | Structured lessons, supplied finite lookup and a local Python read. No live teacher comparison, language induction or acquisition-speed measurement. |
+
+The evaluator observed four of four designated false claims initially accepted and all four rejected after revision with their correct alternatives accepted. This count excludes repeated branches, additional descendants and the separate concealed-coordination attack. A policy-compliant answer can be empirically wrong. These results support the stated recovery hypotheses only on the supplied cases. The tests check selected traces, grounding and control outcomes. Exhaustive explanation coverage and formal soundness remain open. The authorization gap in run 1 required an explicit delegation in the fixture. The copy case also exposed an underspecified audit boundary. Pinning one ID leaves other copies active, so the experiment enumerates all known uses. Test future relays under a scoped provenance policy next.
+
+### Reproduction check
+
+Repeat the same three IDs with PYTHONHASHSEED explicitly set to 17 and 91 and the documented discovery command. Confirm 18/18 for both to check the recorded seed instructions independently of the initial invocation.
+
+**Observed.** Both explicit seeds passed 18/18 in 0.162 seconds each.
+
 Before running an experiment, add a dated record under its stable ID covering:
 
 - The hypothesis and a measurable success or failure criterion.
@@ -159,7 +192,7 @@ Before running an experiment, add a dated record under its stable ID covering:
 - Conclusions, limitations, negative findings, and follow-up questions.
 - Links to resulting decisions and the evidence or local artifacts supporting the result.
 
-Preserve each run and its conclusions when later runs change the interpretation. No implementation or run artifacts are currently documented.
+Preserve each run and its conclusions when later runs change the interpretation. The [test suite](../tests/test_kernel.py) is the executable fixture record.
 
 ## Candidate extension to E-003 — Disagreeing probes
 
@@ -180,3 +213,11 @@ Software engineering is a candidate early domain because it offers formal constr
 ## Creativity and transfer evaluation
 
 **Status:** Candidate extensions to E-004 and E-006, not completed experiments. Test composition, analogy, abstraction, and hypothetical alternatives on tasks whose exact solutions were not supplied. Evaluate usefulness and novelty against an explicit prior-knowledge baseline and check the result independently. Measure search cost and failed alternatives as well as successful output. Transfer learned constructs to another bounded domain before claiming a domain-independent capability. See the [kernel creativity hypothesis](COGNITIVE-KERNEL.md#creativity-as-a-capability-to-investigate) and [open evaluation questions](OPEN-QUESTIONS.md#q-010--creativity-and-long-term-capability).
+
+## Console evaluation
+
+**E-001 and E-003, console check, 2026-12-31.** Replicate the bounded score correction and probe dispute from run 3 to test the new interactive adapter. Use the same policies and inspection bound with Python standard library, fresh views and the [sample commands](../experiments/sample.txt). Require accepted → conflicted → rejected lead at 14:00 after correction, disputed below-zero and unknown alert before probe withdrawal, restored alert after withdrawal, and repeatable historical explanations. Also test new input combinations, invalid commands and reversals. Compare against kernel traces and rerun the original suite after sharing fixture definitions. No new empirical labels.
+
+The initial console check passed 22/23 tests. A dispute at user-selected instant 9 gave the expected unknown alert but the explanation omitted the blocked route. The original fixture supplies F1 only at instant 1. The adapter must also supply a separate F1 instance per entered instant to distinguish missing rules from suspended premises. Repeat the same check after this change, including a negative reading alone at instant 9.
+
+**Repeat outcome.** 23/23 passed (18 kernel tests and [five console tests](../tests/test_console.py)). The adapter now instantiates F1 for each entered instant. At instant 9 the negative range triggered the alert, opposing evidence blocked it, withdrawal restored it and reversal reproduced the dispute. The command replay showed the expected score correction and preserved the earlier conflict during inspection. This tests the adapter and its explanations within the fixture policies. It leaves the policy's real-world adequacy open.

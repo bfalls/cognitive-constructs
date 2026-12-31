@@ -1,0 +1,27 @@
+# Try two readings for the same sample.
+probe A -2.0
+probe B 3.0
+why below 1
+why alert 1
+evidence
+withdraw 2 failed calibration
+why alert 1
+back
+why alert 1
+latest
+
+# Replace B with a reading whose uncertainty interval crosses zero.
+probe B 0.0
+why below 1
+
+# Enter your own score reports and a correction.
+score 14:00 14 7
+score 14:30 14 14
+why lost
+score 14:00 7 14
+why lead 14:00
+evidence
+withdraw 5 transcription error
+why lead 14:00
+why lead 14:15
+history

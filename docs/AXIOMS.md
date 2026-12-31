@@ -28,7 +28,7 @@ These are candidate principles from the discussion, not adopted axioms. See [Ope
 
 ### Draft v0.1 — Five candidate axioms
 
-**Status:** Draft for review; not adopted, implemented, or experimentally validated. This expands the four starting points above into five candidate commitments. Minimality and sufficiency have not been demonstrated.
+**Status:** Draft for review; unadopted. [Bounded tests](EXPERIMENTS.md#execution-records) exercise selected consequences. The set remains unvalidated. This expands the four starting points above into five candidate commitments. Minimality and sufficiency have not been demonstrated.
 
 Here, an axiom is a proposed constraint on how the engine represents and evaluates claims. These commitments do not establish an infallible method for discovering truth. A claim's truth concerns whether what it asserts holds under its interpretation and conditions; acceptance is the engine's revisable judgment given available evidence. Acceptance does not make a claim true, and withholding acceptance does not make it false.
 
