@@ -2,6 +2,21 @@
 
 Working conceptual architecture. [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) accepts automated learning, differentiated evaluation and revision protection, and epistemic integrity as directions; component design, the values proposal, and detailed operational mechanisms remain provisional. See [axioms](AXIOMS.md) for truth, evidence, and revision commitments under review, and [cognitive kernel](COGNITIVE-KERNEL.md) for candidate primitives and specification work.
 
+## Development sequence
+
+[D-005](DECISIONS.md#d-005--foundational-world-model-research) establishes the next research priority. These are dependency milestones with no assigned delivery dates.
+
+1. Maintain the tested kernel as the finite reference throughout.
+2. Define the [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md) and choose a scoped scientific vocabulary and semantic boundary.
+3. Implement Bronze acquisition and Silver compilation under [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). Require pinned sources and traceable, replayable mappings.
+4. Establish persistent Gold storage and bounded retrieval after verifying the compiled records. Compare reuse with full rebuilding.
+5. Integrate and evaluate scientific reasoning against controlled counterexamples, including dependency changes and incomplete searches.
+6. Develop [active acquisition and task reasoning](ACTIVE-KNOWLEDGE-ACQUISITION.md) on those evidence and revision contracts. Evaluate retention and plan verification before relying on them.
+7. Develop natural language interaction grounded in explicit tasks, judgments and explanations. Structured inputs can support earlier tests.
+8. Progress toward reliable autonomous software engineering with independent evaluation of changes, prerequisites and transfer. Earlier [E-006](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain) trials can use restricted interfaces.
+
+The kernel can call on a scoped working set supplied by its caller. The scientific baseline, acquired memory and personal views have separate admission and visibility rules. The proposed components above the kernel coordinate requests and checks. An optional teacher can supply instruction. Inference and task evaluation must operate without a runtime LLM.
+
 ## Truth seeking in the learning cycle
 
 [Accepted A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) governs acquisition, reasoning and communication. A proposed response to a failed prediction is to retain the prediction and observation separately, request a discriminating check, then trace corrections through dependent claims under D-003. Explain the evidence, scope and remaining uncertainty even under pressure to agree. A personal report can justify acknowledging an experience while leaving its physical cause open. The [Stage 3 reference](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) evaluates supplied checks. Choosing and obtaining checks autonomously remains open.

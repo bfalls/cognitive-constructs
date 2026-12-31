@@ -28,6 +28,10 @@ The [consensus test](EXPERIMENTS.md#e-003-consensus-independence-test) extends t
 
 Supply the full declared dependencies externally. Two separately named feeds can still share a hidden cause. For a late discovery the checker invalidates the misattributed record and the source submits a new linked ID. Reversing that audit can revive the earlier attribution. The console evaluates the latest view without a pinned tick so pending work stays visible. An incomplete explanation stops before traversing the historical trace.
 
+### Proposed scientific interface
+
+[E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) would compile a finite domain into supplied claims and governed rule instances. Preserve imported release identity, explicit opposition, provenance checks, scope and time mappings outside the current compact records where necessary. Compare indexed answers to complete recomputation with the same visible inputs. The [task controller](ACTIVE-KNOWLEDGE-ACQUISITION.md#responsibilities-above-the-kernel) would supply new evidence through authorized revisions. Incomplete work cannot license an answer from an older snapshot.
+
 ## Provably correct cognitive constructs
 
 A central inspiration is James Martin's book *System Design from Provably Correct Constructs: The Beginnings of True Software Engineering* (Prentice-Hall, ISBN 013881483X). Barnaby remembers owning the edition whose cover depicts a fantastical painting, as shown in the photograph shared during the original discussion.

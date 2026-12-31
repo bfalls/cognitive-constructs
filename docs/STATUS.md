@@ -10,16 +10,19 @@
 - **Evaluation:** [Interactive score and probe console](../README.md#try-your-own-evidence) accepts observations and simulated audits. Python is for evaluation only. Production technology remains open.
 - **Experiments:** [E-001, E-003 and E-005](EXPERIMENTS.md#execution-records) exercised in bounded form. The original 18 tests passed under two hash seeds. See the [console check](EXPERIMENTS.md#console-evaluation) for adapter coverage. Concealed shared origins defeated corroboration. E-002 and E-004 remain proposed and E-006 is a candidate.
 - **Policy design:** EP-001–EP-005, the initial knowledge categories, L0–L3 levels, reliability mechanisms, and learning-cycle details are provisional with limited fixture coverage. Temporal reasoning requirements are retained.
-- **Open questions:** Q-001 has an accepted foundation and open operational questions. Q-002 through Q-011 and the general research questions remain open.
+- **Open questions:** Q-001 has an accepted foundation and open operational questions. Q-002 through Q-013 and the general research questions remain open.
 - **Stress evaluation:** [56 revisions and 30 passing tests](EXPERIMENTS.md#e-001-and-e-003-stress-evaluation). Declared single-parent copies now follow upstream eligibility. The inspection limit also covers records, bundles and grounding. Concealed coordination still defeated corroboration.
 
 - **Consensus evaluation:** [E-003](EXPERIMENTS.md#e-003-consensus-independence-test) retained qualifying conflict through 10,000 repetitions. Declared shared upstream inputs now exclude overlapping L1 pairs. The console distinguishes pending work from settled historical answers. Expanded suite passed 38/38.
+- **Research direction:** [D-005](DECISIONS.md#d-005--foundational-world-model-research) prioritizes the [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md). The pipeline and [active acquisition](ACTIVE-KNOWLEDGE-ACQUISITION.md) remain proposed. E-007 is unrun. No production stack selected.
 
 ## Next action
 
-Investigate [late corrections](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) where a shared upstream dependency is discovered after relaying. Test reversal of an obsolete independence declaration and measure provenance set costs before increasing the domain size.
+Prepare [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). Inspect BFO and RO releases, resolve license and import compatibility, then specify a reproducible Bronze manifest and a Silver mapping for about 100 concepts. Freeze independent expectations and limits before execution. Preserve the kernel regression baseline. See the [development sequence](ARCHITECTURE.md#development-sequence).
 
-## Proposed milestone
+The previous [late correction investigation](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) remains open alongside this work. Retain the obsolete declaration reversal test and snapshot cost measurements as scaling prerequisites.
+
+## Longer-term proposed milestone
 
 Investigate a self-learning software engineering system over a domain-independent kernel, subject to resolving the [E-006 scope and evaluation questions](OPEN-QUESTIONS.md#q-009--software-engineering-milestone-and-domain-independence). This is a research candidate, not implementation authorization or a change to the general-purpose vision. Natural language, autonomous concept formation, creativity, scalable reasoning, and parity with modern LLM tools remain unproven; see [vision](VISION.md#operational-understanding-and-long-term-ambition).
 

@@ -24,3 +24,11 @@ Record accepted choices that affect future research or implementation, with enou
 **Accepted by the owner.** Adopt [A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) as a foundational architectural commitment. A coherent model can still be empirically wrong. Learning under D-003 must actively expose and correct errors even when agreement would please a user. This adds one foundation after D-003. A-001 through A-005 and all operational policies remain drafts.
 
 **Provenance.** In [Kernel Design and Cognitive Models](https://chatgpt.com/c/6b35f3f0-3384-83e8-8629-7d63c964e701), following “Stage 3: Minimal Cognitive Kernel Specification”, the owner explicitly required truth seeking while leaving accuracy mechanisms open. The current documentation request confirms adoption and specifies the title.
+
+## D-005 — Foundational World Model research
+
+**Accepted direction.** Maintain the tested kernel and take up the Foundational World Model next. Investigate existing scientific ontologies and the acquisition and compilation stages needed to transform large collections into reusable knowledge. The immediate milestone is a small [ontology ingestion experiment](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). This updates research priority while retaining the earlier E-006 candidate and unfinished kernel questions.
+
+**Rationale and scope.** The owner agreed to move to model design and requested deep research on Bronze acquisition, a possible Silver builder and optimized storage. The owner also asked how to avoid unsupported inference and research unfamiliar tasks selectively. The current handoff specifies the [development direction](ARCHITECTURE.md#development-sequence). Gold contracts, particular ontologies, implementations, retention thresholds and planning mechanisms remain proposals. D-003 and D-004 continue to govern revision and truth seeking.
+
+**Basis.** [Kernel Design and Cognitive Models](https://chatgpt.com/c/6b35f3f0-3384-83e8-8629-7d63c964e701), owner’s “Agreed” message immediately before “1. Proposed Foundational World Model architecture”, subsequent questions and explicit current milestone instruction.

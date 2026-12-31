@@ -10,6 +10,8 @@ This repository, `bfalls/cognitive-constructs`, is the single authoritative sour
 | --- | --- |
 | [Vision](docs/VISION.md) | Goals, developmental motivation, prior work, and references. |
 | [Architecture](docs/ARCHITECTURE.md) | Components, terminology, grounding, learning, and values proposal. |
+| [Foundational World Model](docs/FOUNDATIONAL-WORLD-MODEL.md) | Scientific sources, proposed compilation contracts and initial E-007 ingestion plan. |
+| [Active knowledge acquisition](docs/ACTIVE-KNOWLEDGE-ACQUISITION.md) | Proposed research, task reasoning, retention and vehicle evaluation. |
 | [Axioms](docs/AXIOMS.md) | Accepted A-000 and five draft principles for truth, evidence, and belief revision, with their discussion history. |
 | [Cognitive kernel](docs/COGNITIVE-KERNEL.md) | Candidate primitives and the first executable kernel. |
 | [Decisions](docs/DECISIONS.md) | Accepted decisions and supersession history. |

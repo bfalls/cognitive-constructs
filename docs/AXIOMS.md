@@ -12,9 +12,11 @@ Actively seek discrepancies by testing predictions and investigating failures. C
 
 Operational mechanisms remain provisional. [Open questions](OPEN-QUESTIONS.md) retain unresolved choices; [decisions](DECISIONS.md) record adoption only when explicit.
 
+Two proposed applications of this commitment are [rechecking compiled judgments](FOUNDATIONAL-WORLD-MODEL.md#gold-evaluation-and-reuse) and [challenging proposed prerequisites](ACTIVE-KNOWLEDGE-ACQUISITION.md#vehicle-battery-evaluation). These operational proposals carry no additional axiom adoption.
+
 ## Foundational axioms — unresolved
 
-The additional axiom set A-001 through A-005 remains unadopted. The immediate research priority is to define how the system evaluates truth claims, evidence, conflicting reports, and belief revision before finalizing the kernel.
+The additional axiom set A-001 through A-005 remains unadopted. The remaining question is how the system should evaluate truth claims, evidence, conflicting reports, and belief revision before finalizing the kernel.
 
 ### Initial discussion — retained for history
 

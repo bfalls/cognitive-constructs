@@ -143,6 +143,14 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 - What threat assumptions and trusted baseline support signed baselines, versioned knowledge models, or append-only histories? What tampering can be detected, and what remains outside protection when an operator controls both software and baseline?
 - How should attack recovery and reversal preserve audit evidence and affected temporal/derivation dependencies? What experiments distinguish poisoning resistance from merely refusing all new information?
 
+## Q-012 — Scientific compilation and reuse
+
+**Open.** Which [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) mappings preserve entailment under local conflict? Which unsupported axioms invalidate a module boundary? How can a bounded lookup demonstrate coverage of new opposition and preserve all sufficient alternatives? What scale warrants persistent indexes, and which licensing constraints limit reproducibility?
+
+## Q-013 — Research and task applicability
+
+**Open.** How can the [task controller](ACTIVE-KNOWLEDGE-ACQUISITION.md) recognize an unknown prerequisite, safely interpret a manual, identify missing stages in demonstrations and select an independent falsification test? What evidence justifies generalizing a procedure across versions? When must cost, privacy or risk end the search or prevent retention?
+
 ## Stage 3 contract boundaries
 
 The [Stage 3 draft](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) proposes full rebuilding, finite instants and frozen opposition checks. Does blocking a clean deduction because of an opposing route through a disputed premise cause excessive suspension? Can incremental evaluation reproduce all exclusions, alternatives and pending states?

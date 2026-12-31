@@ -12,6 +12,8 @@ An LLM could act as a teacher during development, not as the intelligence itself
 
 [A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) commits the project to representing reality as accurately as possible. A model can reason consistently from mistaken premises. Testing its predictions against independent observations and correcting errors are therefore central research goals.
 
+The [development sequence](ARCHITECTURE.md#development-sequence) begins with inherited scientific knowledge that can be checked and corrected. For unfamiliar tasks the aim is to recognize what is missing, investigate it and retain only useful learning with its grounds. A practical measure of understanding is whether a proposed action can be justified or challenged when the configuration changes.
+
 ## Origins of the idea
 
 ### ThoughtTreasure

@@ -12,6 +12,7 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-004 | Concept composition and causal learning | Proposed | Not run; none recorded. |
 | E-005 | LLM-assisted acquisition | Bounded run | Structured lesson corrected and reused offline. |
 | E-006 | Software engineering as a learning domain | Provisional proposal | Not run; none recorded. |
+| E-007 | [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) | Next proposed ingestion study | Unrun. |
 
 ## Initial proof-of-concept experiments
 
@@ -199,6 +200,11 @@ Preserve each run and its conclusions when later runs change the interpretation.
 The truth-axioms discussion suggested two probes reporting different temperatures for the same ice sample. This is an unrun candidate scenario within E-003, not a completed experiment or a separate experiment.
 
 Investigate whether the system can retain both reports, track their contexts, propose checks distinguishing a faulty probe from a real temperature difference, and revise only the beliefs affected by new evidence. Specify the available checks and the expected outcomes before running it. Use the result to evaluate the candidate principles in [Architecture#Foundational axioms — unresolved](AXIOMS.md#foundational-axioms--unresolved).
+
+## Proposed follow-up evaluations
+
+- **E-007.** The [ingestion plan](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) owns hypotheses, controls and scale gates. Start with a pinned scientific module and independent expectations. Add a dated run here before execution.
+- **E-003.** The [fictional battery scenario](ACTIVE-KNOWLEDGE-ACQUISITION.md#vehicle-battery-evaluation) extends the [consensus controls](#e-003-consensus-independence-test) to task applicability and unnecessary action. No planning run has occurred.
 
 ## E-006 — Software engineering as a learning domain
 
