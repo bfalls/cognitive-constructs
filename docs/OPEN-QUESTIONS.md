@@ -26,7 +26,7 @@ Resolve the following before treating any axiom set as established:
 
 ## Q-002 — Evidence eligibility and acceptance
 
-**Status:** Open. **Related draft:** A-002 and A-004 in [Axioms](AXIOMS.md).
+**Status:** Open operational semantics. Automated provisional acceptance is an [accepted direction](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection); [EP-001–EP-005](AXIOMS.md#provisional-evidence-acceptance-policies) remain drafts related to A-001 through A-005.
 
 - What makes a justification eligible to contribute current support, and what additional conditions warrant acceptance, rejection, or suspension?
 - How should calibration, source reliability, uncertainty, and domain relevance be represented and updated without presuming any source infallible?
@@ -35,6 +35,10 @@ Resolve the following before treating any axiom set as established:
 - Does the engine need numerical uncertainty initially, and how would any thresholds be justified?
 
 - How should information freshness and source age affect support at a query's target time, independently of reporting or recording recency? When, if ever, is an explicit persistence assumption justified?
+
+- What exact source/domain eligibility and teaching policies permit provisional acceptance without per-fact human review? How are policy assumptions and deferred checks exposed and versioned?
+- How can the system assess and revise source reliability from demonstrated results without circularly using its existing beliefs as the sole measure of correctness? How are shared upstream sources and unknown independence handled?
+- What counts as a material conflict, sufficient applicable support, or an appropriately rigorous challenge for each knowledge category, without arbitrary numerical confidence scores?
 
 ## Q-003 — Context, interpretation, and explicit negation
 
@@ -73,6 +77,9 @@ Resolve the following before treating any axiom set as established:
 - How should late reports, interval refinements, and corrections propagate through temporal dependencies while preserving unaffected historical knowledge? How are a world-state change and a correction of past belief distinguished in the revision record?
 - What judgment history supports both queries about past reality and queries about what was believed at an earlier evaluation time, including delayed and out-of-order evidence?
 
+- How should a changed eligibility policy or protection assignment trigger reevaluation of previously acquired claims, including historical queries and pending checks?
+- How can significant revisions and reversals remain auditable without treating a restored state as newly verified knowledge or making continuous learning impractically expensive?
+
 ## Q-006 — Testing sufficiency and minimality
 
 **Status:** Open. **Related draft:** A-001 through A-005 in [Axioms](AXIOMS.md).
@@ -103,6 +110,8 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 - How should the minimal-knowledge baseline be compared with inherited-knowledge learning without assuming that independent rediscovery is necessary or that imported claims are already accepted?
 - What tests demonstrate operational understanding through use, transfer, and revision? What, if anything, could they establish about subjective experience?
 
+- Which checks should run at acquisition, on task use, and on demand to make automated bootstrapping practical while exposing deferred verification and inherited bias?
+
 ## Q-009 — Software-engineering milestone and domain independence
 
 **Status:** Open. **Related proposal:** [E-006](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain).
@@ -120,6 +129,17 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 - Can composition, analogy, abstraction, and hypothetical reasoning yield meaningful creative generalization within practical search and memory budgets?
 - What evidence would demonstrate autonomous concept formation and scalable reasoning beyond a bounded domain?
 - How would general-purpose language and capability parity with Claude or ChatGPT be defined and benchmarked? Which capabilities would remain unmet even after success on software tasks?
+
+## Q-011 — Revision protection and knowledge integrity
+
+**Status:** Open mechanisms for the [accepted protection and integrity direction](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection).
+
+- How are overlapping knowledge categories and L0–L3 protection assignments made, challenged, promoted, or demoted? Which aspects are independent scope and authorization dimensions rather than an ordered evidential scale?
+- Who can authorize foundational or governing-policy changes, and which changes require separate evidence review? How can proposed commitments be distinguished from already adopted ones?
+- How can rigorous revision protection resist coordinated poisoning without obstructing legitimate discovery, urgent suspension, or correction of highly established errors?
+- How are definitions, attributed beliefs, and preferences isolated from shared empirical assertions while allowing legitimate changes in personal and semantic context?
+- What threat assumptions and trusted baseline support signed baselines, versioned knowledge models, or append-only histories? What tampering can be detected, and what remains outside protection when an operator controls both software and baseline?
+- How should attack recovery and reversal preserve audit evidence and affected temporal/derivation dependencies? What experiments distinguish poisoning resistance from merely refusing all new information?
 
 ## Existing research questions
 

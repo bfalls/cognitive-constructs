@@ -44,6 +44,12 @@ Yann LeCun's Joint Embedding Predictive Architecture (JEPA) is relevant because 
 
 JEPA and the proposed architecture share an interest in learning world models through observation. However, JEPA relies on learned numerical representations and prediction. The proposed system would explore explicit, inspectable concepts, relationships, and reasoning operations. JEPA may inform the design but is not a required dependency.
 
+## Rapid bootstrapping and continuous development
+
+[Accepted direction D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) is to bootstrap useful inherited knowledge rapidly and support continuous learning from the outset. Human approval of every acquired fact is not required. Verify information during acquisition when practical, with deeper verification on demand; policy-based provisional acceptance must retain its assumptions and remain open to challenge. See [the learning architecture](ARCHITECTURE.md#automated-acquisition-and-continuous-learning).
+
+The owner's aspirational one-year objective is a system capable of truthful conversation and correct software construction. This is a motivating research target, not a validated schedule, guaranteed capability, or claim that unrestricted language and software correctness have been solved. Concrete scope, success criteria, and feasibility still require specification and experiments.
+
 ## Operational understanding and long-term ambition
 
 **Status: Provisional research direction.** Operational understanding means being able to use a concept to explain, predict, reason, or solve tasks and to revise that use when evidence changes. Useful knowledge need not depend on firsthand physical sensory experience. Describing chocolate or pain from reports does not establish subjective experience; consciousness and felt experience are not prerequisites adopted by this project.
@@ -52,7 +58,7 @@ The long-term objective includes problem solving, software construction, and cre
 
 A proposed milestone is to investigate a self-learning software engineering system over a domain-independent cognitive kernel. Software engineering is a candidate experimental domain, not a redefinition of the product as a coding assistant. See the [experiment proposal](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain) and [current status](STATUS.md).
 
-Research basis: the “refine the baby analogy rather than abandon it” discussion in [Cognitive Kernel Architecture](https://chatgpt.com/c/6b35a192-6d28-83e8-b3da-b6def6827824). These recommendations have not been adopted as architectural decisions.
+Research basis: the “refine the baby analogy rather than abandon it” discussion in [Cognitive Kernel Architecture](https://chatgpt.com/c/6b35a192-6d28-83e8-b3da-b6def6827824). Later adoption of specific learning directions is recorded in [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection); the remaining recommendations are provisional.
 
 ## References and related work
 

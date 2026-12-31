@@ -80,6 +80,19 @@ Observation adapters and domain tools supply inputs and measurable outcomes. A c
 
 Creativity may emerge from existing mechanisms, but the required representations, search strategy, and evaluation budget are unresolved. See [creative generalization questions](OPEN-QUESTIONS.md#q-010--creativity-and-long-term-capability) and the candidate extensions in [experiments](EXPERIMENTS.md#creativity-and-transfer-evaluation).
 
+## Evidence evaluation and protected revision contracts
+
+[D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) establishes requirements for automated learning, differentiated evaluation/protection, and knowledge integrity. The following operational contract requirements remain to be specified and tested; they do not select representations, schemas, or implementation technologies.
+
+- Keep a reported assertion, admitted evidence, provisional acceptance, and a validated task result distinguishable. Evaluate under [EP-001–EP-005](AXIOMS.md#provisional-evidence-acceptance-policies), recording the applied policy and its assumptions so acceptance can be explained and reevaluated.
+- Retain relevant category memberships, source and domain context, personal/conversation scope, protection assignment, independent and shared support, and [temporal conditions](#time-in-knowledge-representation). Missing classification or reliability is not permission to invent it.
+- Check access authorization separately from evidence sufficiency. Route a proposed foundational change through explicit authorization; do not allow a conversation, definition edit, or source-policy update to bypass the relevant protection and evidence checks.
+- On feedback or changed support, investigate the discrepancy and reevaluate only affected beliefs, rules, and transitive dependents, preserving valid historical claims and alternate justifications. Governed rules remain subject to their authorization requirements as well as evidence evaluation.
+- Record significant changes with their cause, prior and resulting judgments, support, policy, scope, temporal applicability, and affected dependencies. Support auditable reversal rather than deleting history; reversal of a store change is not proof that the restored claim is true.
+- Support both automated acquisition and deeper verification on demand. Learning from failures should retain reusable concepts and rules with scoped justification and held-out evaluation, not merely corrected outputs.
+
+The canonical category and level descriptions are in [architecture](ARCHITECTURE.md#knowledge-protection-and-epistemic-integrity). Exact acceptance results, transition rules, authorization boundaries, and safe handling of incomplete evaluation remain open. Define testable contracts using the [E-001, E-003, and E-005 coverage](EXPERIMENTS.md#trust-and-continuous-learning-test-coverage) before implementing them.
+
 ## Next specification work
 
 Review the draft axioms and specify a limited set of operations with preconditions, postconditions, invariants, evidence dependencies, and explanation behavior before implementing the [minimal-kernel experiment](EXPERIMENTS.md#experiment-1-minimal-cognitive-kernel). The unresolved scope and semantics remain in [open questions](OPEN-QUESTIONS.md).

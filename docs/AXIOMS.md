@@ -81,6 +81,33 @@ A historical proposition may remain currently accepted as a statement about the 
 
 No source category is automatically infallible, and firsthand sensing is not automatically superior to well-supported inherited knowledge. The acquisition routes are defined in [architecture](ARCHITECTURE.md#cognitive-development-and-knowledge-acquisition). Acceptance criteria and source-reliability updates remain [open](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance). Foundational commitments are explicit starting assumptions under review, not empirical truths established by the mere existence of a sensor or teacher.
 
+### Provisional evidence acceptance policies
+
+**Status: Draft operational policies supporting [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection), not additional axioms or validated algorithms.** A-001 constrains interpretation, domain, personal scope, and temporal applicability across every policy. Evidence eligibility is distinct from unconditional acceptance of its content; a policy may license provisional acceptance of a claim with a recorded justification.
+
+| Policy | Proposed behavior | Related existing axioms |
+| --- | --- | --- |
+| EP-001 | Automatically accept eligible evidence under explicitly configured source and domain policies, permitting justified provisional claim acceptance without per-fact human approval. | A-001, A-002, A-003 |
+| EP-002 | Preserve provenance, assumptions, and justification for every accepted claim. | A-001, A-002, A-003 |
+| EP-003 | Suspend unqualified judgment when eligible evidence materially conflicts and no justified resolution is available. | A-001, A-004 |
+| EP-004 | Reevaluate accepted beliefs when their justification changes or is invalidated, preserving independent support and affected dependencies. | A-003, A-005 |
+| EP-005 | Return unknown when sufficient applicable justification is unavailable. | A-001, A-002, A-004 |
+
+Initial source eligibility may be manually configured. Reliability assessment must consider the source, domain, evidence type, applicability, demonstrated reliability, and upstream dependencies rather than a universal trustworthy/untrustworthy label. No empirical source is automatically infallible. Do not invent numerical confidence scores. Autonomous assessment and revision of source reliability, conflict thresholds, and sufficiency criteria remain [research questions](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance).
+
+| Evidence type | Proposed handling |
+| --- | --- |
+| Formal proof | Accept a checked conclusion only within its stated premises, definitions, and rule semantics. A proof does not establish unsupported empirical premises. |
+| Executable verification | Accept only what the execution, tests, or verification actually cover, with environment and specification assumptions retained. |
+| Direct observation | Permit provisional acceptance subject to measurement reliability, interpretation, and temporal scope. |
+| Established reference materials | Permit automated provisional acceptance under an explicit domain/source eligibility policy, preserving the reference and assumptions. |
+| Independent corroboration | Strengthen a justification only insofar as independence and applicability are supported; duplicated upstream testimony is not independent evidence. |
+| Unverified testimony | Retain as a reported claim pending sufficient justification. |
+| LLM-generated instructional knowledge | Permit provisional acceptance only under an explicit teaching policy; retain teacher and evidence provenance. The LLM remains an optional teacher, not the runtime reasoning engine. |
+| Opinion and speculation | Retain attributed or hypothetical content separately from established shared factual knowledge. |
+
+The [proposed categories and protection levels](ARCHITECTURE.md#knowledge-categories) affect the required checks, not the truth of a claim by themselves. Authorization never substitutes for evidence. These policies must preserve the [temporal implications](#temporal-implications-of-a-001-through-a-005): old reports cannot establish a current fact by recency of ingestion, and historical corrections must not erase valid earlier states or their audit history.
+
 ### Draft operational consequences
 
 These are a proposed way to make the axioms testable, not a selected schema or implementation:

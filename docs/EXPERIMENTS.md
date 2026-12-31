@@ -57,6 +57,22 @@ In a simple simulated environment, expose the system to movement, contact, conta
 
 Compare a learner receiving candidate assertions from an LLM with a learner receiving the same underlying evidence without that assistance. Measure whether the teacher speeds learning, whether erroneous assertions are caught, and whether the resulting reasoning system still operates after removing the LLM.
 
+## Trust and continuous-learning test coverage
+
+**Status: Unexecuted proposed extensions to E-001, E-003, and E-005; no new experiment ID or passing result.** Use explicit fixtures for eligibility policies, source/domain scope, category assignments, protection levels, and expected outcomes. Do not assume that the draft mechanisms already work. Preserve the existing E-001 temporal scenarios and test validity and personal scope alongside acceptance.
+
+| Experiment | Proposed coverage and expected behavior to specify |
+| --- | --- |
+| E-001 — Automated acceptance and classification | Supply eligible inherited reference material alongside unverified or erroneous instruction. Check provisional acceptance with a traceable policy justification, deferred deeper checks, and unknown or suspended outcomes where support is insufficient. Category labels alone must not grant acceptance. |
+| E-001 — Protection and authorization | Exercise the proposed L0–L3 assignments and authorized/unauthorized edits. Reject unauthorized foundational changes, require the relevant evidence for empirical revisions even from an authorized operator, and verify that personal beliefs and preferences do not silently enter shared knowledge. |
+| E-001 — Auditable correction | Change a support or reliability assumption; inspect the affected dependency revisions and a recorded reversal. Preserve independent support, personal scope, historical validity, and the distinction between restoring a state and establishing truth. |
+| E-003 — Correlated and coordinated poisoning | Repeat false claims, deliver apparently independent reports with one upstream source, and coordinate multiple sources. Check that repetition, popularity, and authority do not manufacture independent support or bypass conflict handling. |
+| E-003 — Terminology and legitimate discovery | Attempt to change established empirical content through a definition edit; preserve the observations and explicit interpretation history. Separately provide strong applicable counterevidence against an L1 belief: protection must not make it immutable or prevent justified suspension and eventual revision. |
+| E-005 — Fallible LLM instruction | Mix correct and incorrect teacher assertions and erroneous instructional references. Apply an explicit teaching policy, retain provenance, expose errors through independent checks, and verify reasoning after removing the optional LLM. |
+| E-005 — Human feedback and transfer | Supply both mistaken and justified corrections during continuing tasks. Evaluate each correction, diagnose the underlying knowledge/rule error, and test whether retained corrections improve previously unseen tasks compared with a learner that only stores patched answers. |
+
+Measure acceptance errors, detected and missed conflicts, explanation completeness, inappropriate cross-scope changes, retained learning, and verification cost under bounded fixtures; no numerical confidence scheme is implied. Specify what counts as adequate corroboration, a rigorous challenge, and a reversible correction before execution. The [continuous-learning cycle](ARCHITECTURE.md#automated-acquisition-and-continuous-learning) is the proposal under test, not an established outcome.
+
 ## Evaluation criteria
 
 - Repeatability: identical inputs, knowledge state, and deterministic configuration produce the same result.

@@ -1,6 +1,6 @@
 # Architecture
 
-Working conceptual architecture; the components, values proposal, and learning mechanisms below remain proposals. See [axioms](AXIOMS.md) for truth, evidence, and revision commitments under review, and [cognitive kernel](COGNITIVE-KERNEL.md) for candidate primitives and specification work.
+Working conceptual architecture. [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) accepts automated learning, differentiated evaluation and revision protection, and epistemic integrity as directions; component design, the values proposal, and detailed operational mechanisms remain provisional. See [axioms](AXIOMS.md) for truth, evidence, and revision commitments under review, and [cognitive kernel](COGNITIVE-KERNEL.md) for candidate primitives and specification work.
 
 ## Evidence, values, and action
 
@@ -30,6 +30,58 @@ Three acquisition routes feed the same evidence-evaluation and belief-revision p
 - **Independent reasoning:** Inference, composition, abstraction, and hypothesis formation generate candidate conclusions whose status depends on their premises and validation.
 
 These routes can overlap: a dataset can contain another observer's measurements, and a document can report an experiment. Record the underlying origin and dependencies rather than treating the delivery channel as a guarantee of truth. See [knowledge origin and justification](AXIOMS.md#knowledge-origin-and-justification).
+
+## Automated acquisition and continuous learning
+
+**Accepted direction; operational cycle provisional.** [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) permits automated bootstrapping from reference materials, structured datasets, technical documentation, human instruction, and optional LLM teachers through the acquisition routes above. No person must approve every fact. Initial source eligibility may be explicitly configured; this is a policy assumption, not proof that every statement from that source is true. All accepted claims must retain why they were accepted and remain challengeable and revisable.
+
+Verify during acquisition when practical and investigate more deeply on demand or when contradictions, human feedback, or task failures expose a discrepancy. Deferring a costly check does not remove the requirement for a qualifying, disclosed justification. Continuous development begins with bootstrapping rather than being added only after it. A proposed cycle is:
+
+1. Acquire information.
+2. Interpret and contextualize it.
+3. Evaluate evidence and applicability.
+4. Provisionally accept, reject, or suspend judgment.
+5. Apply knowledge through reasoning and practical tasks.
+6. Observe results and receive feedback.
+7. Investigate discrepancies.
+8. Revise affected knowledge and reasoning rules when justified and authorized where required.
+9. Retain validated discoveries for future use.
+
+Human corrections are candidate evidence, not unconditional edits. In software tasks, investigate a reported failure, establish it through reasoning or execution, and learn the underlying concept or rule so the correction transfers to unfamiliar tasks instead of memorizing a patched solution. Evidence policies are drafted in [AXIOMS](AXIOMS.md#provisional-evidence-acceptance-policies); contracts and tests remain to be specified.
+
+## Knowledge categories
+
+**Accepted direction; initial categories provisional.** Apply evaluation and revision policies appropriate to the kind of claim. Proposed categories overlap; they are not a mutually exclusive taxonomy or automatic truth, reliability, or protection assignments.
+
+| Proposed category | Evaluation distinction |
+| --- | --- |
+| Formal truths and mathematical relationships | Evaluate under explicit premises, definitions, and inference rules. |
+| Established empirical and scientific knowledge | Retain substantial evidence and its scope; permit rigorous challenges and genuine discoveries. |
+| Provisional scientific knowledge and hypotheses | Preserve uncertainty, alternatives, and the evidence still needed. |
+| Dynamic and time-dependent facts | Require applicable temporal support rather than assuming the last report is current. |
+| Historical facts | Separate the event's time from later evidence and corrections. |
+| Definitions and linguistic conventions | Preserve the semantic context and version of a convention. |
+| Personal beliefs and opinions | Attribute the belief to its holder rather than accepting its content as shared fact. |
+| Individual preferences | Scope testimony to the individual and applicable context and time. |
+
+Keep empirical reality distinct from terminology, interpretations, conventions, beliefs, and preferences. Renaming a concept or changing a definition may change how a sentence is interpreted, but must not silently rewrite the underlying empirical observations or their original meanings. Changing an individual's preference is not a change in shared empirical truth. [Temporal representation](COGNITIVE-KERNEL.md#time-in-knowledge-representation) and [source handling](AXIOMS.md#provisional-evidence-acceptance-policies) remain separate dimensions of evaluation.
+
+## Knowledge protection and epistemic integrity
+
+**Accepted direction; L0–L3 are a provisional scheme.** Revision protection concerns authorization, scope, and the rigor of evidential challenge; it is not a numerical confidence scale. L3 is a scope boundary rather than a declaration that personal knowledge is less credible.
+
+| Proposed level | Knowledge and revision treatment |
+| --- | --- |
+| L0 — Foundational commitments | Adopted axioms and governing policies require explicit authorized modification. The current five axiom drafts are not thereby adopted. |
+| L1 — Strongly established knowledge | Substantial justification requires a rigorous evidential challenge; empirical knowledge remains revisable. |
+| L2 — Ordinary acquired knowledge | Apply standard evidence evaluation and revision. |
+| L3 — Personal and conversational knowledge | Scope to the relevant individual or conversation; do not silently modify shared knowledge. |
+
+Authorization to edit a store is different from justification to accept an empirical claim. Developer preference cannot determine protection, and legitimate discoveries must remain capable of overturning established beliefs. Exact classification, promotion, demotion, conflict handling, and revision mechanisms require experimentation. Credible unresolved counterevidence can warrant suspended judgment while replacement remains under investigation.
+
+**Engineering principle:** “The system should be resistant to persuasion, but responsive to evidence.” Repetition is not independent corroboration; popularity and authority alone do not establish empirical correctness. Track shared upstream sources, evaluate conversational corrections, and retain significant revision histories so changes can be explained and reversed with their affected dependencies. Prevent personal beliefs and terminology changes from bypassing the category and scope boundaries above. Protect foundational commitments from unauthorized modification while preserving legitimate authorized revision.
+
+The objective is detectable and correctable bias, not a guarantee of bias-free source selection. Record origin, acceptance rationale, assumptions, competing evidence, demonstrated domain reliability, and why judgments changed. Signed knowledge baselines, versioned knowledge models, and append-only revision histories are candidate safeguards to investigate, not selected technologies or proof of factual correctness. An operator with unrestricted control over the software and its trusted baseline cannot be absolutely prevented from changing the system. Threat assumptions and recovery behavior remain [open](OPEN-QUESTIONS.md#q-011--revision-protection-and-knowledge-integrity).
 
 ## Technology-independent observation interfaces
 
