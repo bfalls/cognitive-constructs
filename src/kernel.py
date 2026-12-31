@@ -33,6 +33,8 @@ class Source:
     origin: str | None
     permits: tuple[str, ...]
     delegates: tuple[str, ...] = ()
+    # Additional declared dependencies, using the same namespace as origin.
+    upstream: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -175,6 +177,9 @@ def validate(policy):
     for source in policy.sources:
         if source.id in ("checker", "steward") or (source.origin is not None and type(source.origin) is not str):
             raise ValueError("reserved principal or invalid origin")
+        if (type(source.upstream) is not tuple
+                or any(type(root) is not str or not root for root in source.upstream)):
+            raise ValueError("invalid upstream origin")
         if not set(source.permits) <= concepts.keys():
             raise ValueError("unknown permission")
     for rule in policy.rules:
@@ -205,15 +210,19 @@ def roots_for(policy, records, concepts, charge):
 
     groups = {}
     checks = {}
+    dependencies = {}
     for item in records:
         if isinstance(item, Audit):
             continue
         source = sources[item.source]
         claim = item.claim
         validate_claim(claim, concepts)
-        origin = source.origin
-        if item.copied_from is not None:
+        if item.copied_from is None:
+            origin = source.origin
+            dependencies[item.id] = frozenset((origin, *source.upstream))
+        else:
             origin, upstream = checks[item.copied_from]
+            dependencies[item.id] = dependencies[item.copied_from].union(source.upstream)
         if disabled.get(item.id):
             reason = "invalidated"
         elif item.copied_from is not None and upstream != "eligible":
@@ -236,8 +245,12 @@ def roots_for(policy, records, concepts, charge):
         if concepts[claim.predicate].level == 1:
             origins = {}
             for key in ids:
-                origins.setdefault(checks[key][0], []).append(key)
-            for left, right in combinations(origins.values(), 2):
+                origins.setdefault(dependencies[key], []).append(key)
+            for first, second in combinations(origins, 2):
+                if not first.isdisjoint(second):
+                    charge("shared dependency")
+                    continue
+                left, right = origins[first], origins[second]
                 for a in left:
                     for b in right:
                         charge("independent pair")
@@ -342,7 +355,7 @@ class Kernel:
             concepts = validate(settings)
             if settings.concepts != old.policy.concepts or settings.clock != old.policy.clock:
                 raise ValueError("new interpretation requires separate view")
-            if any(a.origin != b.origin or a.id != b.id
+            if any(a.origin != b.origin or a.id != b.id or a.upstream != b.upstream
                    for a, b in zip(settings.sources, old.policy.sources, strict=True)):
                 raise ValueError("origin replacement")
             records = index(old.records)

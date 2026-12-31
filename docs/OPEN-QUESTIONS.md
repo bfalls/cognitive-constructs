@@ -26,7 +26,7 @@ Resolve the following before treating any axiom set as established:
 
 ## Q-002 — Evidence eligibility and acceptance
 
-- How should a copy with several upstream inputs, changed interpretation or later-discovered dependence affect earlier corroboration? The [stress evaluation](EXPERIMENTS.md#e-001-and-e-003-stress-evaluation) covers one declared parent per exact copy. What independent evidence could expose falsely separate origins?
+- [E-003](EXPERIMENTS.md#e-003-consensus-independence-test) now checks declared upstream overlap and late reattribution. How can independent checks expose concealed dependence? How should a checker revise one report’s upstream set while retaining history and preventing an obsolete attribution from returning on audit reversal?
 
 **Status:** Open operational semantics. Automated provisional acceptance is an [accepted direction](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection); [EP-001–EP-005](AXIOMS.md#provisional-evidence-acceptance-policies) remain drafts related to A-001 through A-005.
 

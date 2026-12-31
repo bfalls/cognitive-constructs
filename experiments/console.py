@@ -29,7 +29,7 @@ HELP = """Scores apply only at the stated time. Probe readings have +/-0.1 C unc
 Repeated entries add reports. Withdraw the earlier ID to correct a mistake.
 All judgments are provisional. Unknown means the kernel cannot settle the question."""
 
-LABEL = {"A": "accepted", "R": "rejected", "C": "conflicted", "U": "unknown"}
+LABEL = {"incomplete": "incomplete", "A": "accepted", "R": "rejected", "C": "conflicted", "U": "unknown"}
 
 
 def number(text):
@@ -89,6 +89,9 @@ def rule_text(rule):
 
 
 def explain(answer):
+    if answer.pending:
+        print(f"{describe(answer.query)}: incomplete. {answer.follow_up}.")
+        return
     trace = answer.snapshot.trace
 
     def visit(atom, indent, ancestors):
@@ -196,6 +199,10 @@ class Session:
                 claims[goal] = None
         return list(claims)
 
+    def evaluate(self, claim):
+        # Only an explicitly earlier view may bypass pending revision work.
+        return self.kernel.evaluate(claim, None if self.tick == self.latest else self.tick)
+
     def show(self, previous=None):
         snap = self.snapshot()
         print(f"Revision {self.tick} of {self.latest}. {snap.reason}")
@@ -205,8 +212,8 @@ class Session:
         if not queries:
             print("Empty. Try probe A -2.0 or score 14:00 14 7")
         for i, p in enumerate(queries, 1):
-            label = LABEL[self.kernel.evaluate(p, self.tick).judgment]
-            if previous is not None:
+            label = LABEL[self.evaluate(p).judgment]
+            if previous is not None and label != "incomplete":
                 old = LABEL[self.kernel.evaluate(p, previous).judgment]
                 if old != label:
                     label = old + " -> " + label
@@ -224,7 +231,7 @@ class Session:
                 elif record.claim.subject == "S/L":
                     ranges.append(record.claim)
         # Supply the fixture comparisons for newly entered values at this tick.
-        policy = probes(ranges, scores)
+        policy = replace(probes(ranges, scores), budget=old.policy.budget)
         actor = "checker" if isinstance(item, Audit) else "steward"
         self.latest = self.kernel.revise(actor, self.latest, reason, (item,),
                                          policy=policy if policy != old.policy else None)
@@ -272,7 +279,7 @@ class Session:
                     query = queries[n-1]
                 else:
                     query = question(args)
-                explain(self.kernel.evaluate(query, self.tick))
+                explain(self.evaluate(query))
             case _:
                 if self.tick != self.latest:
                     raise ValueError("historical view is read-only. Type latest to resume")

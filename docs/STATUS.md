@@ -13,9 +13,11 @@
 - **Open questions:** Q-001 has an accepted foundation and open operational questions. Q-002 through Q-011 and the general research questions remain open.
 - **Stress evaluation:** [56 revisions and 30 passing tests](EXPERIMENTS.md#e-001-and-e-003-stress-evaluation). Declared single-parent copies now follow upstream eligibility. The inspection limit also covers records, bundles and grounding. Concealed coordination still defeated corroboration.
 
+- **Consensus evaluation:** [E-003](EXPERIMENTS.md#e-003-consensus-independence-test) retained qualifying conflict through 10,000 repetitions. Declared shared upstream inputs now exclude overlapping L1 pairs. The console distinguishes pending work from settled historical answers. Expanded suite passed 38/38.
+
 ## Next action
 
-Test [multi-origin dependence](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) and late provenance corrections against the single-parent baseline. Measure snapshot and validation costs separately before increasing the domain size.
+Investigate [late corrections](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) where a shared upstream dependency is discovered after relaying. Test reversal of an obsolete independence declaration and measure provenance set costs before increasing the domain size.
 
 ## Proposed milestone
 

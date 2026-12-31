@@ -22,6 +22,12 @@ A-000 is exercised through explicit uncertainty, evidence checks, discrepancy pr
 
 The [evaluation console](../README.md#try-your-own-evidence) starts with no observations. It supplies comparisons for each new score or reading and an alert rule per sample instant. It simulates trusted imports and checker actions locally. User-entered reasons stand in for external audits. Python is for evaluation only. Production technology will be evaluated separately.
 
+### Declared dependence in E-003
+
+The [consensus test](EXPERIMENTS.md#e-003-consensus-independence-test) extends the L1 root check. Source.upstream lists additional ultimate origin IDs in the same namespace as origin. For an original report use its origin plus those IDs. For a declared copy inherit the parent set and add the relay’s upstream IDs. The relay identity alone adds no observation. Only disjoint sets may form an L1 pair. Each skipped overlapping group pair costs one work unit. Report paths remain inspectable through the snapshot’s records, source configuration and checks. The support and warrant passes are unchanged.
+
+Supply the full declared dependencies externally. Two separately named feeds can still share a hidden cause. For a late discovery the checker invalidates the misattributed record and the source submits a new linked ID. Reversing that audit can revive the earlier attribution. The console evaluates the latest view without a pinned tick so pending work stays visible. An incomplete explanation stops before traversing the historical trace.
+
 ## Provably correct cognitive constructs
 
 A central inspiration is James Martin's book *System Design from Provably Correct Constructs: The Beginnings of True Software Engineering* (Prentice-Hall, ISBN 013881483X). Barnaby remembers owning the edition whose cover depicts a fantastical painting, as shown in the photograph shared during the original discussion.

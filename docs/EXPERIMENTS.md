@@ -251,3 +251,32 @@ Count each stored route once per table, including back edges. The tables overlap
 ### Interpretation and limits
 
 The [kernel changes](COGNITIVE-KERNEL.md#first-executable-slice) close the measured zero-inspection admission gap and reject implicit time erasure. Exhaustion raised Incomplete before publication. Current queries were pending and explicit historical reads retained prior judgments. No new unexpected settled judgments appeared in the checked sample. The concealed common-feed control still provisionally accepted two supposedly independent accounts of one report. That failure survives because origin declarations are trusted. Route multiplicity measures alternative record combinations, not independent votes. The checks cover declared chains and simulated authority. They cannot verify objective reality, authenticate the caller or guarantee bounded memory. See [kernel stress tests](../tests/test_kernel.py) and [console checks](../tests/test_console.py).
+
+## E-003 Consensus Independence Test
+
+Pre-run plan, 2026-12-31. Inspired by *12 Angry Men*, challenge an apparent majority with one contrary observation. Repeat the prior stress suite as a regression control (30/30 baseline). Use empty Python views, one million work units unless constrained, fixed identities, signed gate observations, recorded origin declarations and a separate evaluator account of actual copying. Require conflict at 1, 20, 21, 100 and 10,000 repetitions, no independent pair from eleven relays, no weight for mere assent, unknown after loss of all grounds, and no settled live result on exhaustion. Compare overlapping and disjoint upstream sets, concealed coordination and later correction against historical judgments. Test one explicitly scoped universal by supplying a ground refutation rule and varying applicability. Check the live console and explicit historical views separately.
+
+First expanded run: 35/37 passed. Both exhaustion fixtures assumed that adding an opposing report necessarily raised total work. Measured one reading at 184 units and the disputed pair at 134. A blocked premise removed a round of warrant propagation. Repeat using a batch larger than the record limit and a separate console instant that adds rules. Include protected conflict with two qualifying witnesses per side at the same five repetition counts.
+
+### Observations
+
+The original console raised KeyError for an incomplete score explanation at zero budget. Passing the latest tick explicitly also bypassed the live pending check. The repaired console gave incomplete for both summary and explanation after exhaustion, with the earlier acceptance available only in historical view. The kernel retry admitted the challenge and returned conflict. No partial revision settled the dispute.
+
+After correcting the two exhaustion fixtures, 38/38 tests passed (Python standard library, 2.651 s). The unchanged 56-revision console sample replayed through the final withdrawal. Reproduce with the run 3 discovery command and [consensus controls](../tests/test_consensus.py).
+
+| Reports from one origin | 1 | 20 | 21 | 100 | 10,000 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Below zero versus one contrary thermometer | C | C | C | C | C |
+| L1 gate with independent corroboration on both sides | C | C | C | C | C |
+| Probe work per revision | 134 | 172 | 174 | 332 | 20,132 |
+| Probe support routes | 5 | 24 | 25 | 104 | 10,004 |
+
+A separate cumulative probe replay appended only the missing copies at each step. Each trace inspected 104 applications of 24 configured rules. The last batch and query took about 0.107 s locally. At 10,000 the protected gate retained 10,000 positive report combinations sharing one other witness and one opposing pair. Repetition changed route count without resolving either conflict.
+
+- **Testimony.** Eleven linked relays plus the original left the protected claim unknown. Agreement and opinion had no observation grant. One additional independent inspection yielded twelve routes, all requiring that inspector. Removing that inspection returned unknown.
+- **Provenance.** The old representation accepted two distinct labels for composites AB and BC. Explicitly declaring shared B now leaves the claim unknown. Adding DE supported two disjoint pairs. A relay sharing E could not corroborate DE. Concealed copying still produced provisional acceptance. The checker withdrew the apparent second observation. A corrected copy restored its provenance while the claim stayed unknown. The earlier acceptance remained inspectable.
+- **Counterexample.** A failed token without established membership at the inspection time left “all tokens passed” unknown. One applicable failure established explicit opposition through the supplied rule. An eligible positive assertion produced conflict. Auditing that assertion left rejection. Withdrawing the membership justification then left both sides unsupported.
+
+### Interpretation
+
+Consensus is neither necessary nor sufficient for objective truth. The conflict controls test resistance to repetition. Permissions represent externally assigned reporting roles. The kernel cannot detect an opinion disguised as an authorized observation. The finite counterexample uses a supplied implication for one tray and inspection. Applicability and explicit opposition are separate from withdrawing a justification. There is no automatic universal reasoning, automatic discovery of hidden copying or guarantee that declared disjointness establishes actual independence. Dependency set size and snapshot copies still affect costs outside the rule scan count.

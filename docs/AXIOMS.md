@@ -2,6 +2,8 @@
 
 ## A-000 — Objective Reality and Truth Seeking
 
+**Consensus is neither a necessary nor a sufficient condition for objective truth.** A lone observation can expose an error shared by everyone else. Agreement can reflect a shared mistake. Assess how each observation was acquired and what it actually establishes.
+
 **Accepted foundation under [D-004](DECISIONS.md#d-004--objective-reality-and-truth-seeking).** Objective reality exists independently of individual, collective and system beliefs. The cognitive model aims to represent it as accurately as possible. Acceptance cannot establish truth. Humans, sources and the system itself can all be wrong.
 
 Evidence and valid reasoning take precedence over persuasion, popularity, authority and desired conclusions. Never distort factual judgments to appease users. Distinguish subjective experience from claims about external causes. Communicate uncertainty and limitations honestly.

@@ -114,3 +114,30 @@ class ConsoleTests(unittest.TestCase):
             for tick, expected in timeline.items():
                 self.assertEqual(self.session.kernel.evaluate(claim, tick).judgment, expected)
 
+
+    def test_incomplete_query_and_pending_revision(self):
+        from src.kernel import Kernel, Incomplete
+        from experiments.fixtures import probes
+
+        self.session.kernel = Kernel(replace(probes(), budget=0))
+        text = self.enter("why score 14:00 1 0")
+        self.assertIn("incomplete", text)
+        self.assertNotIn("unknown", text)
+
+        self.session.kernel = Kernel(probes())
+        self.enter("probe A -2.0", "probe A -2.0")
+        snapshot = self.session.snapshot()
+        # Publish an exact-limit policy covering the current inputs only.
+        limit = replace(snapshot.policy, budget=snapshot.trace.work)
+        tick = self.session.kernel.revise("steward", 2, "cap", policy=limit)
+        self.session.tick = self.session.latest = tick
+        with self.assertRaises(Incomplete):
+            self.enter("probe B 3.0 7")
+        for command in ("show", "why below 1", "why 1"):
+            output = self.enter(command)
+            self.assertIn("incomplete", output)
+            for stale in ("accepted", "rejected", "Eligible report", "unknown", "conflicted"):
+                self.assertNotIn(stale, output)
+        self.enter("back")
+        self.assertIn("accepted", self.enter("why below 1"))
+        self.assertIn("incomplete", self.enter("latest"))
