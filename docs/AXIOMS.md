@@ -54,6 +54,19 @@ When relevant evidence, assumptions, interpretations, or rules change, reevaluat
 
 **Consequence:** Invalidate a faulty probe's evidential use rather than deleting its recorded output. Reevaluate every conclusion relying on that probe, including assumptions about its reliability. Keep a conclusion if another sufficient justification survives. A change of the world at a later time adds a new contextual claim; it does not by itself retract a valid earlier observation.
 
+### Knowledge origin and justification
+
+**Provisional application of A-001 through A-005; no new axiom is adopted.** Keep the origin of knowledge distinct from whether its content is accepted:
+
+| Origin | Evidence interpretation to retain |
+| --- | --- |
+| Firsthand observation | What an instrument or interface recorded, plus the assumptions connecting the record to a world claim. |
+| Inherited knowledge or testimony | Who asserted what, the cited basis, context, reliability assumptions, and any dependence on other reports. Established human knowledge can be acquired without independently repeating every discovery, while retaining a revisable justification. |
+| Simulation or external perception output | What a model produced, its interpretation and limitations, and the separate justification for applying it to the target environment. |
+| Inferred or independently discovered knowledge | Premises, rule or search procedure, built-in assumptions, and the evidence used to evaluate the conclusion. Novelty is not evidence of truth. |
+
+No source category is automatically infallible, and firsthand sensing is not automatically superior to well-supported inherited knowledge. The acquisition routes are defined in [architecture](ARCHITECTURE.md#cognitive-development-and-knowledge-acquisition). Acceptance criteria and source-reliability updates remain [open](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance). Foundational commitments are explicit starting assumptions under review, not empirical truths established by the mere existence of a sensor or teacher.
+
 ### Draft operational consequences
 
 These are a proposed way to make the axioms testable, not a selected schema or implementation:

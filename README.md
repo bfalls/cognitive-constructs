@@ -13,7 +13,7 @@ This repository, `bfalls/cognitive-constructs`, is the single authoritative sour
 | [Axioms](docs/AXIOMS.md) | Five draft principles for truth, evidence, and belief revision, with their discussion history. |
 | [Cognitive kernel](docs/COGNITIVE-KERNEL.md) | Candidate primitives and the proposed minimal kernel. |
 | [Decisions](docs/DECISIONS.md) | Accepted decisions and supersession history. |
-| [Experiments](docs/EXPERIMENTS.md) | Five proposed experiments, evaluation criteria, and future run records. |
+| [Experiments](docs/EXPERIMENTS.md) | Experiment proposals, candidate domains, evaluation criteria, and future run records. |
 | [Open questions](docs/OPEN-QUESTIONS.md) | Unresolved scientific, philosophical, and technical issues. |
 | [Status](docs/STATUS.md) | Current state and next research steps. |
 | [Agent instructions](AGENTS.md) | Discussion handoffs, evidence discipline, and repository working rules. |

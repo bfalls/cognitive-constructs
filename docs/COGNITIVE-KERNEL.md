@@ -34,9 +34,21 @@ Formal verification could establish that an inference follows from its premises 
 
 ## Interface questions for the first prototype
 
-The component table above describes responsibilities, not implemented APIs. Before implementation, specify observation and assertion formats, context and evidence references, kernel inputs and outputs, rule semantics, and the dependency information needed for revision. Keep learned concepts distinct from structure supplied by the environment or interface.
+The [architecture component table](ARCHITECTURE.md#candidate-architecture) describes responsibilities, not implemented APIs. Before implementation, specify observation and assertion formats, context and evidence references, kernel inputs and outputs, rule semantics, and the dependency information needed for revision. Keep learned concepts distinct from structure supplied by the environment or interface.
 
 No programming language, database, inference formalism, or implementation technology has been selected. Start with a limited kernel and restricted interface. Use [Experiments](EXPERIMENTS.md) to test its behavior and [Decisions](DECISIONS.md) to record choices once accepted.
+
+## Domain-independent mechanisms and acquired capabilities
+
+**Status: Provisional proposal.** The kernel supplies general operations and checks; domain knowledge, linguistic mappings, programming rules, and reusable solutions should be represented as acquired content where feasible. The [four development layers](ARCHITECTURE.md#cognitive-development-and-knowledge-acquisition) do not establish which operations must be innate. Keep that boundary explicit so a supplied solver or hidden teacher cannot be mistaken for independent learning.
+
+Observation adapters and domain tools supply inputs and measurable outcomes. A compiler, test runner, perception system, or teacher is not itself evidence that the kernel has acquired the concepts those tools already encode. Record their contribution and test what the kernel can explain, reuse, and revise independently. The [software-engineering experiment](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain) is a candidate test of this boundary, not an approved implementation plan.
+
+## Creativity as a capability to investigate
+
+**Status: Hypothesis, not an established capability or an added primitive.** Investigate whether composition, analogy, abstraction, hypothetical reasoning, and evaluation can produce useful novel solutions. Generating combinations is insufficient: candidates must be assessed for relevance, originality relative to the learner's prior knowledge, feasibility, and performance on the stated task. Deterministic search does not by itself establish or exclude creativity.
+
+Creativity may emerge from existing mechanisms, but the required representations, search strategy, and evaluation budget are unresolved. See [creative generalization questions](OPEN-QUESTIONS.md#q-010--creativity-and-long-term-capability) and the candidate extensions in [experiments](EXPERIMENTS.md#creativity-and-transfer-evaluation).
 
 ## Next specification work
 

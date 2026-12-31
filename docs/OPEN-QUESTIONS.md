@@ -83,6 +83,34 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 - How should the system handle conflicts among commitments, such as protecting privacy and preventing harm?
 - When facts are uncertain or commitments conflict, when may the system proceed, defer, or seek human judgment?
 
+## Q-008 — Development layers and observation boundaries
+
+**Status:** Open. **Related proposal:** [Development and observation interfaces](ARCHITECTURE.md#cognitive-development-and-knowledge-acquisition).
+
+- Which mechanisms and commitments must be innate, and which can be acquired without embedding the expected domain answers in the interface?
+- What common representation preserves the context, reliability, and interpretation of sensors, simulations, datasets, documents, testimony, and external perception outputs?
+- What evidence distinguishes the kernel's own concept acquisition from semantics supplied by a teacher, adapter, or perception system? How can an external LLM perception component be kept optional and separate from runtime reasoning?
+- How should the minimal-knowledge baseline be compared with inherited-knowledge learning without assuming that independent rediscovery is necessary or that imported claims are already accepted?
+- What tests demonstrate operational understanding through use, transfer, and revision? What, if anything, could they establish about subjective experience?
+
+## Q-009 — Software-engineering milestone and domain independence
+
+**Status:** Open. **Related proposal:** [E-006](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain).
+
+- What smallest bounded task would exercise semantic solution construction, code generation, execution feedback, failure analysis, and retained learning?
+- Which representations, language tools, and requirement interface are necessary, and how will their supplied knowledge be disclosed? No technology selection is implied.
+- What checks beyond passing supplied tests would reveal overfitting or misunderstood requirements?
+- What transfer task would show that the underlying kernel is domain-independent rather than a collection of programming-specific solvers?
+
+## Q-010 — Creativity and long-term capability
+
+**Status:** Open. **Related hypothesis:** [Creativity through existing mechanisms](COGNITIVE-KERNEL.md#creativity-as-a-capability-to-investigate).
+
+- How should novelty, usefulness, and feasibility be evaluated relative to prior instruction and retained knowledge, rather than inferred from unfamiliar-looking output?
+- Can composition, analogy, abstraction, and hypothetical reasoning yield meaningful creative generalization within practical search and memory budgets?
+- What evidence would demonstrate autonomous concept formation and scalable reasoning beyond a bounded domain?
+- How would general-purpose language and capability parity with Claude or ChatGPT be defined and benchmarked? Which capabilities would remain unmet even after success on software tasks?
+
 ## Existing research questions
 
 The following questions are carried forward from the original project note. All remain open.

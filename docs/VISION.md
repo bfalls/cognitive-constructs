@@ -22,9 +22,9 @@ Unlike a conventional LLM, the knowledge in this approach can be inspected and m
 
 ### Learning like a human baby
 
-The longer-term ambition is a system that starts with little or no acquired knowledge and develops through experience, analogous to the development of a human infant.
+The proposed refinement is to use the baby analogy for cognitive development: acquiring concepts, testing expectations, correcting beliefs, and building abstractions. It does not require reproducing human sensory organs, biological development, or childhood. An initially empty acquired knowledge base remains a useful controlled experiment, not a requirement to rediscover established human knowledge before doing useful work.
 
-This does not mean starting without structure. A newborn has innate biological capabilities. An artificial system could likewise begin with a small set of cognitive mechanisms, sensory interfaces, and learning objectives, while its acquired concepts and beliefs remain initially empty.
+The system would begin with a small set of innate cognitive mechanisms and explicitly identified foundational commitments, then learn through instruction, experience, and reasoning. The proposed [development layers and observation interfaces](ARCHITECTURE.md#cognitive-development-and-knowledge-acquisition) distinguish supplied structure from what is acquired or discovered.
 
 A possible developmental cycle:
 
@@ -43,6 +43,16 @@ An important objective is to distinguish concepts the system discovers independe
 Yann LeCun's Joint Embedding Predictive Architecture (JEPA) is relevant because it learns abstract representations and predicts in representation space instead of reconstructing every detail of an observation or predicting the next language token.
 
 JEPA and the proposed architecture share an interest in learning world models through observation. However, JEPA relies on learned numerical representations and prediction. The proposed system would explore explicit, inspectable concepts, relationships, and reasoning operations. JEPA may inform the design but is not a required dependency.
+
+## Operational understanding and long-term ambition
+
+**Status: Provisional research direction.** Operational understanding means being able to use a concept to explain, predict, reason, or solve tasks and to revise that use when evidence changes. Useful knowledge need not depend on firsthand physical sensory experience. Describing chocolate or pain from reports does not establish subjective experience; consciousness and felt experience are not prerequisites adopted by this project.
+
+The long-term objective includes problem solving, software construction, and creative work comparable in breadth to tools such as Claude and ChatGPT, without depending on an LLM as the runtime reasoning engine. Capability parity is unproven and has no established schedule or benchmark definition. General-purpose natural language, autonomous concept formation, creativity, and scalable reasoning remain significant research challenges. Determinism provides repeatability under defined conditions, not correctness or general intelligence.
+
+A proposed milestone is to investigate a self-learning software engineering system over a domain-independent cognitive kernel. Software engineering is a candidate experimental domain, not a redefinition of the product as a coding assistant. See the [experiment proposal](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain) and [current status](STATUS.md).
+
+Research basis: the “refine the baby analogy rather than abandon it” discussion in [Cognitive Kernel Architecture](https://chatgpt.com/c/6b35a192-6d28-83e8-b3da-b6def6827824). These recommendations have not been adopted as architectural decisions.
 
 ## References and related work
 
