@@ -21,6 +21,26 @@ The first prototype should focus on one cognitive capability at a time rather th
 
 Implement a small candidate set of operations and specify their input/output semantics, preconditions, postconditions, and invariants. Test composition, reproducibility, and explanation traces. Investigate formal verification of a limited subset.
 
+#### E-001 temporal reasoning scenarios
+
+**Status: Proposed tests within E-001; none has been run.** Use the [kernel time distinctions](COGNITIVE-KERNEL.md#time-in-knowledge-representation) to specify fixture inputs, query target and evaluation times, known validity bounds, and expected judgments before execution. These scenarios do not add an experiment or an axiom.
+
+A fictional football fixture can specify a score of 1–0 at match minute 10, 1–1 at minute 20, and 2–1 at minute 30. Keep the evaluator's complete event history separate from the reports supplied to the learner. Point observations do not by themselves disclose intervening transitions or current validity. Declare any complete transition history, interval evidence, persistence rule, or trusted correction separately; do not embed those answers in the observation interface.
+
+| Proposed test | Expected behavior to specify and check |
+| --- | --- |
+| Historical query | After learning later scores, answer a query for minute 10 from the applicable evidence for minute 10; distinguish the best current reconstruction from what was believed at an earlier evaluation time. |
+| Changing world states | Represent 1–0 at minute 10 and 1–1 at minute 20 as potentially compatible states at different times, not a contradiction or automatic retraction of the earlier score. |
+| Stale observation | A report newly recorded at minute 35 that describes minute 20 must retain that observation scope; do not present 1–1 as the current score solely because the report is recent. |
+| Unknown current state | Given only earlier point observations and no justified persistence, return unknown for the score at minute 35, while optionally reporting the last observed score and its time. Missing evidence does not establish that the score changed or stayed the same. |
+| Matching-context contradiction | Supply incompatible scores for the same match, time, and score definition, or demonstrably overlapping asserted intervals. Retain and evaluate the conflict; distinct times or uncertain overlap do not automatically establish a contradiction. |
+| Historical correction | In a separate error-injection variant, establish that a previously accepted report for minute 10 was mistaken. Correct that historical belief and dependent conclusions, retaining the original report and the reason for revision. This is different from a goal scored later. |
+| Preserve valid history | Supply later legitimate state transitions without counterevidence about minute 10. Retain the supported earlier score and its historical conclusions; end or qualify current applicability rather than erasing valid history. |
+| Derived temporal validity | Infer “home team leading” from 1–0 only for the supported time or interval. Do not carry it into the later draw; withdraw conclusions dependent on an invalidated persistence assumption while retaining independent support. Include a rule explicitly relating different times to check that temporal relations are preserved. |
+| Delayed and out-of-order observations | Deliver older and newer observations in differing arrival orders with distinct observation, reporting, and recording times. Reconstruct supported chronology without overwriting it with arrival order, recompute affected conclusions, and reproduce results for an identical ordered history. Do not assume order-independent convergence without an explicit policy. |
+
+Across these cases, vary known, unknown, and partially established validity intervals, uncertain boundaries, and a declared persistence rule that is later withdrawn. Assess unresolved answers and preserved justifications as well as answers returned. No passing outcome is claimed; these tests must expose unsupported temporal extrapolation and accidental loss of historical knowledge.
+
 ### Experiment 2: Discover an ordered dimension
 
 Provide an initially unlabeled stream of scalar observations and opportunities to compare or change the observed state. Test whether the learner discovers ordering, changes, and meaningful groupings. Introduce human labels separately and evaluate whether they map to the discovered representations. Document what the interface already reveals about the underlying dimension.

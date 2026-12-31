@@ -54,6 +54,20 @@ When relevant evidence, assumptions, interpretations, or rules change, reevaluat
 
 **Consequence:** Invalidate a faulty probe's evidential use rather than deleting its recorded output. Reevaluate every conclusion relying on that probe, including assumptions about its reliability. Keep a conclusion if another sufficient justification survives. A change of the world at a later time adds a new contextual claim; it does not by itself retract a valid earlier observation.
 
+### Temporal implications of A-001 through A-005
+
+**Status: Provisional clarification of the existing five axioms, not a sixth axiom.** The [kernel temporal proposal](COGNITIVE-KERNEL.md#time-in-knowledge-representation) defines the time distinctions; these are their epistemic implications.
+
+| Existing axiom | Temporal implication |
+| --- | --- |
+| A-001 | Evaluate a proposition at its stated time or interval and relevant temporal precision. The time of learning a claim is not automatically the time it describes. Unresolved temporal scope remains explicit. |
+| A-002 | Preserve when evidence was observed, reported, and recorded, together with the basis for its claimed validity. A recent report can describe an old event; timestamp recency alone does not justify a current-state belief. |
+| A-003 | Preserve temporal premises, rule applicability, and any persistence assumptions in a conclusion's justification. A rule may relate different times explicitly; inference must not silently extend a conclusion beyond the times warranted by that rule and its premises. |
+| A-004 | Different values at different times can represent change rather than contradiction. Check incompatibility only within matching or demonstrably overlapping temporal scopes and other matching conditions. Unknown overlap calls for clarification; missing current evidence permits an unknown current state. |
+| A-005 | Distinguish a world-state transition from correction of a belief about that state. A transition can end a state's applicability without making it false at an earlier time. A correction revises the affected historical claim and dependent conclusions while retaining the original report and judgment history. |
+
+A historical proposition may remain currently accepted as a statement about the past while its content no longer describes the present. Conversely, preserving a previously accepted judgment for audit does not preserve its factual acceptance after a justified correction. Do not erase valid historical knowledge merely because the world changed, or retain an erroneous historical belief merely because it was once accepted. Proposed cases are part of [E-001](EXPERIMENTS.md#e-001-temporal-reasoning-scenarios).
+
 ### Knowledge origin and justification
 
 **Provisional application of A-001 through A-005; no new axiom is adopted.** Keep the origin of knowledge distinct from whether its content is accepted:

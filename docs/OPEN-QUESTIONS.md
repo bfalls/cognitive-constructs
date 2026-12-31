@@ -34,6 +34,8 @@ Resolve the following before treating any axiom set as established:
 - Can conflicting evidence be outweighed, or must judgment always be suspended? What explanation must accompany that choice?
 - Does the engine need numerical uncertainty initially, and how would any thresholds be justified?
 
+- How should information freshness and source age affect support at a query's target time, independently of reporting or recording recency? When, if ever, is an explicit persistence assumption justified?
+
 ## Q-003 — Context, interpretation, and explicit negation
 
 **Status:** Open. **Related draft:** A-001 and A-004 in [Axioms](AXIOMS.md).
@@ -43,6 +45,9 @@ Resolve the following before treating any axiom set as established:
 - How should changes to interpretation revise downstream conclusions without losing the original report?
 - Which relations have a well-defined explicit negation? How do measurement intervals and graded categories affect contradiction detection?
 
+- How should [the proposed time distinctions](COGNITIVE-KERNEL.md#time-in-knowledge-representation) be represented, including known, unknown, and partially established validity intervals, uncertain or inclusive/exclusive endpoints, clock precision, and overlap?
+- How should a historical proposition, an atemporal proposition, and a time-dependent proposition be interpreted without treating missing temporal scope as timelessness or indefinite validity?
+
 ## Q-004 — Formal rules and conflict containment
 
 **Status:** Open. **Related draft:** A-003 and A-004 in [Axioms](AXIOMS.md).
@@ -51,6 +56,8 @@ Resolve the following before treating any axiom set as established:
 - Should the prototype use a paraconsistent logic, consistent working subsets, or another approach? The draft's four evidence configurations do not settle this choice.
 - What scoped completeness assumptions, if any, permit inference from missing information?
 - How are deductive rules separated from defeasible induction and abduction, and how are changes to rules validated and versioned?
+
+- Which inference rules preserve simultaneous validity, and which explicitly relate earlier and later states? How should rule validity and persistence assumptions constrain derived intervals without inventing missing temporal support?
 
 ## Q-005 — Revision, cycles, and reproducibility
 
@@ -63,6 +70,9 @@ Resolve the following before treating any axiom set as established:
 - Is reproducibility for an identical ordered history sufficient, or must equivalent final evidence sets produce the same result regardless of arrival order?
 - What audit history must be retained, and how can it be summarized without losing the ability to explain revisions?
 
+- How should late reports, interval refinements, and corrections propagate through temporal dependencies while preserving unaffected historical knowledge? How are a world-state change and a correction of past belief distinguished in the revision record?
+- What judgment history supports both queries about past reality and queries about what was believed at an earlier evaluation time, including delayed and out-of-order evidence?
+
 ## Q-006 — Testing sufficiency and minimality
 
 **Status:** Open. **Related draft:** A-001 through A-005 in [Axioms](AXIOMS.md).
@@ -71,7 +81,7 @@ Resolve the following before treating any axiom set as established:
 - Which counterexample would demonstrate that a candidate is too strong, too weak, or missing a necessary constraint?
 - What trusted initial commitments are unavoidable, and how will the prototype disclose them without confusing them with learned knowledge?
 - What expected outcomes should be specified for missing evidence, duplicated testimony, mismatched contexts, unresolved conflict, faulty sensors, alternate support, unsupported cycles, and changes over time?
-- Can the existing experiments test these commitments independently enough to identify which one fails?
+- Can the existing experiments test these commitments independently enough to identify which one fails? In particular, do the [E-001 temporal scenarios](EXPERIMENTS.md#e-001-temporal-reasoning-scenarios) distinguish unsupported persistence, missing temporal scope, and faulty revision?
 
 Answers should lead to a revised draft or an explicit adoption decision supported by evidence. No empirical validation or proof of minimality is currently recorded.
 

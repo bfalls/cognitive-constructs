@@ -38,6 +38,36 @@ The [architecture component table](ARCHITECTURE.md#candidate-architecture) descr
 
 No programming language, database, inference formalism, or implementation technology has been selected. Start with a limited kernel and restricted interface. Use [Experiments](EXPERIMENTS.md) to test its behavior and [Decisions](DECISIONS.md) to record choices once accepted.
 
+## Time in knowledge representation
+
+**Status: Provisional specification proposal.** Treat time as a first-class component of represented claims, evidence, queries, and justifications. This does not select a temporal logic, storage schema, timestamp format, or new cognitive primitive. It elaborates the [temporal implications of the five axioms](AXIOMS.md#temporal-implications-of-a-001-through-a-005).
+
+| Time concept | Proposed meaning |
+| --- | --- |
+| Observation time | When a source measured or witnessed the relevant event or state; it may itself be uncertain or span a period. |
+| Reporting time | When the source issued the report about that observation or claim. |
+| Recording time | When the engine ingested or stored that report; delayed arrival need not imply a recent observation. |
+| Validity interval | The time or interval over which a proposition is asserted or justified to apply in its domain. It is not the period for which the engine has stored or accepted it, nor a guarantee that the assertion is true. |
+| Evaluation time | When the engine evaluates a claim or query using a specified evidence state. The query's target time can be earlier, later, or the same time; it must be represented separately. |
+
+These concepts may coincide but must not be silently substituted for one another. Preserve the time basis, precision, and known ordering of events; match minutes, wall-clock times, and uncertain timestamps cannot be compared without an explicit interpretation. A query such as “what was the score at minute 10?” must be distinguished from “what did the engine believe then?” The latter also requires the judgment history and evidence available at the earlier evaluation time.
+
+### Proposition scope and interval knowledge
+
+- **Atemporal propositions:** Intended to hold independently of changing world states within explicit definitions or assumptions, such as a mathematical relation. Their evidence and acceptance history still have times. Do not infer timelessness simply because a timestamp is absent.
+- **Historical propositions:** Refer to a specified past event, instant, or interval. They can be evaluated again later and corrected without being reinterpreted as present-state assertions.
+- **Time-dependent propositions:** Describe changing states, such as a match score. They need a temporal scope for an answer to be meaningful. A time-dependent claim can also be historical when queried about the past; these labels are not mutually exclusive types.
+
+Support known, unknown, and partially established validity intervals. Distinguish an established instant or bounded interval from unknown scope, an uncertain boundary, a known start with an unknown end, or bounds that constrain but do not determine an interval. Unknown endpoints do not mean unbounded validity, and two point observations alone do not establish continuous validity between them. An explicitly asserted unbounded interval is a separate claim requiring justification. Endpoint inclusion, temporal precision, and overlap rules remain [open specification questions](OPEN-QUESTIONS.md#q-003--context-interpretation-and-explicit-negation).
+
+### Freshness, inference, and revision
+
+The latest recorded or observed value is not automatically the current value. At a query's target time, require relevant support or an explicit, scoped persistence assumption; otherwise allow “current state unknown” while retaining “last observed value at time t.” Freshness measures evidence age and relevance, not truth by itself. A persistence rule must identify its domain, conditions, validity horizon if any, and grounds for withdrawal; no universal expiry or default persistence policy is selected.
+
+Derived conclusions must retain the temporal conditions of their premises and rules, including any assumed persistence. Simultaneous premises require justified temporal overlap; rules about transitions or earlier/later events must retain those relationships instead of merely intersecting all premise intervals. Reevaluation must follow affected temporal dependencies when evidence, interval boundaries, or persistence assumptions change.
+
+Treat real changes, delayed evidence, and corrections as distinct events. New evidence can refine a past validity interval without proving that the earlier state was wrong. A correction can instead withdraw support for a historical belief. Preserve unaffected historical claims, independently supported conclusions, and the audit trail of previous judgments. Reporting or arrival order must not replace the represented event chronology; whether all arrival orders should converge to the same final judgments remains open in [Q-005](OPEN-QUESTIONS.md#q-005--revision-cycles-and-reproducibility).
+
 ## Domain-independent mechanisms and acquired capabilities
 
 **Status: Provisional proposal.** The kernel supplies general operations and checks; domain knowledge, linguistic mappings, programming rules, and reusable solutions should be represented as acquired content where feasible. The [four development layers](ARCHITECTURE.md#cognitive-development-and-knowledge-acquisition) do not establish which operations must be innate. Keep that boundary explicit so a supplied solver or hidden teacher cannot be mistaken for independent learning.
