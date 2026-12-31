@@ -1,0 +1,89 @@
+# Foundational axioms
+
+Draft research reference. No axiom set has been adopted. [Open questions](OPEN-QUESTIONS.md) retain unresolved choices; [decisions](DECISIONS.md) record adoption only when explicit.
+
+## Foundational axioms — unresolved
+
+No foundational axiom set has been adopted. The immediate research priority is to define how the system evaluates truth claims, evidence, conflicting reports, and belief revision before finalizing the kernel.
+
+### Initial discussion — retained for history
+
+The truth discussion proposed four starting points for evaluation:
+
+1. Claims need explicit conditions under which they can be evaluated as true or false.
+2. Accepted beliefs need traceable justifications; testimony records a reported claim and does not establish its truth automatically.
+3. Deductive conclusions depend on their premises; loss of support requires reevaluating dependent conclusions.
+4. The system may suspend judgment, retain competing hypotheses, and seek discriminating evidence.
+
+These are candidate principles from the discussion, not adopted axioms. See [Open Questions#Q-001 — Truth and foundational axioms](OPEN-QUESTIONS.md#q-001--truth-and-foundational-axioms). Formal correctness of inference and factual reliability of premises remain distinct.
+
+
+### Draft v0.1 — Five candidate axioms
+
+**Status:** Draft for review; not adopted, implemented, or experimentally validated. This expands the four starting points above into five candidate commitments. Minimality and sufficiency have not been demonstrated.
+
+Here, an axiom is a proposed constraint on how the engine represents and evaluates claims. These commitments do not establish an infallible method for discovering truth. A claim's truth concerns whether what it asserts holds under its interpretation and conditions; acceptance is the engine's revisable judgment given available evidence. Acceptance does not make a claim true, and withholding acceptance does not make it false.
+
+#### A-001 — Evaluate interpreted claims under explicit conditions
+
+A truth judgment applies to an interpreted proposition with a specified scope. Entity identity, time, place, units, and other relevant conditions must be represented when they affect meaning or applicability. Unresolved meaning or scope must remain explicit rather than being silently supplied.
+
+**Consequence:** “The sample is cold” cannot be compared with “the sample is hot” until the sample, relevant time, and category meanings are aligned. Different times or meanings may explain an apparent contradiction. Missing context does not prove either statement false. Interpretation itself is revisable and must retain its provenance.
+
+#### A-002 — Acceptance requires traceable, noncircular justification
+
+Every accepted empirical belief must have a recorded justification linking it to evidence and the assumptions used to interpret that evidence. Every accepted deduction must identify its premises and rule. Built-in definitions and axioms must be explicitly identified as commitments. A claim cannot supply its own justification through repetition or a cycle of dependent claims with no independent support.
+
+**Consequence:** A probe output supports “probe P reported value V” directly within the interface model. Inferring the sample's temperature also depends on calibration, placement, timing, and other measurement assumptions. A teacher's assertion establishes a report; acceptance of its content needs an explicit source-reliability or other justification. Evidence records may be challenged or invalidated without erasing their history. Copying one report does not create independent corroboration.
+
+#### A-003 — Inference preserves its conditions and dependencies
+
+A derived conclusion is warranted only to the extent licensed by its premises, applicable rule, and scope. Deductive validity must be distinguished from empirical support. Induction and abduction produce defeasible hypotheses or judgments, not deductive guarantees. Conclusions retain the dependencies needed to reevaluate them when premises, interpretations, or rules change.
+
+**Consequence:** A valid proof from an unsupported premise remains conditional. A conclusion with two independently sufficient justifications need not lose acceptance when only one is withdrawn. Self-supporting dependency cycles cannot keep a conclusion accepted after its external support is removed.
+
+#### A-004 — Missing or conflicting support permits suspended judgment
+
+Absence of support for a claim is not support for its negation unless an explicit, scoped completeness assumption licenses that inference. Evidence for and evidence against a claim must remain distinguishable. When both are present, retain the conflict and prevent it from licensing unrelated conclusions. A conflict must not be resolved merely by arrival order, repetition, or an arbitrary preference for an existing belief.
+
+**Consequence:** For a proposition P, track whether there is currently qualifying support for P and for its explicit negation under the same conditions: neither, positive only, negative only, or both. These are evidence configurations, not four declarations of objective truth, confidence levels, or an adopted logic. Positive-only support does not automatically establish acceptance. “False” must not be used as a synonym for “not accepted.” Ambiguity about meaning is recorded separately from an evidence conflict.
+
+#### A-005 — Revision follows changed justification and preserves history
+
+When relevant evidence, assumptions, interpretations, or rules change, reevaluate affected claims and their transitive dependents against their remaining justifications. Preserve prior states and the reason for each change. Unsupported claims may lose acceptance; newly supported claims may gain it. Independent support and unaffected beliefs must be retained unless their own justification changes.
+
+**Consequence:** Invalidate a faulty probe's evidential use rather than deleting its recorded output. Reevaluate every conclusion relying on that probe, including assumptions about its reliability. Keep a conclusion if another sufficient justification survives. A change of the world at a later time adds a new contextual claim; it does not by itself retract a valid earlier observation.
+
+### Draft operational consequences
+
+These are a proposed way to make the axioms testable, not a selected schema or implementation:
+
+- Give claims stable identifiers, interpretations, contexts, and explicit negations where defined.
+- Give evidence records identifiers, origins, observation and recording times when relevant, applicability conditions, and any shared upstream source.
+- Give justifications references to evidence, premises, rules, and assumptions; distinguish alternative sufficient justifications from premises jointly required by one justification.
+- Keep evidence configuration separate from acceptance status and from source or measurement uncertainty. No numerical confidence model or acceptance threshold is selected.
+- Record revision events with the triggering change, affected justifications, and before/after judgments. Recompute support so cycles cannot manufacture or preserve support without a valid basis.
+- Make any tie-breaking, iteration order, stopping rule, and configuration explicit so the same initial state and ordered event history produce the same result. Identical final evidence sets need not produce identical states unless order independence is separately established.
+
+The draft requires conflict containment but does not choose a paraconsistent logic, a classical-consistent working subset, or another formalism. Selecting rules that actually enforce these constraints remains open in [Open Questions](OPEN-QUESTIONS.md).
+
+### Worked thought experiment — Disagreeing probes
+
+This is an illustrative walkthrough, not an experiment result. Let P mean “sample S has a temperature below 0 °C at time t and location L.” Probe A reports −2 °C and probe B reports +3 °C. Assume, provisionally, that their measurement intervals do not cross 0 °C and that each probe measures the same location and time. Their reports are compatible as records of what each probe reported; the temperature conclusions inferred from them conflict if both measurement justifications are provisionally eligible.
+
+| Event | Required handling under the draft |
+| --- | --- |
+| Both reports arrive | Preserve both reports and their measurement assumptions. Record support for P and its negation; flag the empirical conflict. Suspend an unqualified temperature judgment pending a justified resolution. |
+| Timing or placement turns out to differ | Revise the interpretation or context. Recheck whether there is still a conflict about one proposition. Preserve the initial interpretation and reason for correcting it. |
+| A reference check supplies evidence that probe B is miscalibrated | Record the check and its assumptions. If the evaluation policy warrants invalidating B's measurement justification, remove that justification from current support and reevaluate dependents. The reference is also fallible. |
+| A separate justification for a dependent conclusion survives | Retain the conclusion if that justification still meets the acceptance policy. Do not withdraw it merely because one supporting path failed. |
+| No check discriminates between explanations | Keep the conflict unresolved and retain the competing explanations. Determinism permits a reproducible “unresolved” result. |
+| The sample later warms | Add a claim for the later time. Do not treat a later temperature as proof that the earlier claim was mistaken. |
+
+The checks, evidence policy, and expected outcomes must be specified before running the scenario in [Experiments](EXPERIMENTS.md). No scenario outcome is reported here.
+
+### Why these five are the proposed minimum
+
+Each commitment addresses a different failure mode: comparing different meanings or contexts (A-001), accepting unsupported or circular claims (A-002), overstating what an inference establishes (A-003), confusing ignorance with falsity or letting conflict justify anything (A-004), and retaining stale conclusions or deleting valid alternatives during revision (A-005). This is an engineering rationale for a small starting set, not a proof that no smaller or different set would suffice.
+
+Acceptance policies, source reliability, formal logic, representation, and revision algorithms remain unresolved in [Open Questions#Q-002 — Evidence eligibility and acceptance](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) through [Open Questions#Q-006 — Testing sufficiency and minimality](OPEN-QUESTIONS.md#q-006--testing-sufficiency-and-minimality).
