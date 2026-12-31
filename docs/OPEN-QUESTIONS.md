@@ -155,6 +155,10 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 
 **Open.** Under the [storage proposal](STORAGE-ARCHITECTURE.md), which index can certify opposing coverage after a newly discovered origin link? What freshness and rollback rules should govern disconnected readers after a critical correction? How should expert review, public challenges and disclosure restrictions interact? Which measured workload would justify moving beyond local persistence, and which percentile should govern each target?
 
+## Q-015 — Ontology boundaries
+
+**Open after [initial E-007](EXPERIMENTS.md#e-007-initial-scientific-ingestion).** What test of incoming as well as outgoing axioms licenses a shared property mapping across RO and BFO? When do inverse differences indicate aliases, temporal specialization or a genuine exclusion? How should membership, restrictions and property context survive grounding without inventing missing witnesses? Can revisions add paths beyond the initial rule domain without stale conclusions?
+
 ## Stage 3 contract boundaries
 
 The [Stage 3 draft](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) proposes full rebuilding, finite instants and frozen opposition checks. Does blocking a clean deduction because of an opposing route through a disputed premise cause excessive suspension? Can incremental evaluation reproduce all exclusions, alternatives and pending states?

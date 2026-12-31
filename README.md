@@ -58,3 +58,7 @@ For an optional replay, run `python3 -B -m experiments.console < experiments/sam
 From the repository root with Python 3.11+ run `python3 -B -m unittest discover -s tests -v`. Only the standard library is required. [Kernel](src/kernel.py) contains the generic in-memory evaluator. [Fixtures](experiments/fixtures.py) supply score and probe rules. [Tests](tests/test_kernel.py) supply controls and external expectations. [Results](docs/EXPERIMENTS.md#execution-records) describe the limits of these cases.
 
 [Experiments](experiments/) contains the local console, shared fixtures and sample. See [experiment plans](docs/EXPERIMENTS.md) before conducting work. Existing [MIT licensing](LICENSE) and `.gitattributes` are retained.
+
+## Replay E-007
+
+Follow the [isolated installation and replay guide](experiments/e007/README.md) for the pinned BFO and RO cores. This study uses RDFLib in a separate evaluation environment. The existing kernel tests and console still use only the standard library. See [results](docs/EXPERIMENTS.md#e-007-initial-scientific-ingestion) for the fragment and limitations.

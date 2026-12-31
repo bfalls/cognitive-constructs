@@ -67,6 +67,12 @@ The discussion favored investigating PostgreSQL for writes and compact graph str
 | [Compressed Sparse Row](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_matrix.html) | Use offsets per subject into contiguous neighbor arrays. Build a transpose for incoming edges. | Structural edits can require rebuilding. A Boolean cell can erase multiple grounds. Keep every assertion reference and measure reverse-index space. |
 | [Versioned object storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) | Address Bronze artifacts and Gold segments by manifest and version, share large releases and retain previous objects. | Transfer latency, egress, deletion controls and storage growth. Versioning alone cannot enforce immutability or publish a coherent collection atomically. |
 
+### Lessons from the first ingestion trial
+
+The [bounded release replay](EXPERIMENTS.md#e-007-initial-scientific-ingestion) preserved two publishers’ 47 direct edge records behind 35 distinct subclass assertions. Keep the source-to-assertion mapping many-to-one. Each anonymous reference needs its own graph scope. Role and release must survive ID compaction even for identical labels. A hash of a rendered term may change when the parser changes. Require an explicit migration check before reusing evidence IDs across compiler profiles.
+
+The trial used a ground rule set larger than its admitted evidence set. An edge insertion outside the original binding domain can require new joins. Future readers must compare regenerated bindings, opposing paths, alternative grounds and withdrawal behavior before reusing prior explanations. The current inspection count excludes canonicalization and grounding. Report these costs separately. The two JSONL files tested interchange determinism only. The storage benchmark remains unrun.
+
 ## Proposed evaluation
 
 **Unrun engineering hypotheses.** No production choice, timing guarantee or validated capacity follows from these targets. [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) retains its existing progression. The following scalability study would use its validated outputs later.

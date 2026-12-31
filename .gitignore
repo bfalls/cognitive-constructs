@@ -1,0 +1,4 @@
+.venv/
+.e007/
+__pycache__/
+*.py[cod]

@@ -12,7 +12,7 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-004 | Concept composition and causal learning | Proposed | Not run; none recorded. |
 | E-005 | LLM-assisted acquisition | Bounded run | Structured lesson corrected and reused offline. |
 | E-006 | Software engineering as a learning domain | Provisional proposal | Not run; none recorded. |
-| E-007 | [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) | Next proposed ingestion study | Unrun. |
+| E-007 | [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) | Bounded run | [Two reproducible builds](#e-007-initial-scientific-ingestion), 121 scoped judgments. Further gates open. |
 
 ## Initial proof-of-concept experiments
 
@@ -207,7 +207,7 @@ Investigate whether the system can retain both reports, track their contexts, pr
 
 ## Proposed follow-up evaluations
 
-- **E-007.** The [ingestion plan](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) owns hypotheses, controls and scale gates. Start with a pinned scientific module and independent expectations. Add a dated run here before execution.
+- **E-007.** See [initial scientific ingestion](#e-007-initial-scientific-ingestion) for the first bounded trial and [remaining gates](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) for extensions.
 - **E-003.** The [fictional battery scenario](ACTIVE-KNOWLEDGE-ACQUISITION.md#vehicle-battery-evaluation) extends the [consensus controls](#e-003-consensus-independence-test) to task applicability and unnecessary action. No planning run has occurred.
 
 ## E-006 — Software engineering as a learning domain
@@ -290,3 +290,47 @@ A separate cumulative probe replay appended only the missing copies at each step
 ### Interpretation
 
 Consensus is neither necessary nor sufficient for objective truth. The conflict controls test resistance to repetition. Permissions represent externally assigned reporting roles. The kernel cannot detect an opinion disguised as an authorized observation. The finite counterexample uses a supplied implication for one tray and inspection. Applicability and explicit opposition are separate from withdrawing a justification. There is no automatic universal reasoning, automatic discovery of hidden copying or guarantee that declared disjointness establishes actual independence. Dependency set size and snapshot copies still affect costs outside the rule scan count.
+
+## E-007 initial scientific ingestion
+
+### Pre-run contract
+
+2026-12-31, local arm64, Python standard library plus pinned RDFLib. First bounded acquisition and compilation under D-005. Hypothesis: two pinned cores can replay to identical canonical records and expose all omissions while the unchanged finite evaluator reproduces reviewed subclass consequences. This phase ends at the in-memory bridge.
+
+Freeze BFO release-2024-01-29 and RO v2026-09-04 core.owl per the acquisition manifest. Treat RO's embedded subset as a separate interpretation pending comparison. Inspect the complete named class and object property sets up to 120 combined IDs. Only BFO named subclass edges enter the reasoning trial. Freeze external controls before running: BFO 0000040 → 0000004 → 0000002 → 0000001, also 0000015 → 0000003 → 0000001. Expect the first two-hop and three-hop results with authorization, unknown in reverse and on unrelated or unsupported relations. Preserve the restriction on 0000040 separately. Inject shared IRIs, same labels, imports, unsupported expressions, a separate opposition and alternative grounds. Expect explicit conflict, loss of ungrounded descendants after withdrawal, intact independent support, and refusal of damaged or unpinned inputs.
+
+Require two clean offline compilations, identical bytes and IDs, complete triple accounting, zero unsupported warranted conclusions and every warranted route traceable. Record SHA-256, release identities, graph counts, withheld constructs, compilation wall time, process peak RSS, rules, inspections and work. Limit each source to 2 MiB, each graph to 10,000 triples, each build to 60 seconds and 512 MiB observed peak RSS, kernel to 1,000,000 work units. Stop on divergence. Use the existing 38 tests as the unchanged regression control. Record failures before justified retries.
+
+**Pilot and retry rationale.** The first ad hoc summary indexed a triple field on a release row and raised KeyError. Filtering by record kind fixed the inspection. The first automated run passed 3/5. The synthetic ontology IRI coincided with its alternative class. Header classification hid that declaration and the bridge rejected the missing predicate. Separate fixture identities, narrow header recognition and quarantine mixed roles. Retest with deliberate punning, whole-graph accounting, independent closure and two fresh offline builds. No change to the evaluator.
+
+### Sources and admission boundary
+
+Use the [replay instructions and rights notices](../experiments/e007/README.md) and [release lock](../experiments/e007/manifest.json) for exact URLs, SHA-256, ontology and version IRIs, attribution and licenses. Verified both tag resolutions against GitHub and compared the tagged files’ Git blob identities with the acquired bytes. The RDF/XML ontology, version and license fields agreed with the pins. Both declared empty import sets.
+
+- [BFO release-2024-01-29](https://raw.githubusercontent.com/BFO-ontology/BFO-2020/044490fc5100ffed6df7d4d15cbc167698b6fdee/src/owl/bfo-core.owl), commit `044490fc5100ffed6df7d4d15cbc167698b6fdee`, 97,258 bytes. Acquired 2026-12-31T22:14:13+00:00 UTC (local cache creation time).
+- [RO v2026-09-04](https://raw.githubusercontent.com/oborel/obo-relations/091f4761ec84657cc336d623e02006d6c351722c/core.owl), commit `091f4761ec84657cc336d623e02006d6c351722c`, 65,612 bytes. Acquired 2026-12-31T22:14:13+00:00 UTC (local cache creation time).
+
+The [RO Core background](https://oborel.github.io/obo-relations/ro-core/) describes an embedded BFO subset. All twelve RO named subclass pairs also appear in BFO. Among 14 shared classes and three shared properties, eight outgoing structural signatures differ. The label for BFO_0000054 varies (“has realization” versus “realized in”). BFO_0000066 has inverse BFO_0000183 in BFO and BFO_0000067 in RO. RO also supplies domain and range there. Distinct inverse names alone do not prove incompatibility because distinct IRIs need not denote different properties. These differences prevent automatic substitution. No explicit contradiction was detected among the admitted named edges. No full logical consistency check was performed.
+
+RO’s BFO_0000050 part-of carries a transitivity declaration and RO_0001900 context metadata pointing at RO_0001901. BFO distinguishes continuant parthood (BFO_0000176). A role may inhere over its own lifetime without being realized throughout. Preserve the original restrictions and temporal annotations. A binary property cannot be presumed to license a timeless rule. BFO’s named taxonomy alone supplied the primary evaluation view. RO served as a separate direct view and overlap control.
+
+### Observations
+
+Both clean offline processes (Python 3.15.2, RDFLib 7.2.1, macOS arm64, hash seeds 17 and 91) emitted **655034 bytes**, byte-for-byte identical including stable IDs. Silver SHA-256 was `fa5ef16f58cdc0317c0effc15d4623fa3a1703f0e0e765ac0158460728ae7462`. Compilation through serialization and hashing took 0.1619 and 0.1621 s. Total measured build and bridge wall times were 0.1704 and 0.1708 s, with process peaks of 48.17 and 48.00 MiB. These local timings exclude online transfer, package install and interpreter startup. Memory includes imports and the reference snapshot.
+
+| Release | Graph triples | Supported | Metadata | Deferred | Quarantined | Classes | Object properties | Named subclass edges |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| BFO | 1,015 | 122 | 252 | 641 | 0 | 36 | 40 | 35 |
+| RO | 519 | 69 | 129 | 321 | 0 | 14 | 30 | 12 |
+
+Of 1,534 triples, 191 were supported, 381 metadata and 962 deferred. Each graph triple has one release-local evidence or preservation row. The 1,588 rows also include two releases, 35 distinct assertion records and 17 comparisons. There are 36 distinct named classes and 67 object properties, 103 combined identifiers. Both restored release graphs were isomorphic to their publisher inputs. No declared named individuals occurred. Instance mapping and quarantine were tested synthetically. The inputs include 120 label triples, nine SKOS alternate labels, 33 IAO alternative terms and 31 plus two restrictions. Declarations are distinct from property entailments. Unsupported structures remain inspectable and cannot serve as facts in this trial.
+
+**Reference evaluation.** Direct BFO admission produced 35 warrants. With transitivity enabled, 35 reports and 174 ground rules produced 121 warranted signed atoms (86 added), 1,392 rule inspections and 1,636 budget units. Grounded witness coverage was 121/121. A separate traversal of the original named-vertex taxonomy agreed with the complete support and warrant sets. Zero extra or missing conclusions under that oracle. Material entity reached entity through independent continuant and continuant. The reverse and process under continuant were unknown. Withdrawal removed dependent support, preserved the earlier answer and left the unrelated process branch intact. The synthetic diamond retained another justification after withdrawal. Injected explicit opposition produced conflict, then correction restored acceptance.
+
+**Controls.** After fixing the pilot, six checks passed. Adding negative acquisition, release boundary, profile and isomorphic reconstruction controls brought the final [ingestion suite](../experiments/e007/test_pipeline.py) to 11/11 in 0.685 s. All 38 pre-existing tests passed in 2.570 s. The output comparison used two new directories with the same verified Bronze cache. No kernel or prior regression changes were needed.
+
+### Interpretation and remaining limits
+
+The results support repeatable projection of the named fragment under fixed inputs and a tested parser. Source edges are publisher assertions. A class definition constrains interpretation. Neither constitutes an independent empirical measurement. The 86 additional conclusions follow conditionally from the supplied graph and authorized rule. This trial supplies no objective truth labels or evidence that an entire ontology is consistent. A graph-level accounting test cannot establish full OWL meaning. The pilot identity collision demonstrates the risk of normalizing a resource before considering its roles.
+
+The finite adapter grounds joins for possible reachable pairs before the first pass. This can approach cubic rule volume. Canonical blank-node comparison, full graph materialization, complete recomputation and copied explanation snapshots have separate costs. The work budget does not meter parsing, grounding or memory. The limits above are stop criteria for this trial. Timing and RSS are observations rather than enforced process isolation. Stable replay here does not establish cross-parser byte equivalence. No Gold performance experiment, full science transfer, measurement conversion, real-world counterexample or next scale gate was attempted.

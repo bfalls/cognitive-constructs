@@ -10,16 +10,18 @@
 - **Evaluation:** [Interactive score and probe console](../README.md#try-your-own-evidence) accepts observations and simulated audits. Python is for evaluation only. Production technology remains open.
 - **Experiments:** [E-001, E-003 and E-005](EXPERIMENTS.md#execution-records) exercised in bounded form. The original 18 tests passed under two hash seeds. See the [console check](EXPERIMENTS.md#console-evaluation) for adapter coverage. Concealed shared origins defeated corroboration. E-002 and E-004 remain proposed and E-006 is a candidate.
 - **Policy design:** EP-001–EP-005, the initial knowledge categories, L0–L3 levels, reliability mechanisms, and learning-cycle details are provisional with limited fixture coverage. Temporal reasoning requirements are retained.
-- **Open questions:** Q-001 has an accepted foundation and open operational questions. Q-002 through Q-014 and the general research questions remain open.
+- **Open questions:** Q-001 has an accepted foundation and open operational questions. Q-002 through Q-015 and the general research questions remain open.
 - **Stress evaluation:** [56 revisions and 30 passing tests](EXPERIMENTS.md#e-001-and-e-003-stress-evaluation). Declared single-parent copies now follow upstream eligibility. The inspection limit also covers records, bundles and grounding. Concealed coordination still defeated corroboration.
 
 - **Consensus evaluation:** [E-003](EXPERIMENTS.md#e-003-consensus-independence-test) retained qualifying conflict through 10,000 repetitions. Declared shared upstream inputs now exclude overlapping L1 pairs. The console distinguishes pending work from settled historical answers. Expanded suite passed 38/38.
-- **Research direction:** [D-005](DECISIONS.md#d-005--foundational-world-model-research) prioritizes the [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md). The pipeline and [active acquisition](ACTIVE-KNOWLEDGE-ACQUISITION.md) remain proposed. E-007 is unrun. No production stack selected.
+- **Research direction:** [D-005](DECISIONS.md#d-005--foundational-world-model-research) prioritizes the [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md). Later stages and [active acquisition](ACTIVE-KNOWLEDGE-ACQUISITION.md) remain proposed. The first [E-007 trial](EXPERIMENTS.md#e-007-initial-scientific-ingestion) exercised Bronze, Silver and finite subclass reasoning. No production stack selected.
 - **Storage:** [Working specification](STORAGE-ARCHITECTURE.md) separates governed revision from distributed reads. SQLite is a local candidate. Production selection and [performance targets](STORAGE-ARCHITECTURE.md#proposed-evaluation) await workload evidence. [Q-014](OPEN-QUESTIONS.md#q-014--shared-publication-and-scalable-reads) tracks open choices.
+
+- **Scientific ingestion:** [Replay guide](../experiments/e007/README.md). The BFO and RO views share 14 classes and three properties. BFO yielded 35 direct and 86 derived judgments. Two Silver builds matched and 11 ingestion checks plus 38 existing tests passed. No full OWL reasoning or Gold trial.
 
 ## Next action
 
-Prepare [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). Inspect BFO and RO releases, resolve license and import compatibility, then specify a reproducible Bronze manifest and a Silver mapping for about 100 concepts. Freeze independent expectations and limits before execution. Preserve the kernel regression baseline. See the [development sequence](ARCHITECTURE.md#development-sequence).
+Review [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) using the two interpretations of BFO_0000066. Freeze an applicability test before licensing any property mapping. Next add a small independent scientific module and compare its contextual consequences against the unchanged reference under [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). Preserve the [development sequence](ARCHITECTURE.md#development-sequence).
 
 The previous [late correction investigation](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) remains open alongside this work. Retain the obsolete declaration reversal test and snapshot cost measurements as scaling prerequisites.
 

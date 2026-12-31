@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "name": "bfo",
+      "release": "release-2024-01-29",
+      "url": "https://raw.githubusercontent.com/BFO-ontology/BFO-2020/044490fc5100ffed6df7d4d15cbc167698b6fdee/src/owl/bfo-core.owl",
+      "commit": "044490fc5100ffed6df7d4d15cbc167698b6fdee",
+      "sha256": "af81eb7144c3d3db3a2d2beabff9dd299b14a91dc69cc84e663ca91e0c98039c",
+      "ontology": "http://purl.obolibrary.org/obo/bfo.owl",
+      "version": "http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "BFO 2020 authors and contributors as credited in bfo-core.owl",
+      "imports": [],
+      "format": "xml"
+    },
+    {
+      "name": "ro",
+      "release": "v2026-09-04",
+      "url": "https://raw.githubusercontent.com/oborel/obo-relations/091f4761ec84657cc336d623e02006d6c351722c/core.owl",
+      "commit": "091f4761ec84657cc336d623e02006d6c351722c",
+      "sha256": "3c8e219fddd6f772c2d5e27cced12a91e8c3d2431b5e02af58e4ec567a4efeb8",
+      "ontology": "http://purl.obolibrary.org/obo/ro/core.owl",
+      "version": "http://purl.obolibrary.org/obo/ro/releases/2026-09-04/core.owl",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "OBO Relation Ontology contributors, RO Core",
+      "imports": [],
+      "format": "xml"
+    }
+  ]
+}

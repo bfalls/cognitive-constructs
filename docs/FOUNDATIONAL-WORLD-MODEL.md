@@ -1,6 +1,6 @@
 # Foundational World Model
 
-**Authoritative working specification, proposed design.** The owner endorsed investigating inherited scientific knowledge and staging acquisition and compilation. [D-005](DECISIONS.md#d-005--foundational-world-model-research) records the boundary. No scientific baseline has been built or evaluated. The immediate proposal is [E-007](#e-007-initial-ingestion-and-evaluation).
+**Authoritative working specification, proposed design.** The owner endorsed investigating inherited scientific knowledge and staging acquisition and compilation. [D-005](DECISIONS.md#d-005--foundational-world-model-research) records the boundary. The first E-007 trial evaluated two small scientific modules. No standing baseline has been published. See [E-007](#e-007-initial-ingestion-and-evaluation) for the remaining gates.
 
 **Research provenance.** [Kernel Design and Cognitive Models](https://chatgpt.com/c/6b35f3f0-3384-83e8-8629-7d63c964e701), from “1. Proposed Foundational World Model architecture” through the closing handoff. The owner asked how to optimize a large collection without spending hours rechecking arithmetic or silently inventing a step in a repair. That motivates separate tests of semantic fidelity, justified reuse and retrieval coverage. The [task specification](ACTIVE-KNOWLEDGE-ACQUISITION.md) owns on-demand research and retention.
 
@@ -83,9 +83,17 @@ Require every factual conclusion to have grounds available before release. Deter
 
 **Physical representation and access.** The [storage architecture](STORAGE-ARCHITECTURE.md) owns retrieval coverage, publication, candidate technologies and later workload comparisons. Keep [JSON Lines](https://jsonlines.org/) available for intermediate inspection and replay. The [read contract](STORAGE-ARCHITECTURE.md#read-optimization-contract) requires coverage of opposing evidence before issuing a settled judgment.
 
+### Executed fragment
+
+The first compiler preserves source-local RDF terms, including anonymous structures. Named classification requires unambiguous declarations at both ends in the same module. Keep object property identities, textual definitions, aliases, explicit individual typing and axioms available separately from rule authority. Unsupported inference remains deferred even where an entity has a supported declaration. A deferred restriction cannot become a generalized property fact. This view supports only explicitly supplied named edges and separately licensed subclass transitivity. An unresolved answer in this view makes no claim about complete OWL entailment.
+
+The [BFO and RO comparison](EXPERIMENTS.md#e-007-initial-scientific-ingestion) found common named edges and divergent signatures. Keep one release interpretation per trial. Source assertions are recorded independently from the reports that carry them. A structural consequence returned from a publication remains dependent on that publication. An empirical challenge needs its own grounds and policy. Never count an embedded duplicate as an independent measurement.
+
 ## E-007 initial ingestion and evaluation
 
-**Proposed, unrun.** Hypothesis: a small real scientific module can be compiled reproducibly into the kernel’s finite fragment with every omission visible. Maintain the existing regression suite. Keep curated expectations outside learner input.
+**Initial bounded run completed.** The [observations](EXPERIMENTS.md#e-007-initial-scientific-ingestion) and [replay controls](../experiments/e007/README.md) cover the two core releases and finite classification. The broader study below retains its prospective controls. The initial run stops before Gold.
+
+**Hypothesis:** a small real scientific module can be compiled reproducibly into the kernel’s finite fragment with every omission visible. Maintain the existing regression suite. Keep curated expectations outside learner input.
 
 1. **Source gate.** Select one coherent BFO and RO release pair, check rights and pin imports. Choose about 100 concepts (expand toward 300 if needed). Freeze a manifest and a hand-reviewed list of source axioms, deliberately unsupported constructs and expected consequences before execution.
 2. **Compile.** Run two clean Bronze-to-Silver builds. Require identical canonical IDs and normalized content excluding acquisition timestamps, a source location for every imported assertion and zero silent omissions. Inject a broken import, duplicate alias and unsupported restriction. Expect explicit quarantine or deferment and no fabricated inference.
