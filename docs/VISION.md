@@ -10,6 +10,8 @@ The goal is not to build a better chatbot or simply augment an LLM with a knowle
 
 An LLM could act as a teacher during development, not as the intelligence itself.
 
+[A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) commits the project to representing reality as accurately as possible. A model can reason consistently from mistaken premises. Testing its predictions against independent observations and correcting errors are therefore central research goals.
+
 ## Origins of the idea
 
 ### ThoughtTreasure

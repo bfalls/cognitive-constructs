@@ -2,6 +2,10 @@
 
 Working conceptual architecture. [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) accepts automated learning, differentiated evaluation and revision protection, and epistemic integrity as directions; component design, the values proposal, and detailed operational mechanisms remain provisional. See [axioms](AXIOMS.md) for truth, evidence, and revision commitments under review, and [cognitive kernel](COGNITIVE-KERNEL.md) for candidate primitives and specification work.
 
+## Truth seeking in the learning cycle
+
+[Accepted A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) governs acquisition, reasoning and communication. A proposed response to a failed prediction is to retain the prediction and observation separately, request a discriminating check, then trace corrections through dependent claims under D-003. Explain the evidence, scope and remaining uncertainty even under pressure to agree. A personal report can justify acknowledging an experience while leaving its physical cause open. The [Stage 3 reference](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) evaluates supplied checks. Choosing and obtaining checks autonomously remains open.
+
 ## Evidence, values, and action
 
 This proposal distinguishes what the system has reason to believe, which values a judgment depends on, and what actions its governing policy permits. An evaluation can involve all three. For example, whether a surveillance policy reduced crime is an empirical question. Whether the reduction justified the loss of privacy also depends on how safety and privacy are weighed. The system should identify which parts of its assessment depend on evidence and which depend on stated values.
@@ -47,7 +51,7 @@ Verify during acquisition when practical and investigate more deeply on demand o
 8. Revise affected knowledge and reasoning rules when justified and authorized where required.
 9. Retain validated discoveries for future use.
 
-Human corrections are candidate evidence, not unconditional edits. In software tasks, investigate a reported failure, establish it through reasoning or execution, and learn the underlying concept or rule so the correction transfers to unfamiliar tasks instead of memorizing a patched solution. Evidence policies are drafted in [AXIOMS](AXIOMS.md#provisional-evidence-acceptance-policies); contracts and tests remain to be specified.
+Human corrections are candidate evidence, not unconditional edits. In software tasks, investigate a reported failure, establish it through reasoning or execution, and learn the underlying concept or rule so the correction transfers to unfamiliar tasks instead of memorizing a patched solution. Evidence policies are drafted in [AXIOMS](AXIOMS.md#provisional-evidence-acceptance-policies); the [Stage 2 contracts](COGNITIVE-KERNEL.md#stage-2-representation-and-contracts) and [checks](EXPERIMENTS.md#stage-2-contract-checks) remain provisional.
 
 ## Knowledge categories
 
@@ -95,7 +99,7 @@ External perception may supply candidate descriptions, but should not silently p
 
 | Term | Working meaning |
 | --- | --- |
-| Axiom | An explicitly adopted foundational commitment; none has yet been selected. |
+| Axiom | An explicitly adopted foundational commitment; A-000 is accepted. |
 | Assumption | A provisional premise whose scope and dependencies should be recorded. |
 | Hypothesis | A proposed explanation, rule, or relationship awaiting evaluation. |
 | Observation | A recorded measurement or event, with context and provenance; it may be fallible. |

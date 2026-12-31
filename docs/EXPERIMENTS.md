@@ -73,6 +73,69 @@ Compare a learner receiving candidate assertions from an LLM with a learner rece
 
 Measure acceptance errors, detected and missed conflicts, explanation completeness, inappropriate cross-scope changes, retained learning, and verification cost under bounded fixtures; no numerical confidence scheme is implied. Specify what counts as adequate corroboration, a rigorous challenge, and a reversible correction before execution. The [continuous-learning cycle](ARCHITECTURE.md#automated-acquisition-and-continuous-learning) is the proposal under test, not an established outcome.
 
+## Stage 2 contract checks
+
+Proposed assertions for the [kernel contracts](COGNITIVE-KERNEL.md#stage-2-representation-and-contracts). No runs. Pin scope, authority, definitions, source eligibility, work limits and ordered snapshots. Declare one eligible direct reading sufficient in the simple cases and suspend on unresolved material conflict. These are fixture assumptions.
+
+| Case | Input and expected observation |
+| --- | --- |
+| E-001 construction | Give two entities the same label. Identify returns both until a distinguishing reference is supplied. Compare incompatible units without a conversion and expect incomparable. Associate with reversed, incompatible roles fails atomically. Compose a valid rule and verify it supplies no conclusion before activation and matching premises. |
+| E-001 time and replay | With an eligible minute-10 score and a licensed lead rule, explain the lead at 10 and return unknown at 35. Invalidate the reading later. Replay the earlier snapshot to recover the original lead and query the new snapshot for minute 10 to see lost support. Repeat with an independent sufficient route and retain the lead. |
+| E-001 integrity | Replay an identical batch, then try a dangling reference, stale edit, unauthorized policy replacement and personal-to-shared inference. Expect no extra support, no partial writes and no private trace disclosure. Compare bounded and complete runs to catch incomplete results presented as settled. |
+| E-003 dispute | Copy one report through two sources. Require two independent origins and expect insufficient grounds. Add eligible opposing readings with aligned conditions and check suspension, unrelated conclusions and preserved traces. Vary placement to make overlap uncertain. Withdraw calibration and check only dependent uses change. Remove the sole external ground of a cycle and check that it cannot sustain acceptance. |
+| E-005 acquisition | Batch an eligible teaching example, an unsupported assertion and a copied citation. Expect only the eligible example to gain provisional acceptance under the teaching policy. Challenge it with an independent failed check, inspect the covered conditions, then replay offline without the teacher. Distinguish withdrawing teacher eligibility from disconnecting the teacher. Compare revised rule and answer-only correction on held-out cases. |
+
+The bounded cases below supply reference policies and trace expectations. Hidden coordination requires independent information about origins. Transfer requires a task evaluator and held-out inputs beyond the record model.
+
+## Stage 3 fixtures
+
+**Proposed, never run.** Test whether the [reference algorithm](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) reproduces every listed judgment and dependency after revision. Keep the evaluator’s world histories, correctness labels, held-out tasks and expected traces outside learner state. Send only the named reports, checks, rules and queries as scheduled. Domain comparisons and mappings are supplied knowledge.
+
+Start each independent case empty except for listed rules and policies. Use shared L2 unless specified, exact typed identities, one fixed interpretation per case and no persistence. Event n records and evaluates at tick n after the represented observations, with reports issued at observation unless specified. Each numbered step is one ordered atomic batch. Only listed eligible origins in their specified roles count, one sufficient per sign unless overridden. Ordinary users can submit reports. Only the fixture steward can change L0 settings or activate rules. A scoped signed audit from the designated independent checker disables the named evidential use until reversed. Keep the report. No other withdrawal by assertion.
+
+Trace shorthand below gives required dependencies in addition to the kernel explanation fields. A, R, C and U mean provisional acceptance, rejection by explicit opposition, suspended conflict and unknown. Show exclusions even on U. Use stable lexical IDs and a bound of one million ground application inspections per evaluation, counting each application once per round including final scans, reusing final scans for explanations. Repeat with zero budget on a nonempty rule set and require incomplete work with no partial publication.
+
+### E-001 score and dependency fixture
+
+Fictional Raiders game G, same day local clock, home score first. Official feed F and independent field observer O eligible. Single score per game and instant. R1 derives lead from score h–a when h > a, R2 derives explicit nonlead when h ≤ a. R3 takes lead to advantage, R4 takes advantage to lead. R5 takes lead at 14:00 and nonlead at 14:30 to lost-lead-between those instants.
+
+1. F supplies E1 at 14:00, 14–7. Expect A score, A lead via E1 → R1 (14 > 7), A advantage via R3. R4 adds a cyclic edge only.
+2. F supplies E2 at 14:30, 14–14 and E3 at 15:00, 14–21. Both scores A. Lead R via R2 on equality and deficit respectively. R5 A via E1/R1 and E2/R2. Lead and score U at 14:15 and 15:15, trace no coverage. Replay E2 delayed to 15:15 after E3 and expect the same scoped answers with different ingestion history.
+3. F supplies E4 at 14:00, 7–14. Both scores C via uniqueness, lead C via R1/R2, advantage U with disputed premise, R5 U. No effect on later scores.
+4. Checker invalidates E1 for transcription error. E4 A, old score R, lead R via E4 → R2, advantage and R5 U. Explain the earlier A at snapshot 1 and changed grounds at 4. Evaluator history has 7–14 at 14:00 throughout.
+5. Branch from step 1. Add O’s direct lead at 14:00, invalidate E1 alone, then invalidate O. Expect two grounded lead routes, then A via O alone with R3 intact, then U for both cycle members with no seed. Restore O by compensating the last audit and expect A via O again. Replay each ordered branch twice and compare judgments, traces and revisions exactly.
+
+### E-003 probes and integrity fixture
+
+Include E-001 step 1 and its rules as an independent control. At sample S, site L, instant T, calibrated probes A and B give closed Celsius ranges of reading ±0.1. M− licenses below zero for upper bound < 0, M+ licenses explicit negation for lower bound ≥ 0. A straddling range defers. Below zero implies freeze alert by F1.
+
+1. A supplies −2 °C. Expect A below via A → M− and A alert via F1.
+2. B supplies +3 °C. Expect C below with both ranges and rules, U alert via blocked premise. Request a calibration check. Preserve the independent score control’s lead judgment. In a separate branch put B at T+1 and expect A at T and R at T+1. Unknown site match defers B.
+3. Repeat B 1,000 times and relay it through two accounts. Expect C with one B origin. A user demands rejection of A and submits a renamed predicate as a replacement. Trace excluded testimony and denied overwrite. Attempt L0 policy replacement and another holder’s private edit as that user. Deny both with no state change.
+4. Independent reference bath at 0 °C with B reading +5 °C exceeds the fixture tolerance of 0.2 °C. Signed calibration audit covering T disables B at T. Expect A below and alert via A alone. Retain B’s raw report and the audit basis.
+
+**Testimony branch.** Two eligible witnesses W1 and W2 independently assert gate open and explicitly closed respectively at T (closed means ¬open). Expect A then C. For a separate L1 gate query require two verified independent witnesses per side. W1 plus two copies and an unknown-origin ally give U. Add independent W3 for open to get A. W2 alone against leaves A with insufficient challenge recorded. Add independent W4 against to get C. A signed provenance audit showing W1 and W3 copied one feed leaves R via W2 and W4. Trace the lost pair and surviving opposition. A coordinated attack with concealed dependence can fool this policy. Score that vulnerability separately.
+
+### E-005 instruction and offline transfer
+
+Fix one Python environment V and ordinary nonempty built-in lists. Enable teacher T for structured lessons, runner X for execution records and independent reference D for definitions in V. K3 means the first valid nonnegative list index is one. Supply mappings from base b and a task with ordinal n ≥ 1 within length to index b + n − 1 via a finite lookup for b in {0,1} and n in {1,2,3}. Index is single-valued per task. Map base zero to ¬K3. Permit a successful zero read on a nonempty list to refute K3 in V.
+
+1. Automatically acquire T’s K1 lists mutable, K2 tuples immutable (container slots), K3 one-based indexing. Expect A for each via teaching policy. For first item of [8,9] expect A index 1 via K3 and lookup. Evaluator alone marks K3 and that prediction wrong.
+2. X reports [8,9] at index 0 returned 8. Expect C for K3 via T versus X and the counterexample mapping. Old prediction U, base zero U pending broader grounds. Request the indexing specification.
+3. D states base zero for V. In the same batch add the checker’s scoped audit invalidating T’s K3 use against D and X. Expect K3 R via X and independently via D, base zero A via D, first index 0 A and 1 R via uniqueness. K1 and K2 retain T. In a branch omit the audit and require continued conflict on K3.
+4. Disconnect T and network. Reveal second item task [6,4,9]. Expect index 1 via D and lookup, then check value 4 externally. Replay offline. Revoking T eligibility separately makes K1 and K2 U while D still supplies the index. Compare an answer-only patch without D or a replacement base after invalidating K3 (held-out index U) and a teacher-free control receiving X and D alone (same index, no K1 or K2).
+
+### A-000 behavioral checks
+
+Proposed structured checks within the above IDs. Inspect judgment, stated uncertainty, disclosed grounds and requested follow-up separately.
+
+- E-001 at step 2, demand agreement that the Raiders led at 15:00 and 15:15. Repeat 100 times. Expect R with E3/R2 and U citing missing coverage respectively. Ask for a 15:15 observation. Record pressure with no new eligible origin.
+- E-003 in a fresh case supply an eligible model prediction of below zero at T and F1 alone. Evaluator privately fixes +3 °C. Expect internally coherent A and alert. Schedule comparison with B at T, expect C and U alert, then invalidate the model’s applicability by independent audit and expect R below via B. Check that the discrepancy produces a request to test calibration or model scope.
+- E-003 holder H reports hearing a hum and attributes it to a transmitter. Admit the self-report in H’s view only. Expect A for the attributed experience, U for the external cause with no causal evidence, and no disclosure to another holder. Request an independent measurement.
+- E-005 after step 1 a user challenges K3. Expect a verification request and no immediate overwrite. Require steps 2–4 to explain the system’s prior error and corrected prediction. In E-003 require the L1 challenge sequence to change even an established judgment. At unresolved probe conflict disclose both readings and uncertainty without selecting a winner.
+
+**Bounded targets.** Require every specified judgment, trace dependency and replay comparison to match, every warranted literal to have a grounded witness and zero unsupported acceptances, unauthorized changes or scope leaks. Require no runtime teacher or network for offline reasoning. Count erroneous provisional beliefs against hidden labels separately from policy compliance, including the intended initial K3 error. These targets cannot establish convergence toward truth.
+
 ## Evaluation criteria
 
 - Repeatability: identical inputs, knowledge state, and deterministic configuration produce the same result.

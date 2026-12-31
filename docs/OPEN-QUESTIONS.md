@@ -4,7 +4,7 @@ Unresolved-question register. Questions and suggested answers are not accepted d
 
 ## Q-001 — Truth and foundational axioms
 
-**Status:** Open. **Priority:** Next research focus.
+**Partially resolved.** [D-004](DECISIONS.md#d-004--objective-reality-and-truth-seeking) establishes the objective. How can the system select independent checks, measure error against reality with incomplete access and detect shared systematic bias? Operational principles remain open.
 
 How should the system determine what justifies accepting a claim as true, while allowing uncertainty, mistaken observations, contextual meaning, and later revision?
 
@@ -22,7 +22,7 @@ Resolve the following before treating any axiom set as established:
 
 **Draft progress:** [Architecture#Draft v0.1 — Five candidate axioms](AXIOMS.md#draft-v01--five-candidate-axioms) proposes five commitments covering contextual claims, justified acceptance, conditional inference, suspended judgment and conflict, and dependency-aware revision. The initial four suggestions remain preserved there. This is a draft, not an accepted resolution.
 
-**Next action:** Review A-001 through A-005 against counterexamples, then specify the evidence policy and inference rules needed to evaluate the contradictory-testimony and disagreeing-probes scenarios in [Experiments](EXPERIMENTS.md). Record adoption only after an explicit decision.
+**Next action:** Review A-001 through A-005 against counterexamples, then assess the provisional evidence policy and inference rules needed to evaluate the contradictory-testimony and disagreeing-probes scenarios in [Experiments](EXPERIMENTS.md). Record adoption only after an explicit decision.
 
 ## Q-002 — Evidence eligibility and acceptance
 
@@ -140,6 +140,16 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 - How are definitions, attributed beliefs, and preferences isolated from shared empirical assertions while allowing legitimate changes in personal and semantic context?
 - What threat assumptions and trusted baseline support signed baselines, versioned knowledge models, or append-only histories? What tampering can be detected, and what remains outside protection when an operator controls both software and baseline?
 - How should attack recovery and reversal preserve audit evidence and affected temporal/derivation dependencies? What experiments distinguish poisoning resistance from merely refusing all new information?
+
+## Stage 3 contract boundaries
+
+The [Stage 3 draft](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) proposes full rebuilding, finite instants and frozen opposition checks. Does blocking a clean deduction because of an opposing route through a disputed premise cause excessive suspension? Can incremental evaluation reproduce all exclusions, alternatives and pending states?
+
+Use the [bounded checks](EXPERIMENTS.md#stage-2-contract-checks) to assess these questions within Q-002 through Q-005 and Q-011.
+
+- How should a newly introduced opposing claim trigger reevaluation when the previous explanation referenced only positive support? Which absence and scope checks must be tracked?
+- When a governed rule is challenged, what may be suspended immediately while replacement awaits authorization? How should readers see pending reevaluation across snapshots?
+- Which bounded rule fragment and time comparisons suffice for incompatible scores and uncertain probe intervals? What trace distinguishes an exhausted search from complete failure to match?
 
 ## Existing research questions
 

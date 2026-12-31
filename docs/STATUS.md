@@ -3,17 +3,17 @@
 ## Current state
 
 - **Phase:** Exploratory research.
-- **Foundations:** Five candidate axioms are draft v0.1, unadopted and unvalidated; minimality and sufficiency are not established.
+- **Foundations:** [A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) accepted under D-004. Five candidate axioms are draft v0.1, unadopted and unvalidated; minimality and sufficiency are not established.
 - **Architecture:** [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection) accepts automated inherited-knowledge acquisition, continuous learning, category-appropriate evaluation, revision protection, and epistemic integrity. Component design, development layers, observation interfaces, and “minimum innate cognition, maximum knowledge acquisition” remain provisional.
 - **Technology:** No language, database, inference formalism, or verification technology selected.
 - **Implementation:** Not started. Reserved directories contain placeholders only.
 - **Experiments:** E-001 through E-005 proposed; E-006 is a provisional software-engineering candidate. No completed runs, empirical findings, or negative results are documented. The probe walkthrough remains a thought experiment.
 - **Policy design:** EP-001–EP-005, the initial knowledge categories, L0–L3 levels, reliability mechanisms, and learning-cycle details are provisional and untested. Temporal reasoning requirements are retained.
-- **Open questions:** Q-001 through Q-011 and the general research questions remain unresolved.
+- **Open questions:** Q-001 has an accepted foundation and open operational questions. Q-002 through Q-011 and the general research questions remain open.
 
 ## Next action
 
-Proceed with focused specification of knowledge representations and cognitive operation contracts using the accepted direction and draft evidence policies. Define rule behavior and expected test outcomes, including temporal and protection boundaries, before implementation. Resolve detailed policy semantics through bounded experiments rather than treating further theory as validation. The five draft axioms still require review. See [questions](OPEN-QUESTIONS.md), [axioms](AXIOMS.md), [kernel contracts](COGNITIVE-KERNEL.md#evidence-evaluation-and-protected-revision-contracts), and [proposed tests](EXPERIMENTS.md#trust-and-continuous-learning-test-coverage).
+Review the provisional [Stage 3 specification](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) against [unrun fixtures](EXPERIMENTS.md#stage-3-fixtures) and Stage 2 contracts. Trace conflicted descendants and loss of cycle grounding by hand, then assess the draft policies and remaining [boundaries](OPEN-QUESTIONS.md#stage-3-contract-boundaries). No known blocker to design review. Implementation awaits separate direction.
 
 ## Proposed milestone
 
