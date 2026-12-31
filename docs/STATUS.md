@@ -11,10 +11,11 @@
 - **Experiments:** [E-001, E-003 and E-005](EXPERIMENTS.md#execution-records) exercised in bounded form. The original 18 tests passed under two hash seeds. See the [console check](EXPERIMENTS.md#console-evaluation) for adapter coverage. Concealed shared origins defeated corroboration. E-002 and E-004 remain proposed and E-006 is a candidate.
 - **Policy design:** EP-001–EP-005, the initial knowledge categories, L0–L3 levels, reliability mechanisms, and learning-cycle details are provisional with limited fixture coverage. Temporal reasoning requirements are retained.
 - **Open questions:** Q-001 has an accepted foundation and open operational questions. Q-002 through Q-011 and the general research questions remain open.
+- **Stress evaluation:** [56 revisions and 30 passing tests](EXPERIMENTS.md#e-001-and-e-003-stress-evaluation). Declared single-parent copies now follow upstream eligibility. The inspection limit also covers records, bundles and grounding. Concealed coordination still defeated corroboration.
 
 ## Next action
 
-Test provenance-aware withdrawal with late copies and partial audits, using the current [Stage 3](COGNITIVE-KERNEL.md#stage-3-minimal-cognitive-kernel-specification) rebuilding algorithm as a replay baseline. Define the authenticated ingestion boundary and test whether alternative evidence remains independent under reassignment. See [remaining boundaries](OPEN-QUESTIONS.md#stage-3-contract-boundaries).
+Test [multi-origin dependence](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) and late provenance corrections against the single-parent baseline. Measure snapshot and validation costs separately before increasing the domain size.
 
 ## Proposed milestone
 

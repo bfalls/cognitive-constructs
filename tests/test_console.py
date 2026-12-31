@@ -1,4 +1,5 @@
 """Check the evaluation adapter against external labels and kernel explanations."""
+from dataclasses import replace
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -76,7 +77,36 @@ class ConsoleTests(unittest.TestCase):
 
     def test_sample(self):
         sample = Path(__file__).parents[1] / "experiments" / "sample.txt"
-        self.enter(*sample.read_text().splitlines())
+        viewed = []
+        for line in sample.read_text().splitlines():
+            self.enter(line)
+            if line in ("back", "forward", "latest") or line.startswith("go "):
+                viewed.append(self.session.tick)
+        self.assertEqual(viewed, [2, 3, 6, 7, 6, 22, 54, 55, 33, 55])
+        self.assertEqual(self.session.latest, 56)
+        evaluate = self.session.kernel.evaluate
+        for claim, start, labels in (
+                (replace(below, time=2), 9, "ACRUACAC"),
+                (lead(1400), 17, "CCCACRCAAAAAUR"),
+                (lead(1500), 31, "AC"),
+                (replace(below, time=3), 52, "ACACC"),
+                (replace(alert, time=3), 52, "AUAUU")):
+            for tick, label in enumerate(labels, start):
+                with self.subTest(claim=claim, tick=tick):
+                    self.assertEqual(evaluate(claim, tick).judgment, label)
+        for time in (1415, 1445):
+            self.assertEqual(evaluate(lead(time)).judgment, "U")
+        self.assertEqual(evaluate(below).judgment, "A")
+        self.assertEqual(evaluate(lead(1430)).judgment, "R")
+        self.enter("go 28")
+        self.enter("why lead 14:00")
+        routes = evaluate(lead(1400), self.session.tick).snapshot.trace.warrants[lead(1400)]
+        self.assertIn(("23",), [r.evidence for r in routes])
+        self.assertEqual(evaluate(lost, 28).judgment, "A")
+        self.assertEqual(evaluate(lost, 29).judgment, "U")
+        self.enter("forward")
+        self.assertEqual(evaluate(lead(1400), self.session.tick).judgment, "U")
+        self.enter("latest")
         for claim, timeline in ((below, {1: "A", 2: "C", 3: "A"}),
                                 (alert, {1: "A", 2: "U", 3: "A"}),
                                 (lead(1400), {5: "A", 7: "C", 8: "R"}),

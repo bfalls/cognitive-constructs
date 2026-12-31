@@ -1,7 +1,7 @@
 """Finite, single-view Stage 3 reference kernel. Callers authenticate principals."""
 from copy import deepcopy
 from dataclasses import dataclass, fields, replace
-from itertools import combinations
+from itertools import combinations, permutations
 from threading import Lock
 
 
@@ -43,6 +43,7 @@ class Evidence:
     report: str
     issued: int | None = None
     resolved: bool = True
+    copied_from: str | None = None
 
 
 @dataclass(frozen=True)
@@ -98,6 +99,7 @@ class Trace:
     depth: dict[Claim, int]
     checks: dict[str, tuple[str | None, str]]
     inspections: int
+    work: int = 0
 
 
 @dataclass(frozen=True)
@@ -181,7 +183,7 @@ def validate(policy):
         for atom in (*rule.premises, rule.head):
             validate_claim(atom, concepts)
         times = {p.time for p in (*rule.premises, rule.head) if p.time is not None}
-        if len(times) > 1 and not rule.transition:
+        if (len(times) > 1 or (times and rule.head.time is None)) and not rule.transition:
             raise ValueError("undeclared time mapping")
         if rule.comparison:
             if min(rule.left, rule.right or 0) < 0:
@@ -193,10 +195,11 @@ def validate(policy):
     return concepts
 
 
-def roots_for(policy, records, concepts):
+def roots_for(policy, records, concepts, charge):
     sources = index(policy.sources)
     disabled = {}
     for record in records:
+        charge("record")
         if isinstance(record, Audit):
             disabled[record.target] = record.disable
 
@@ -208,45 +211,73 @@ def roots_for(policy, records, concepts):
         source = sources[item.source]
         claim = item.claim
         validate_claim(claim, concepts)
+        origin = source.origin
+        if item.copied_from is not None:
+            origin, upstream = checks[item.copied_from]
         if disabled.get(item.id):
             reason = "invalidated"
+        elif item.copied_from is not None and upstream != "eligible":
+            reason = "upstream excluded"
         elif claim.predicate not in source.permits:
             reason = "outside policy"
         elif not item.resolved:
             reason = "unresolved context"
-        elif not source.origin:
+        elif not origin:
             reason = "unverified origin"
         else:
             reason = "eligible"
             groups.setdefault(claim, []).append(item.id)
-        checks[item.id] = (source.origin, reason)
+        checks[item.id] = (origin, reason)
 
     roots = {}
-    for claim, ids in groups.items():
-        count = 2 if concepts[claim.predicate].level == 1 else 1
-        bundles = tuple(Route(bundle) for bundle in combinations(sorted(ids), count)
-                        if len({checks[i][0] for i in bundle}) == count)
+    for claim in sorted(groups, key=repr):
+        ids = sorted(groups[claim])
+        bundles = []
+        if concepts[claim.predicate].level == 1:
+            origins = {}
+            for key in ids:
+                origins.setdefault(checks[key][0], []).append(key)
+            for left, right in combinations(origins.values(), 2):
+                for a in left:
+                    for b in right:
+                        charge("independent pair")
+                        bundles.append(Route(tuple(sorted((a, b)))))
+        else:
+            for key in ids:
+                charge("root")
+                bundles.append(Route((key,)))
         if bundles:
-            roots[claim] = bundles
+            roots[claim] = tuple(bundles)
     return roots, checks
 
 
 def rebuild(policy, records, concepts, query=None):
-    roots, checks = roots_for(policy, records, concepts)
+    work = 0
+
+    def charge(stage):
+        nonlocal work
+        if work >= policy.budget:
+            raise Incomplete("budget exhausted", stage)
+        work += 1
+
+    roots, checks = roots_for(policy, records, concepts, charge)
     rules = list(policy.rules)
     domain = set(roots)
     if query is not None:
         domain.add(replace(query, negative=False))
     for rule in rules:
+        charge("ground rule")
         domain.update(rule.premises)
         domain.add(rule.head)
     candidates = sorted(domain, key=repr)
+    slots = {}
     for atom in candidates:
-        if atom.negative or not concepts[atom.predicate].unique:
-            continue
-        for other in candidates:
-            if other.values != atom.values and replace(atom, values=other.values) == other:
-                rules.append(Rule("@unique", (atom,), other.opposite()))
+        if not atom.negative and concepts[atom.predicate].unique:
+            slots.setdefault(replace(atom, values=()), []).append(atom)
+    for slot in slots.values():
+        for atom, other in permutations(slot, 2):
+            charge("unique")
+            rules.append(Rule("@unique", (atom,), other.opposite()))
     rules.sort(key=lambda rule: (rule.id, repr(rule)))
     inspections = 0
 
@@ -256,17 +287,20 @@ def rebuild(policy, records, concepts, query=None):
         depth = dict.fromkeys(seeds, 0)
         round_number = 0
         while True:
-            routes = {p: list(paths) for p, paths in seeds.items()}
+            routes = {}
             for rule in rules:
+                charge(rule.id)
                 inspections += 1
-                if inspections > policy.budget:
-                    raise Incomplete("pending closure", rule.id)
                 if (rule.head not in blocked and rule.matches()
                         and all(p in depth for p in rule.premises)):
                     routes.setdefault(rule.head, []).append(Route(rule=rule))
             added = routes.keys() - depth.keys()
             if not added:
-                return {p: tuple(v) for p, v in routes.items()}, depth
+                # Merge direct bundles only at the fixed point, preserving root order.
+                final = seeds.copy()
+                for atom, paths in routes.items():
+                    final[atom] = seeds.get(atom, ()) + tuple(paths)
+                return final, depth
             round_number += 1
             for p in sorted(added, key=repr):
                 depth[p] = round_number
@@ -274,7 +308,7 @@ def rebuild(policy, records, concepts, query=None):
     support, _ = closure(set())
     blocked = {p for p in support if p.opposite() in support}
     warrants, depth = closure(blocked)
-    return Trace(support, warrants, depth, checks, inspections)
+    return Trace(support, warrants, depth, checks, inspections, work)
 
 
 class Kernel:
@@ -326,6 +360,10 @@ class Kernel:
                     if actor not in (item.source, "steward", *sources[item.source].delegates):
                         raise PermissionError("source impersonation")
                     validate_claim(item.claim, concepts)
+                    if item.copied_from is not None:
+                        parent = records.get(item.copied_from)
+                        if not isinstance(parent, Evidence) or parent.claim != item.claim:
+                            raise ValueError("copy requires earlier matching report")
                 elif isinstance(item, Audit):
                     if actor != "checker":
                         raise PermissionError("audit")

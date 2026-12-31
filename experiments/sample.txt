@@ -25,3 +25,110 @@ withdraw 5 transcription error
 why lead 14:00
 why lead 14:15
 history
+
+# 9-16. One thermometer contradicts itself at T2. Reverse in a different order.
+probe A -4.0 2
+probe A 1.0 2
+why below 2
+withdraw 9 check cold reading
+why below 2
+withdraw 10 check warm reading
+why below 2
+restore 9
+restore 10
+withdraw 10
+restore 10
+why alert 2
+why below 1
+
+# 17-22. Three incompatible scores at one instant. Keep the 14:30 result isolated.
+restore 5
+score 14:00 10 10
+why score 14:00 10 10
+withdraw 7 review correction
+withdraw 18 tie entered twice
+why score 14:00 14 7
+why lost
+restore 7
+withdraw 5
+why score 14:00 14 7
+why lead 14:00
+why lead 14:30
+
+# Revisit the earlier correction without changing the current history.
+go 6
+why lost
+forward
+why lead 14:00
+back
+latest
+why lead 14:15
+why score 14:15 14 7
+
+# 23-30. A witness contradicts the corrected score. Withdraw the feed.
+observe 14:00 yes
+why lead 14:00
+withdraw 7
+why advantage
+restore 5
+why lead 14:00
+# The score alone sustains the lead. Restore the witness and remove the score.
+withdraw 23
+restore 23
+withdraw 5
+why lost
+# Remove the final independent justification. The cycle cannot sustain the lead.
+withdraw 23
+why lead 14:00
+why advantage
+why lost
+restore 7
+why lead 14:00
+
+# 31-32. A negative witness contests a positive score at a different instant.
+score 15:00 30 17
+observe 15:00 no
+why lead 15:00
+why lead 14:45
+
+# 33-52. Twenty copies from A at T3 do not decide a vote.
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+probe A -1.5 3
+why below 3
+# 53-56. One contrary B report forces conflict. Test suspension and recovery.
+probe B 1.5 3
+why below 3
+why alert 3
+withdraw 53 calibration
+why alert 3
+restore 53
+back
+why alert 3
+forward
+why below 3
+go 33
+why below 3
+latest
+withdraw 33 duplicate
+why below 3
+why below 4
+why lead 14:00
+history

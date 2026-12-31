@@ -365,7 +365,7 @@ class Boundaries(Case):
 
     def test_inspection_boundary(self):
         self.start(game())
-        used = self.send(feed[0]).inspections
+        used = self.send(feed[0]).work
         self.start(replace(game(), budget=used - 1))
         with self.assertRaises(Incomplete):
             self.send(feed[0])
@@ -415,3 +415,119 @@ class Evaluator(Case):
         with self.assertRaises(ValueError):
             Kernel(replace(game(), rules=(Rule("wrong", (first,), lead(1430)),)))
         self.assertEqual(len(self.k.history()), 1)
+
+class Stress(Case):
+    def gate(self, budget=1000000):
+        self.goal = Claim("open", "gate", 1)
+        sources = tuple(Source(name, origin, ("open",)) for name, origin in
+                        (("a", "feed"), ("relay", "feed"), ("b", "b"), ("c", "c")))
+        self.start(Policy((Concept("open", ("gate",), level=1),), sources, (), budget=budget))
+
+    def test_lineage(self):
+        self.gate()
+        a = report("a", "a", self.goal)
+        b = replace(a, id="b", source="b", copied_from="a")
+        c = replace(b, id="c", source="c", copied_from="b")
+        self.send(a, b, c, report("relay", "relay", self.goal))
+        self.expect(self.goal, "U")
+        self.send(report("independent", "b", self.goal))
+        trace = self.expect(self.goal, "A")
+        self.assertEqual(len(trace.warrants[self.goal]), 4)
+        self.assertEqual(trace.checks["c"][0], "feed")
+        self.send(Audit("withdraw", "a", "correction"), actor="checker")
+        self.expect(self.goal, "A", ("independent", "relay"))
+        self.send(Audit("remove", "relay", "same correction"), actor="checker")
+        self.expect(self.goal, "U")
+        self.send(Audit("undo", "a", "cleared", False), actor="checker")
+        self.expect(self.goal, "A")
+        for target in ("missing", "withdraw", "future"):
+            with self.assertRaises(ValueError):
+                self.send(replace(b, copied_from=target, id="future"))
+        with self.assertRaises(ValueError):
+            self.send(replace(b, id="bad", claim=self.goal.opposite()))
+
+    def test_bundle_limit(self):
+        self.gate(10000)
+        copies = [report(str(i), "a", self.goal) for i in range(10000)]
+        trace = self.send(*copies)
+        self.assertEqual(trace.work, 10000)
+        self.expect(self.goal, "U")
+        independent = report("extra", "b", self.goal)
+        with self.assertRaises(Incomplete):
+            self.send(independent, policy=replace(self.policy, budget=20000))
+        self.assertTrue(self.k.evaluate(self.goal).pending)
+        self.assertEqual(len(self.k.history()), 2)
+        trace = self.send(independent, policy=replace(self.policy, budget=20001))
+        self.assertEqual(len(trace.warrants[self.goal]), 10000)
+        self.assertEqual(trace.inspections, 0)
+        self.assertEqual(trace.work, 20001)
+
+    def test_record_only_exhaustion(self):
+        self.start(replace(game(), rules=(), budget=0))
+        with self.assertRaises(Incomplete):
+            self.send(report("x", "O", lead(1400)))
+        self.assertTrue(self.k.evaluate(lead(1400)).pending)
+        self.expect(lead(1400), "U", tick=0)
+
+    def test_domain(self):
+        self.start(replace(game(), rules=(), budget=1200))
+        with self.assertRaisesRegex(Incomplete, "unique"):
+            self.send(*(report(str(i), "F", score(1100, i, 0)) for i in range(600)))
+        self.assertEqual(len(self.k.history()), 1)
+        self.start(replace(game(), rules=(), budget=1200))
+        self.send(*(report(str(i), "F", score(i, i, 0)) for i in range(600)))
+        self.expect(score(52, 52, 0), "A")
+
+    def test_chain(self):
+        atoms = [Claim(str(i), "subject", 1) for i in range(301)]
+        rules = tuple(Rule(str(i), (atom,), atoms[i+1]) for i, atom in enumerate(atoms[:-1]))
+        policy = Policy(tuple(Concept(p.predicate, ("subject",)) for p in atoms),
+                        (Source("s", "s", ("0",)),), rules)
+        seed = report("root", "s", atoms[0])
+        self.start(replace(policy, budget=90000))
+        with self.assertRaises(Incomplete):
+            self.send(seed)
+        trace = self.send(seed, policy=policy)
+        self.assertEqual(trace.inspections, 2 * 301 * 300)
+        self.assertEqual(trace.depth[atoms[-1]], 300)
+        atom = atoms[-1]
+        for rule in reversed(rules):
+            route, = trace.warrants[atom]
+            self.assertEqual(route.rule, rule)
+            atom, = rule.premises
+        self.assertEqual(trace.warrants[atom][0].evidence, ("root",))
+
+    def test_correction_replay(self):
+        def replay():
+            self.start(game())
+            self.send(feed[2], replace(feed[0], issued=1600))
+            for i in range(16):
+                self.send(Audit(str(i), feed[0].id, "review", i % 2 == 0), actor="checker")
+                self.expect(lead(1400), "U" if i % 2 == 0 else "A")
+                self.expect(lead(1415), "U")
+                self.expect(lead(1500), "R")
+            self.expect(lead(1400), "A", tick=1)
+            return self.k.history()
+        self.assertEqual(replay(), replay())
+        a = self.k.history()[-1].trace
+        self.start(replace(game(), rules=game().rules[::-1]))
+        self.send(replace(feed[0], issued=1600))
+        b = self.send(feed[2])
+        self.assertEqual(a.warrants, b.warrants)
+        self.assertEqual(a.support, b.support)
+
+    def test_time_loss_and_access(self):
+        with self.assertRaises(ValueError):
+            Kernel(replace(game(), rules=(Rule("erase", (lead(1400),), replace(adv, time=None)),)))
+        self.start(game())
+        self.send(feed[0])
+        before = self.k.history()
+        with self.assertRaises(PermissionError):
+            self.send(feed[1], actor="O")
+        with self.assertRaises(PermissionError):
+            self.send(Audit("fake", feed[0].id, "override"), actor="F")
+        with self.assertRaises(PermissionError):
+            self.send(actor="O", policy=replace(game(), budget=9))
+        with self.assertRaises(PermissionError):
+            self.k.evaluate(first, tick=1, holder="stranger")
+        self.assertEqual(before, self.k.history())

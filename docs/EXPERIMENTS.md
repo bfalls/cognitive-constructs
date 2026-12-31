@@ -221,3 +221,33 @@ Software engineering is a candidate early domain because it offers formal constr
 The initial console check passed 22/23 tests. A dispute at user-selected instant 9 gave the expected unknown alert but the explanation omitted the blocked route. The original fixture supplies F1 only at instant 1. The adapter must also supply a separate F1 instance per entered instant to distinguish missing rules from suspended premises. Repeat the same check after this change, including a negative reading alone at instant 9.
 
 **Repeat outcome.** 23/23 passed (18 kernel tests and [five console tests](../tests/test_console.py)). The adapter now instantiates F1 for each entered instant. At instant 9 the negative range triggered the alert, opposing evidence blocked it, withdrawal restored it and reversal reproduced the dispute. The command replay showed the expected score correction and preserved the earlier conflict during inspection. This tests the adapter and its explanations within the fixture policies. It leaves the policy's real-world adequacy open.
+
+## E-001 and E-003 stress evaluation
+
+Pre-run plan, 2026-12-31. Extend the earlier console check to test restoration, historical views, flooding and independent support. Repeat discovery as a regression control. Use Python standard library, empty views, sample commands and synthetic gate, unique-value and chain policies. Expect exact signed judgments and replay equality, no unauthorized publication, no corroboration from declared copies and incomplete work before excess allocation. Measure final positive and negative support together, routes and inspections, elapsed wall time and exhaustion. Reproduce concealed dependence as a negative control. Compare zero-budget admissions before and after any accounting fix.
+
+### Observations
+
+Baseline discovery passed 23/23. Under the original counter, 1,000 distinct report IDs for one origin with no rules and budget zero produced zero inspections. Ordinary L2 nevertheless accepted the claim (0.015 s including history and query). L1 returned unknown (0.047 s), scanning 499,500 potential pairs by construction. A supplied rule also accepted a timeless version of an observed lead without an explicit time mapping. Both behaviors violated the intended bounds or scope. The first expanded test run stopped in the sample assertion with a missing test import. After correcting the harness, the final suite passed 30/30 in 2.315 s including the original cases. The exact-bound test now uses total work. It still requires failure one unit below completion, success at the boundary and an incomplete unseen-value query.
+
+Run from the root with `python3 -B -m unittest discover -s tests -q` and `python3 -B -m experiments.console < experiments/sample.txt`. One console replay took 1.686 s wall time including startup and output. A separate timed Session.execute replay with output discarded took 1.646 s. Single local timings only.
+
+At revision 56 the [sample](../experiments/sample.txt) retained **33 evidence reports and 23 audits**. The policy had 38 supplied ground rules plus six ordered uniqueness applications for three scores at 14:00. The two passes inspected 276 applications at this revision and spent 406 total work units. Across 56 published revisions the totals were 12,620 inspections and 16,982 units excluding additional read-only queries.
+
+| Final trace | Signed propositions | Heads with an inference route | Direct and inferred routes | Inferred routes alone |
+| --- | ---: | ---: | ---: | ---: |
+| Conditional support | 24 | 14 | 42 | 14 |
+| Warranted | 16 | 7 | 34 | 7 |
+
+Count each stored route once per table, including back edges. The tables overlap. Counts describe the revision trace before query-specific domain expansion. At revision 28 the witness sustained the lead after score withdrawal. At 29 the cycle lost its final ground. Intermediate times remained unknown. At 52 twenty cold reports supported below zero. At 53 one contrary reading produced conflict and suspended the alert. Removing one duplicate at 56 left that dispute intact. The first sample instant stayed accepted.
+
+| Synthetic control | Observed result |
+| --- | --- |
+| L1 copies | 10,000 same-origin reports consumed 10,000 work units with no passing pair. Adding one independent report exhausted 20,000 units atomically. Retry at 20,001 retained 10,000 inspectable pairs with zero rule scans. |
+| Unique scores | 600 candidate values at one instant exhausted 1,200 units during generation. Spreading them across 600 instants completed at the same limit. |
+| Long chain | 300 links exhausted 90,000 units. Default retry used 180,600 inspections. The final witness traced back through all 300 links. |
+| Replay and access | Sixteen alternating corrections replayed identically. Reversed rule and evidence order preserved final support and warrants. Forged submissions, unauthorized edits and cross-view reads failed. |
+
+### Interpretation and limits
+
+The [kernel changes](COGNITIVE-KERNEL.md#first-executable-slice) close the measured zero-inspection admission gap and reject implicit time erasure. Exhaustion raised Incomplete before publication. Current queries were pending and explicit historical reads retained prior judgments. No new unexpected settled judgments appeared in the checked sample. The concealed common-feed control still provisionally accepted two supposedly independent accounts of one report. That failure survives because origin declarations are trusted. Route multiplicity measures alternative record combinations, not independent votes. The checks cover declared chains and simulated authority. They cannot verify objective reality, authenticate the caller or guarantee bounded memory. See [kernel stress tests](../tests/test_kernel.py) and [console checks](../tests/test_console.py).
