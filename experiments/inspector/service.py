@@ -75,6 +75,8 @@ class Catalog:
                                   (src, key, tab, after, cap.page+1)).fetchall()
                 return dict(items=[json.loads(r[1]) for r in rows[:cap.page]],
                             next=rows[cap.page-1][0] if len(rows)>cap.page else "")
+            if op == "proof":
+                return self.proof(db, src, key, params)
             if op != "graph":
                 raise ValueError("unknown operation")
             return self.graph(db, src, key, params)
@@ -86,6 +88,77 @@ class Catalog:
             raise ValueError("unknown identity in view")
         review = db.execute("SELECT info FROM review WHERE id=?", (key,)).fetchone()
         return dict(id=key, label=row[0], review=json.loads(review[0]) if review else None)
+
+    def proof(self, db, src, key, params):
+        """Expand recorded warrants only. Each claim and rule occupies one slot."""
+        cap = self.limits
+        hops = int(params.get("hops", 1))
+        if not 1 <= hops <= cap.hops:
+            raise ValueError("depth outside inspection limit")
+        focus = self.node(db, src, key)
+        goal = (key, params["target"])
+        nodes, edges, queue = {}, [], [(goal, 0)]
+        gaps = set()
+        labels = {key: focus["label"]}
+
+        def claim(pair):
+            if pair not in nodes:
+                for term in pair:
+                    if term not in labels:
+                        labels[term] = self.node(db, src, term)["label"]
+                nodes[pair] = dict(id=str(len(nodes)), pair=pair,
+                                   label=" ⊆ ".join(labels[t] for t in pair), routes=[])
+            return nodes[pair]
+
+        claim(goal)
+        for pair, level in queue:
+            if level >= hops:
+                gaps.add("hop limit")
+                continue
+            child, target = pair
+            result = nodes[pair]
+            # Existing detail keys index the subject, not the target.
+            rows = db.execute("""SELECT body FROM detail WHERE src=? AND root=?
+                AND tab='grounds' ORDER BY key LIMIT ?""", (src, child, cap.page + 1)).fetchall()
+            if len(rows) > cap.page:
+                gaps.add("warrant page limit")
+            for row, in rows[:cap.page]:
+                route = json.loads(row)
+                if route["target"] != target:
+                    continue
+                if "evidence" in route:
+                    result["routes"].append(route)
+                    continue
+                premises = list(map(tuple, route["premises"]))
+                needed = set(premises).difference(nodes)
+                if (len(nodes)+len(needed)+1 > cap.nodes or
+                        len(edges)+len(premises)+1 > cap.edges):
+                    gaps.add("graph limit")
+                    continue
+                rule = dict(id=str(len(nodes)), label="Transitivity", rule=route["rule"])
+                nodes[route["rule"]] = rule
+                result["routes"].append(route)
+                edges.append(dict(child=rule["id"], parent=result["id"], mode="derived"))
+                for premise in premises:
+                    if premise not in nodes:
+                        queue.append((premise, level+1))
+                    edges.append(dict(child=claim(premise)["id"], parent=rule["id"], mode="support"))
+            if not result["routes"]:
+                gaps.add("support unavailable in window")
+        # Remove leaves to flag even partial dependency cycles without recursion.
+        pending = {n["id"]: set() for n in nodes.values()}
+        for edge in edges:
+            pending[edge["parent"]].add(edge["child"])
+        while pending:
+            leaves = {key for key, deps in pending.items() if not deps}
+            if not leaves:
+                gaps.add("cyclic support")
+                break
+            for leaf in leaves:
+                del pending[leaf]
+            for deps in pending.values():
+                deps.difference_update(leaves)
+        return dict(focus=focus, nodes=list(nodes.values()), edges=edges, gaps=sorted(gaps))
 
     def graph(self, db, src, key, params):
         cap = self.limits

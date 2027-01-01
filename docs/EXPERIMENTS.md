@@ -381,6 +381,21 @@ The initial real-release smoke replay passed. The first extended automation atte
 
 The retained JS heap satisfied the predeclared doubling check through a hundredfold change in index size. The tighter window slightly reduced retained heap and renderer RSS. Renderer RSS rose about 12 MiB over a default session even after JS collection. These single-machine samples support bounded display behavior for this workload. They cannot distinguish all caches from leaks or show indefinite stability. They omit peak renderer use, browser supervisor, GPU, shared OS pages, scientific build peak, cold disk eviction, multi-client load, long literals and production cardinalities. Search and navigation exercise inspection paths only. No billion-assertion or Gold result follows. The [storage evaluation](STORAGE-ARCHITECTURE.md#proposed-evaluation) remains separate.
 
+### E-007 inspector layout replay
+
+Repeated the [inspection workload](#e-007-source-comparison-and-inspection) to check the additional SVG elements, text measurement and layout work. Reused the validated BFO and RO projection and the three existing star indexes. The [driver](../experiments/inspector/measure.cjs) ran Chromium 159.0.8154.6 with the same 100 searches and 100 alternating selections per row. Times below are milliseconds. Memory is MiB before → after collection at each endpoint.
+
+| Edges | Ready / first result | Search p50/95/99 | Expand p50/95/99 | JS heap | Renderer RSS | Reader RSS |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 62 / 253 | 0.7 / 1.0 / 1.3 | 2.4 / 3.3 / 5.8 | 2.02 → 2.10 | 130.66 → 151.17 | 28.58 → 28.80 |
+| 10,000 | 62 / 121 | 0.7 / 0.8 / 0.9 | 2.4 / 2.9 / 3.8 | 2.02 → 2.10 | 130.58 → 151.30 | 28.64 → 28.86 |
+| 100,000 | 44 / 121 | 0.7 / 1.0 / 1.4 | 2.4 / 3.2 / 3.5 | 2.02 → 2.10 | 130.69 → 150.88 | 28.59 → 28.88 |
+| 100,000 tight | 44 / 118 | 0.6 / 0.9 / 1.1 | 2.2 / 2.7 / 3.1 | 1.97 → 2.09 | 129.36 → 145.69 | 28.53 → 28.69 |
+
+Retained heap stayed below the doubling threshold. Default renderer growth increased from roughly 12 to 20–21 MiB per session. At 100,000 edges median expansion increased from 2.1 to 2.4 ms. These single runs measure radial navigation on synthetic stars. They exclude proof latency, sustained memory growth and peak costs. Paging, truncation, burst cancellation and DOM bounds passed.
+
+The [scientific replay and captures](../experiments/inspector/README.md#layouts-and-recorded-support) used separate release views. BFO_0000040 reached entity through two recorded transitivity alternatives sharing three imported assertions. The two-hop window left one assertion unexpanded. Three hops showed six claims and four rules joined by twelve links. BFO_0000066 remained unresolved with separate release records and no displayed subclass link. The browser also checked RO navigation, relationship visibility, a synthetic shared child, a cycle and long labels. The pinned inputs supplied no positive conflict fixture. 38 kernel and console, 11 ingestion, 5 semantic and 7 inspector checks passed (61 total, including all 58 earlier controls).
+
 ## Candidate units module
 
 **Exploratory screen only.** Prefer the [Units Ontology](https://obofoundry.org/ontology/uo.html) [base file](https://github.com/bio-ontology-research-group/unit-ontology/blob/311f3d222444fcf8adf032dfa58f3c1b55bd22af/uo-base.owl) over an immediate broad chemical import. The project is independently maintained and exercises a scientific distinction the existing adapter cannot safely flatten. No new Bronze pin or scientific admission was made.

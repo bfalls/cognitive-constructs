@@ -6,7 +6,7 @@ import unittest
 
 from experiments.e007.bronze import acquire, manifest
 from experiments.e007.silver import OBO, compile_module, publish
-from .catalog import build, detail
+from .catalog import build, detail, edge
 from .service import Catalog, Limits
 
 
@@ -55,6 +55,32 @@ class Projection(unittest.TestCase):
             build(path / "rejected.sqlite", silver=broken)
         self.assertFalse((path / "rejected.sqlite").exists())
 
+    def test_recorded_alternatives(self):
+        view = Catalog(Path(self.temp.name)/"pair.sqlite", Limits(hops=3))
+        params = dict(op="proof", src="bfo", id=OBO+"BFO_0000040", target=OBO+"BFO_0000001")
+        page = view.query(dict(params, hops=3))
+        self.assertFalse(page["gaps"])
+        self.assertEqual(len(page["nodes"][0]["routes"]), 2)
+        self.assertEqual(len([n for n in page["nodes"] if "rule" in n]), 4)
+        evidence = [r["evidence"] for n in page["nodes"] for r in n.get("routes", [])
+                    if "evidence" in r]
+        self.assertEqual(len(evidence), 3)
+        self.assertTrue(all(e in self.triples for e in evidence))
+        self.assertIn("hop limit", view.query(params)["gaps"])
+        with self.assertRaises(ValueError):
+            view.query(dict(params, hops=4))
+        limited = Catalog(Path(self.temp.name)/"pair.sqlite", Limits(nodes=2, edges=1))
+        self.assertIn("graph limit", limited.query(params)["gaps"])
+        self.assertIn("warrant page limit", self.view.query(params)["gaps"])
+
+    def test_no_inferred_property_proof(self):
+        for src in ("bfo", "ro"):
+            page = self.view.query(dict(op="proof", src=src, id=OBO+"BFO_0000066",
+                                        target=OBO+"BFO_0000040"))
+            self.assertTrue(page["gaps"])
+            self.assertFalse(page["edges"])
+
+
     def test_paths(self):
         key = OBO + "BFO_0000040"
         direct = self.view.query(dict(op="graph", src="bfo", id=key, mode="direct"))
@@ -71,6 +97,28 @@ class Projection(unittest.TestCase):
 
 
 class LimitsTest(unittest.TestCase):
+    def test_shared_child_and_cycle(self):
+        with TemporaryDirectory() as d:
+            path = Path(d)/"cycle.sqlite"
+            build(path, size=3)
+            child, other = "n000000001", "n000000002"
+            with sqlite3.connect(path) as db:
+                edge(db, "synthetic", child, other, "direct")
+                edge(db, "synthetic", other, child, "direct")
+                detail(db, "synthetic", child, "grounds", "loop",
+                       dict(target=other, rule="loop", premises=[[child, other]]))
+            db.close()
+            view = Catalog(path)
+            args = dict(src="synthetic", id=child, hops=2)
+            graph = view.query(dict(args, op="graph"))
+            self.assertEqual({e["parent"] for e in graph["edges"] if e["child"] == child},
+                             {other, "root"})
+            self.assertEqual(len(graph["nodes"]), 3)
+            proof = view.query(dict(args, op="proof", target=other))
+            self.assertEqual(len(proof["nodes"]), 2)
+            self.assertEqual(len(proof["edges"]), 2)
+            self.assertTrue(proof["gaps"])
+
     def test_windows(self):
         with TemporaryDirectory() as d:
             path = Path(d)/"star.sqlite"

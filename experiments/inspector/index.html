@@ -13,19 +13,29 @@
 </aside>
 <section>
 <div class="bar">
+<select id="layout" aria-label="Layout"><option value="radial">Radial</option><option value="hierarchical">Hierarchical</option><option value="justification">Justification</option></select>
 <select id="side" aria-label="Direction"><option value="parents">Parents</option><option value="children">Children</option></select>
 <select id="mode" aria-label="Paths"><option value="all">Both paths</option><option value="direct">Direct</option><option value="derived">Derived</option></select>
 <label>Hops <input id="hops" type="number" min="1" value="1"></label>
 <button id="expand">Expand</button><button id="next">Next edges</button>
 </div>
+<div id="goal" hidden><label>Conclusion <select id="target"></select></label></div>
 <h2 id="name">Select a search result</h2><div id="key"></div>
 <div class="bar"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button>
 <span id="coverage" role="status"></span></div>
 <svg id="map" aria-label="Local classification neighborhood" viewBox="0 0 800 620">
-<g id="world"></g></svg>
-<p>Solid: direct report. Dashed: kernel deduction. Orange: review needed. Select a node to center its neighborhood. Drag to pan. Scroll to zoom.</p>
+<defs>
+<marker id="direct" markerWidth="7" markerHeight="7" refX="7" refY="3" orient="auto"><path fill="#227674" d="M0 0L7 3L0 6Z"/></marker>
+<marker id="derived" markerWidth="7" markerHeight="7" refX="7" refY="3" orient="auto"><path fill="#6358ad" d="M0 0L7 3L0 6Z"/></marker>
+</defs><g id="world"></g></svg>
+<div class="legend"><label><input type="checkbox" id="directFilter" checked> ━ Imported</label>
+<label><input type="checkbox" id="derivedFilter" checked> ┄ Derived</label>
+<label id="supportKey" hidden><input type="checkbox" id="supportFilter" checked> → Premise</label>
+<span class="warn">◇ Unresolved</span><span class="deferred">Deferred</span><span class="conflict">Conflict</span></div>
+<p>Select a dashed arrow to trace its warrant. Drag to pan · Scroll to zoom</p>
 </section>
 <aside>
+<div id="proof"></div>
 <h2>Inspect</h2>
 <select id="tab" aria-label="Inspection panel">
 <option value="definitions">Labels and definitions</option>

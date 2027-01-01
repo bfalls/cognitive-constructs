@@ -18,7 +18,7 @@
 - **Storage:** [Working specification](STORAGE-ARCHITECTURE.md) separates governed revision from distributed reads. SQLite is a local candidate. Production selection and [performance targets](STORAGE-ARCHITECTURE.md#proposed-evaluation) await workload evidence. [Q-014](OPEN-QUESTIONS.md#q-014--shared-publication-and-scalable-reads) tracks open choices.
 
 - **Scientific ingestion:** [Replay guide](../experiments/e007/README.md). The BFO and RO views share 14 classes and three properties. BFO yielded 35 direct and 86 derived judgments. Two Silver builds matched and 11 ingestion checks plus 38 existing tests passed. No full OWL reasoning or Gold trial.
-- **E-007 review:** [Occurs in](FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review) remains unresolved. The [inspection workbench](../experiments/inspector/README.md) projects two separate classification trials into a disposable index. [Bounded measurements](EXPERIMENTS.md#e-007-source-comparison-and-inspection) do not establish production capacity. 58/58 tests passed. No property mapping entered the kernel.
+- **E-007 review:** [Occurs in](FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review) remains unresolved. The [inspection workbench](../experiments/inspector/README.md) projects two separate classification trials into a disposable index. [Bounded measurements](EXPERIMENTS.md#e-007-source-comparison-and-inspection) do not establish production capacity. The [layout replay](EXPERIMENTS.md#e-007-inspector-layout-replay) exercised radial, hierarchical and recorded warrant views. 61/61 tests passed, including the previous 58. No property mapping entered the kernel.
 
 ## Next action
 
