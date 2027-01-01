@@ -18,10 +18,11 @@
 - **Storage:** [Working specification](STORAGE-ARCHITECTURE.md) separates governed revision from distributed reads. SQLite is a local candidate. Production selection and [performance targets](STORAGE-ARCHITECTURE.md#proposed-evaluation) await workload evidence. [Q-014](OPEN-QUESTIONS.md#q-014--shared-publication-and-scalable-reads) tracks open choices.
 
 - **Scientific ingestion:** [Replay guide](../experiments/e007/README.md). The BFO and RO views share 14 classes and three properties. BFO yielded 35 direct and 86 derived judgments. Two Silver builds matched and 11 ingestion checks plus 38 existing tests passed. No full OWL reasoning or Gold trial.
+- **E-007 review:** [Occurs in](FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review) remains unresolved. The [inspection workbench](../experiments/inspector/README.md) projects two separate classification trials into a disposable index. [Bounded measurements](EXPERIMENTS.md#e-007-source-comparison-and-inspection) do not establish production capacity. 58/58 tests passed. No property mapping entered the kernel.
 
 ## Next action
 
-Review [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) using the two interpretations of BFO_0000066. Freeze an applicability test before licensing any property mapping. Next add a small independent scientific module and compare its contextual consequences against the unchanged reference under [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). Preserve the [development sequence](ARCHITECTURE.md#development-sequence).
+Specify a role-separated [Units Ontology module](EXPERIMENTS.md#candidate-units-module) and negative cases before compiling additional scientific content. Preserve both release views, the [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) applicability checks and the unchanged kernel as controls. No larger import is authorized by this screen.
 
 The previous [late correction investigation](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) remains open alongside this work. Retain the obsolete declaration reversal test and snapshot cost measurements as scaling prerequisites.
 

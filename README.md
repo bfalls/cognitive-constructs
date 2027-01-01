@@ -62,3 +62,7 @@ From the repository root with Python 3.11+ run `python3 -B -m unittest discover 
 ## Replay E-007
 
 Follow the [isolated installation and replay guide](experiments/e007/README.md) for the pinned BFO and RO cores. This study uses RDFLib in a separate evaluation environment. The existing kernel tests and console still use only the standard library. See [results](docs/EXPERIMENTS.md#e-007-initial-scientific-ingestion) for the fragment and limitations.
+
+## Inspect E-007 locally
+
+Use the [workbench launch instructions](experiments/inspector/README.md#launch) to inspect a bounded neighborhood from real Silver data. Compare [source interpretations](docs/FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review), trace separately authorized deductions and examine [resource limits](docs/EXPERIMENTS.md#e-007-source-comparison-and-inspection). This local inspection index is disposable.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CC · Knowledge inspector</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h1>CC / Knowledge inspector</h1><span id="limits"></span></header>
+<main>
+<aside>
+<label>Source and release<select id="src"></select></label>
+<form id="find"><label>Find a term<input id="q" placeholder="Label or ID prefix"></label>
+<button>Search</button> <button type="button" id="more">Next results</button></form>
+<div id="hits"></div>
+</aside>
+<section>
+<div class="bar">
+<select id="side" aria-label="Direction"><option value="parents">Parents</option><option value="children">Children</option></select>
+<select id="mode" aria-label="Paths"><option value="all">Both paths</option><option value="direct">Direct</option><option value="derived">Derived</option></select>
+<label>Hops <input id="hops" type="number" min="1" value="1"></label>
+<button id="expand">Expand</button><button id="next">Next edges</button>
+</div>
+<h2 id="name">Select a search result</h2><div id="key"></div>
+<div class="bar"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+<span id="coverage" role="status"></span></div>
+<svg id="map" aria-label="Local classification neighborhood" viewBox="0 0 800 620">
+<g id="world"></g></svg>
+<p>Solid: direct report. Dashed: kernel deduction. Orange: review needed. Select a node to center its neighborhood. Drag to pan. Scroll to zoom.</p>
+</section>
+<aside>
+<h2>Inspect</h2>
+<select id="tab" aria-label="Inspection panel">
+<option value="definitions">Labels and definitions</option>
+<option value="evidence">Source evidence</option>
+<option value="grounds">Warrants and dependencies</option>
+<option value="outgoing">Outgoing Silver triples</option>
+<option value="incoming">Incoming Silver triples</option>
+<option value="deferred">Deferred</option>
+<option value="quarantined">Quarantined</option>
+<option value="compare">Compare releases</option>
+</select>
+<div id="review"></div>
+<button id="again">Next records</button>
+<div id="records"></div>
+</aside>
+</main><footer id="message" role="alert"></footer>
+<script src="/app.js"></script></body></html>

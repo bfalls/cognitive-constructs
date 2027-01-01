@@ -1,0 +1,195 @@
+"""Loopback-only, read-only inspection. Never load the cognitive kernel here."""
+import argparse
+from contextlib import closing
+from dataclasses import dataclass
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+from pathlib import Path
+import sqlite3
+from urllib.parse import parse_qsl, urlsplit
+
+ASSETS = Path(__file__).parent
+TABS = ("definitions", "incoming", "outgoing", "evidence", "grounds", "deferred", "quarantined")
+
+
+@dataclass(frozen=True)
+class Limits:
+    nodes: int = 15
+    edges: int = 14
+    hops: int = 2
+    page: int = 12
+
+    def __post_init__(self):
+        if not (2 <= self.nodes <= 64 and 1 <= self.edges <= 96
+                and 1 <= self.hops <= 4 and 1 <= self.page <= 40):
+            raise ValueError("limits outside inspector bounds")
+
+
+class Catalog:
+    """Return plain, ordered pages. Cursor keys are exclusive within a query."""
+
+    def __init__(self, path, limits=Limits()):
+        self.url = path.resolve().as_uri() + "?mode=ro&immutable=1"
+        self.limits = limits
+
+    def query(self, params):
+        cap = self.limits
+        with closing(sqlite3.connect(self.url, uri=True, cached_statements=0)) as db:
+            db.execute("pragma cache_size=-2048")
+            # Stop unexpected broad scans rather than certify partial coverage.
+            steps = iter(range(1000))
+            db.set_progress_handler(lambda: next(steps, None) is None, 1000)
+            if params.get("op") == "sources":
+                return dict(sources=[json.loads(r[0]) for r in db.execute(
+                    "SELECT info FROM release ORDER BY name LIMIT 16")], limits=vars(cap))
+            src = params["src"]
+            key = params.get("id", "")
+            after = params.get("after", "")
+            op = params["op"]
+            if not db.execute("SELECT 1 FROM release WHERE name=?", (src,)).fetchone():
+                raise ValueError("unknown view")
+            if op == "search":
+                prefix = params.get("q", "").casefold()
+                if prefix.startswith("http"):
+                    prefix = prefix.rsplit("/", 1)[-1]
+                if ":" in prefix and not prefix.startswith("_:"):
+                    prefix = prefix.replace(":", "_", 1)
+                term, previous = json.loads(after) if after else (prefix, "")
+                if not isinstance(term, str) or not term.startswith(prefix) or not isinstance(previous, str):
+                    raise ValueError("bad cursor")
+                rows = db.execute("""SELECT term,id FROM lookup
+                    WHERE src=? AND (term,id)>(?,?) ORDER BY term,id LIMIT ?""",
+                                  (src, term, previous, cap.page+1)).fetchall()
+                hits = [r for r in rows if r[0].startswith(prefix)]
+                return dict(items=[self.node(db, src, i) for t, i in hits[:cap.page]],
+                            next=json.dumps(hits[cap.page-1]) if len(hits)>cap.page else "")
+            if op == "review":
+                row = db.execute("SELECT info FROM review WHERE id=?", (key,)).fetchone()
+                return dict(review=json.loads(row[0]) if row else None)
+            if op == "detail":
+                tab = params["tab"]
+                if tab not in TABS:
+                    raise ValueError("unknown panel")
+                rows = db.execute("""SELECT key,body FROM detail WHERE src=? AND root=?
+                    AND tab=? AND key>? ORDER BY key LIMIT ?""",
+                                  (src, key, tab, after, cap.page+1)).fetchall()
+                return dict(items=[json.loads(r[1]) for r in rows[:cap.page]],
+                            next=rows[cap.page-1][0] if len(rows)>cap.page else "")
+            if op != "graph":
+                raise ValueError("unknown operation")
+            return self.graph(db, src, key, params)
+
+    @staticmethod
+    def node(db, src, key):
+        row = db.execute("SELECT label FROM node WHERE src=? AND id=?", (src, key)).fetchone()
+        if not row:
+            raise ValueError("unknown identity in view")
+        review = db.execute("SELECT info FROM review WHERE id=?", (key,)).fetchone()
+        return dict(id=key, label=row[0], review=json.loads(review[0]) if review else None)
+
+    def graph(self, db, src, key, params):
+        cap = self.limits
+        side = params.get("side", "parents")
+        mode = params.get("mode", "all")
+        hops = int(params.get("hops", 1))
+        if side not in ("parents", "children") or mode not in ("direct", "derived", "all"):
+            raise ValueError("bad direction or relationship")
+        if not 1 <= hops <= cap.hops:
+            raise ValueError("depth outside inspection limit")
+        cursor = json.loads(params["after"]) if params.get("after") else {}
+        if not isinstance(cursor, dict) or any(type(x) is not str for x in cursor.values()):
+            raise ValueError("invalid position")
+        modes = ("direct", "derived") if mode == "all" else (mode,)
+        nodes = {key: self.node(db, src, key)}
+        edges = []
+        queue = [(key, 0)]
+        resume = ""
+        truncated = False
+        for root, level in queue:
+            positions = dict(cursor) if level == 0 else {}
+            candidates = []
+            for kind in modes:
+                for other, in db.execute("""SELECT other FROM edge WHERE src=? AND side=?
+                        AND root=? AND mode=? AND other>? ORDER BY other LIMIT ?""",
+                        (src, side, root, kind, positions.get(kind, ""), cap.edges + 1)):
+                    candidates.append((other, kind))
+            for other, kind in sorted(candidates):
+                if len(edges) >= cap.edges or (other not in nodes and len(nodes) >= cap.nodes):
+                    truncated = True
+                    if level == 0:
+                        resume = json.dumps(positions, sort_keys=True)
+                    break
+                positions[kind] = other
+                if other not in nodes:
+                    nodes[other] = self.node(db, src, other)
+                    if level+1 < hops:
+                        queue.append((other, level+1))
+                child, parent = (root, other) if side == "parents" else (other, root)
+                edges.append(dict(child=child, parent=parent, mode=kind))
+            if truncated:
+                break
+        return dict(nodes=list(nodes.values()), edges=edges, next=resume,
+                    truncated=truncated, hops=hops, partial=bool(cursor))
+
+
+def serve(catalog, port):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
+                self.send_error(403)
+                return
+            url = urlsplit(self.path)
+            if len(self.path) > 8192:
+                self.send_error(414)
+                return
+            if url.path == "/api":
+                try:
+                    params = dict(parse_qsl(url.query, max_num_fields=12))
+                    data = json.dumps(catalog.query(params)).encode()
+                except (ValueError, KeyError, TypeError, sqlite3.Error, RecursionError):
+                    self.send_error(400, "Incomplete or invalid request")
+                    return
+                if len(data) > 256 * 1024:
+                    self.send_error(413, "Incomplete page")
+                    return
+                mime = "application/json"
+            elif url.path in ("/", "/app.js", "/style.css"):
+                name = url.path[1:] or "index.html"
+                data = (ASSETS / name).read_bytes()
+                mime = {"/": "text/html", "/app.js": "text/javascript", "/style.css": "text/css"}[url.path]
+            else:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", mime + "; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            try:
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+    with HTTPServer(("127.0.0.1", port), Handler) as http:
+        print(f"http://127.0.0.1:{http.server_port}/", flush=True)
+        http.serve_forever()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("index", type=Path)
+    parser.add_argument("--port", type=int, default=8765)
+    for field, default in vars(Limits()).items():
+        parser.add_argument("--" + field, type=int, default=default)
+    args = vars(parser.parse_args())
+    path = args.pop("index")
+    port = args.pop("port")
+    serve(Catalog(path, Limits(**args)), port)
+
+
+if __name__ == "__main__":
+    main()

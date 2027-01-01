@@ -334,3 +334,61 @@ Of 1,534 triples, 191 were supported, 381 metadata and 962 deferred. Each graph 
 The results support repeatable projection of the named fragment under fixed inputs and a tested parser. Source edges are publisher assertions. A class definition constrains interpretation. Neither constitutes an independent empirical measurement. The 86 additional conclusions follow conditionally from the supplied graph and authorized rule. This trial supplies no objective truth labels or evidence that an entire ontology is consistent. A graph-level accounting test cannot establish full OWL meaning. The pilot identity collision demonstrates the risk of normalizing a resource before considering its roles.
 
 The finite adapter grounds joins for possible reachable pairs before the first pass. This can approach cubic rule volume. Canonical blank-node comparison, full graph materialization, complete recomputation and copied explanation snapshots have separate costs. The work budget does not meter parsing, grounding or memory. The limits above are stop criteria for this trial. Timing and RSS are observations rather than enforced process isolation. Stable replay here does not establish cross-parser byte equivalence. No Gold performance experiment, full science transfer, measurement conversion, real-world counterexample or next scale gate was attempted.
+
+## E-007 source comparison and inspection
+
+### Pre-run plan
+
+2026-12-31, local arm64. Reuse the first trial's identical Bronze pair to test a new inspection boundary and regression equivalence. No ingestion scale gate or Gold run. Check both directions of 0066, inverse typing, chain order, annotations and neighboring axioms in separate release graphs. Expect no automatic mapping. Require justified structural match, equivalence, conditional, incompatible and unresolved controls. Compare separately evaluated named-class routes with the reference and expose exclusions. Screen one additional module before authorizing any admission.
+
+Build disposable indexes from fixed synthetic stars of 1,000, 10,000 and 100,000 edges. Use one fresh headless Chromium page per size. Measure build, first view and repeated indexed lookup and expansion, heap and resident memory before and after 100 navigations. Require exact limits, explicit truncation, bounded client lists and no inferred edges from navigation. Hypothesis: tenfold increases in the index will not double retained JS heap with a fixed view. Compare observed renderer and backend costs separately. Stop on incomplete inputs, 512 MiB backend RSS or 120 s per scale. Retain prior 38 regressions and 11 E-007 checks.
+
+Pilot: the index exposed 35 direct and 86 derived BFO links and 12 direct and 13 derived RO links in independent views. The first browser driver timed out on a horizontal SVG line despite two derived edges in the DOM. Playwright visibility requires a nonempty bounding box. Check attachment for lines and visibility for interactive nodes. Repeat the real-source smoke check before the planned stars.
+
+Replication control: repeat the same browser workload after making the scientific file handle explicit (the first API run reported an unclosed Silver stream), adding class review flags and exposing evaluation tick. Check root page advance and rapid navigation cancellation. Compare the largest star with a second, tighter 5-node/4-edge/3-record view to isolate view size. No increase in repository scale.
+
+### Semantic observations
+
+The [review](FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review) classified BFO_0000066 as unresolved. The local formal partition contained 16 BFO and 14 RO triples. 0000054 and 0000055 matched structurally with different notes. The two inverse identifiers each lacked its counterpart declaration in the other core. The ordered-chain, incoming-inverse, union, swapped-axiom, domain-overlap and disjoint-witness controls tested the limited review mechanism. None granted authority. Both modules remained separately evaluated. No object-property reasoning was enabled.
+
+The [scientific projection](../experiments/inspector/README.md) built locally in 0.053 s, 3,063,808 bytes. It read actual Silver records, re-evaluated each view independently at trial revision 1 and indexed the direct and derived counts above. The headless browser opened both property columns, located the unresolved warning, inspected a material-entity kernel route, zoomed, selected a neighbor and switched releases without page errors. The panel controls exercised pagination, bounds, deferred material and synthetic quarantine. Neither real release contained a quarantined record.
+
+### Local workload observations
+
+[Driver](../experiments/inspector/measure.cjs), Chromium headless shell 159.0.8154.6, Node 22.19.0, Playwright Core 1.56.1, local arm64. Per size start a new service and browser. Measure readiness from spawn to bound address, then browser launch through first search result. Use a root with N children, a common label prefix, one synthetic evidence card per child, no reasoning and a single browser. Build time is separate. The synthetic star is deliberately high degree. No server process approached the stop bounds in the samples.
+
+| Star edges | Index seconds / bytes | Server ready / browser to first hit ms | Prefix search p50 / p95 / p99 ms | Navigation p50 / p95 / p99 ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 0.009 / 352,256 | 60 / 237 | 0.6 / 1.0 / 1.3 | 2.1 / 2.8 / 3.5 |
+| 10,000 | 0.183 / 3,203,072 | 50 / 165 | 0.7 / 1.1 / 1.6 | 2.1 / 2.7 / 3.5 |
+| 100,000 | 0.622 / 31,657,984 | 48 / 110 | 0.7 / 0.9 / 1.4 | 2.1 / 2.4 / 2.9 |
+| 100,000, tighter limits | same file | 44 / 129 | 0.6 / 0.9 / 1.0 | 2.1 / 2.5 / 3.3 |
+
+For each row repeat 100 prefix searches and 100 selections alternating leaf and hub. Time from browser dispatch through response handling and DOM updates. Navigation includes the graph and the selected panel. It includes polling delay and excludes any guarantee of completed display painting. The driver collected JS garbage before the initial and final measurements. Renderer RSS sums renderer processes reported by Chromium. Server RSS uses the Python reader PID. All memory columns are before → after in MiB.
+
+| Edges and limits | Live JS heap | Renderer RSS | Backend RSS |
+| --- | ---: | ---: | ---: |
+| 1,000 | 1.93 → 1.98 | 117.70 → 129.75 | 28.31 → 28.52 |
+| 10,000 | 1.93 → 1.98 | 117.56 → 129.44 | 28.34 → 28.59 |
+| 100,000 | 1.93 → 1.98 | 117.72 → 130.00 | 28.39 → 28.56 |
+| 100,000 tight | 1.86 → 1.93 | 117.44 → 126.53 | 28.30 → 28.47 |
+
+The initial real-release smoke replay passed. The first extended automation attempt timed out waiting for a synthetic line. Explicitly seed the root search and wait for current requests to drain before checking the active graph. The corrected driver confirmed truncation, different successive adjacency pages, search paging and the final leaf after a burst of obsolete root requests. The normal window allowed 15 nodes, 14 edges and 12 items per list. The tighter one allowed 5, 4 and 3. API controls also rejected excessive depth and invalid filters and exhausted all 31 synthetic neighbors with no duplicates. The client replaces current windows on navigation. No hidden records were interpreted as absent evidence.
+
+**Final checks.** 38/38 unchanged kernel and console controls, 11/11 original ingestion checks, 5/5 semantic tests and 4/4 inspector tests passed. A fresh scientific projection replayed successfully in the browser after adding metadata guards. JavaScript syntax checks passed. No change to the evaluator, original compiler or admission policy.
+
+### Interpretation and limits
+
+The retained JS heap satisfied the predeclared doubling check through a hundredfold change in index size. The tighter window slightly reduced retained heap and renderer RSS. Renderer RSS rose about 12 MiB over a default session even after JS collection. These single-machine samples support bounded display behavior for this workload. They cannot distinguish all caches from leaks or show indefinite stability. They omit peak renderer use, browser supervisor, GPU, shared OS pages, scientific build peak, cold disk eviction, multi-client load, long literals and production cardinalities. Search and navigation exercise inspection paths only. No billion-assertion or Gold result follows. The [storage evaluation](STORAGE-ARCHITECTURE.md#proposed-evaluation) remains separate.
+
+## Candidate units module
+
+**Exploratory screen only.** Prefer the [Units Ontology](https://obofoundry.org/ontology/uo.html) [base file](https://github.com/bio-ontology-research-group/unit-ontology/blob/311f3d222444fcf8adf032dfa58f3c1b55bd22af/uo-base.owl) over an immediate broad chemical import. The project is independently maintained and exercises a scientific distinction the existing adapter cannot safely flatten. No new Bronze pin or scientific admission was made.
+
+For the [v2026-10-12 release](https://github.com/bio-ontology-research-group/unit-ontology/releases/tag/v2026-10-12), a separate read-only RDFLib screen of 647,751 bytes (SHA-256 `eabe138c8228962e2160f7c1735cb9a3fc21e0bf257f378c4709d1d6864d107b`) found 7,352 triples, no explicit OWL imports and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the Units Ontology authors and contributors, retain the release, attribution and license links and disclose extraction changes on redistribution. The base ontology IRI ends in /uo/uo-base.owl and the version IRI ends in /uo/releases/2026-10-12/uo-base.owl. Pin and check dependencies anew for any future trial. The screening bytes were read in memory only.
+
+**Observed.** 574 named classes, 275 also declared individuals, 592 named-class subclass pairs and 160 restrictions. No direct BFO, RO or PATO IRI dependency surfaced in the scanned terms. UO_0000008 (metre) and UO_0000015 (centimetre) both point to UO_1000008 (metre based unit), which points to UO_0000001 (length unit) and then UO_0000000 (unit). The metre also points to UO_0000045 (base unit).
+
+**Proposed follow-up, unrun.** Limit the initial module to those six named terms plus the anonymous structures and declared dependencies needed to inspect those edges. Pin the complete source externally and freeze a local extraction manifest with excluded references. Stop if the dependency boundary exceeds the current admission limit. Keep the full publisher graph out of the trial kernel. Compare current quarantine of mixed roles with an independently reviewed compiler view keyed by release, IRI and class versus individual role. Require a retained source correspondence for each role and no substitution of an individual for a class. Check forward length classification, failed reversal, wrong quantity kinds, a copied definition and withdrawal of the common parent. No type conversion from unit to physical object, quantity bearer or occurrence follows from labels. The absence of top-level imports leaves alignment open.
+
+The current classification kernel can evaluate a qualified finite class projection with supplied grounds. Treat unit designators, measurement episodes and measured magnitudes separately. Keep numerical conversion unknown until an independent exact conversion definition, dimensional compatibility, uncertainty and arithmetic checks are licensed. A general typed quantity operation, contextual membership and richer restrictions would need distinct contracts and tests. Revisit ChEBI after these controls.

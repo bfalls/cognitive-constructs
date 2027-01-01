@@ -73,6 +73,10 @@ The [bounded release replay](EXPERIMENTS.md#e-007-initial-scientific-ingestion) 
 
 The trial used a ground rule set larger than its admitted evidence set. An edge insertion outside the original binding domain can require new joins. Future readers must compare regenerated bindings, opposing paths, alternative grounds and withdrawal behavior before reusing prior explanations. The current inspection count excludes canonicalization and grounding. Report these costs separately. The two JSONL files tested interchange determinism only. The storage benchmark remains unrun.
 
+### Inspection boundary exercised in E-007
+
+The [developer inspector](../experiments/inspector/README.md) reads immutable, disposable SQLite projections through a bounded provider. The scientific builder relies on the small in-memory reference. The synthetic writer generates adjacency pressure independently. [Browser measurements](EXPERIMENTS.md#e-007-source-comparison-and-inspection) concern only the display path. A partial neighborhood never certifies retrieval coverage for inference. An eventual large scientific exporter must stream authorized revision records and complete evaluation witnesses without materializing the entire release inside the trial adapter.
+
 ## Proposed evaluation
 
 **Unrun engineering hypotheses.** No production choice, timing guarantee or validated capacity follows from these targets. [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) retains its existing progression. The following scalability study would use its validated outputs later.

@@ -1,0 +1,37 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f3f5f5;color:#16323a;font:15px/1.45 system-ui,sans-serif}
+header, .bar {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header {background:#14373e;color:white;padding:13px 23px;justify-content:space-between}
+h1,h2 {margin:0;font-size:19px;letter-spacing:-.4px}
+h2 {margin:10px 0}
+main {display:grid;grid-template-columns:240px minmax(390px,1fr) minmax(310px,32%);gap:1px;background:#ccd8da}
+aside,section {background:white;padding:16px;height:calc(100vh - 92px);overflow:auto}
+section {background:#f6f9f8}
+label {font-weight:600}
+input,select,button {color:inherit;background:white;border:1px solid #b5c6c9;border-radius:5px;padding:7px;font:inherit;max-width:100%}
+button,select {cursor:pointer}
+button:hover, button:focus-visible {border-color:#006d69;background:#d6f3ee}
+button:disabled {opacity:.5;cursor:default}
+#src,#q,#tab {display:block;width:100%;margin:5px 0 12px}
+#hops {width:55px}
+#hits button {display:block;text-align:left;width:100%;border:none;border-bottom:1px solid #dde6e8;padding:9px 3px}
+small,#key,p,footer {color:#475f67;font-size:13px;display:block}
+#key,article,#review,button,small {overflow-wrap:anywhere;white-space:pre-wrap}
+#key {margin-bottom:15px}
+#map {width:100%;height:58vh;touch-action:none;cursor:grab;background:radial-gradient(#cbdcd9 1px,transparent 1px) 0 0 / 19px 19px}
+line {stroke:#227674;stroke-width:2}
+.derived {stroke:#6358ad;stroke-dasharray:6 4}
+rect {fill:white;stroke:#277b74;stroke-width:2}
+.focus rect {fill:#113c43}
+text {fill:#12343b;font-size:14px;pointer-events:none;text-anchor:middle}
+.focus text {fill:white}
+g[role] {cursor:pointer}
+g[role]:hover rect,g[role]:focus rect {stroke-width:4}
+.warn, .warn text,#message {color:#a33609;fill:#a33609}
+.warn rect {stroke:#c94c11}
+article,#review {padding:10px 0;border-bottom:1px solid #cad9dc}
+article button {display:block;margin:5px 0}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair>div {min-width:0}
+footer {padding:5px 14px}
+@media(max-width:950px){main{grid-template-columns:1fr}aside,section{height:auto;max-height:85vh}}
