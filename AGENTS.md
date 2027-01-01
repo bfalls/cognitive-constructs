@@ -1,5 +1,13 @@
 # Cognitive Constructs — agent instructions
 
+## Resume and maintain execution state
+
+1. Read [STATUS.md](docs/STATUS.md) before substantive work. Identify the active milestone, task, dependencies and exact next action. Check the relevant decisions, specifications, run records and artifacts before acting. Identify the prior run and justify any repeat.
+2. Preserve the master roadmap, order and stable IDs unless an authorized decision changes direction. Record its basis and supersession. Keep infrastructure subordinate to the scientific objective.
+3. Before a tangent, push the interrupted milestone, task, exact resume step, blockers and dependencies onto the STATUS.md stack, newest first. Set the active tangent, objective, completion criteria and next action. Repeat for nested interruptions.
+4. After substantive progress, update STATUS.md with actual scope, evidence links, blockers, conditions for resuming and the next action. Keep detailed results in the experiment record. Distinguish proposed work from executed checks.
+5. When completion criteria are met, link the outcome in completed tangents, retain unresolved issues and pop only the top frame. Restore that task and its resume step immediately, including any parent tangent. If blocked, record what must change to resume.
+
 ## Choose the surface for the task
 
 | Surface | Project role |
@@ -40,7 +48,7 @@ Read the relevant local documents before changing or building anything. These fi
 | [KNOWLEDGE-OPERATIONS.md](docs/KNOWLEDGE-OPERATIONS.md) | Lifecycle, manifests, proposed commands and recovery. |
 | [EXPERIMENTS.md](docs/EXPERIMENTS.md) | Register, run protocol and kernel evidence. Follow the register to [E-007](docs/E-007.md) before ingestion or inspection work. |
 | [OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) | Unresolved research questions. |
-| [STATUS.md](docs/STATUS.md) | Accurate current state and next research steps. |
+| [STATUS.md](docs/STATUS.md) | Authoritative operational entry point for the roadmap, task stack and next action. |
 
 `AGENTS.md` defines the working process. Keep substantive research and discussion conclusions in the relevant documents above.
 
