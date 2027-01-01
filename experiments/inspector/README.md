@@ -11,7 +11,7 @@ From the repository root on macOS or Linux with `.e007/real-validated.sqlite`:
 | npm | `npm run inspector` | `npm run stop-inspector` |
 | pnpm | `pnpm inspector` | `pnpm stop-inspector` |
 
-Open [the inspector](http://127.0.0.1:8765/). The shortcut waits for the loopback listener and releases your shell. Closing the terminal leaves the service running. Both tools manage the same process per checkout. No Node packages are required. The local log is `.e007/inspector.log`. The direct Python command below runs in the foreground and stops with Control-C.
+Both start shortcuts open the inspector in your default browser once the listener is ready and return control to your shell. If the browser does not open, use the printed URL (normally [the loopback page](http://127.0.0.1:8765/)). Closing the terminal leaves the service running. Both tools manage the same process per checkout. No Node packages are required. The local log is `.e007/inspector.log`. The direct Python command below runs in the foreground and stops with Control-C.
 
 For a fresh checkout build the index below. Use `.e007/real-validated.sqlite` as the destination to enable the shortcut, or start the service directly with your chosen path.
 

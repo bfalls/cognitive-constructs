@@ -59,8 +59,7 @@ def manage(action, port):
                 if select.select([output], [], [], 6)[0]:
                     url = output.readline().strip()
                     if url.startswith("http://127.0.0.1:"):
-                        print("Inspector running at", url)
-                        return
+                        return url
                 if child.poll() is None:
                     child.terminate()
                 child.wait()
@@ -75,4 +74,13 @@ if __name__ == "__main__":
     if args.action == "serve":
         serve(Catalog(INDEX), args.port, stop=STOP)
     else:
-        manage(args.action, args.port)
+        url = manage(args.action, args.port)
+        if url:
+            print("Inspector running at", url)
+            opener = "open" if sys.platform == "darwin" else "xdg-open"
+            try:
+                subprocess.Popen([opener, url], start_new_session=True,
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL)
+            except OSError:
+                print("Open the URL above manually.", file=sys.stderr)
