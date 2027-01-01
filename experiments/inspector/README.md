@@ -4,6 +4,17 @@ Local, read-only evaluation workbench. Use the [E-007 environment](../e007/READM
 
 ## Launch
 
+From the repository root on macOS or Linux with `.e007/real-validated.sqlite`:
+
+| Tool | Start in the background | Stop |
+| --- | --- | --- |
+| npm | `npm run inspector` | `npm run stop-inspector` |
+| pnpm | `pnpm inspector` | `pnpm stop-inspector` |
+
+Open [the inspector](http://127.0.0.1:8765/). The shortcut waits for the loopback listener and releases your shell. Closing the terminal leaves the service running. Both tools manage the same process per checkout. No Node packages are required. The local log is `.e007/inspector.log`. The direct Python command below runs in the foreground and stops with Control-C.
+
+For a fresh checkout build the index below. Use `.e007/real-validated.sqlite` as the destination to enable the shortcut, or start the service directly with your chosen path.
+
 If you already have the two Bronze files, omit `--fetch` for offline replay. Choose new paths if these outputs already exist. Use trusted local builds only.
 
 ```sh

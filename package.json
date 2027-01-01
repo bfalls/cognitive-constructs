@@ -1,0 +1,8 @@
+{
+  "name": "cognitive-constructs",
+  "private": true,
+  "scripts": {
+    "inspector": "python3 -B -m experiments.inspector.session start",
+    "stop-inspector": "python3 -B -m experiments.inspector.session stop"
+  }
+}

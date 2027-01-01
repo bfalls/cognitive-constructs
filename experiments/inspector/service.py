@@ -132,7 +132,7 @@ class Catalog:
                     truncated=truncated, hops=hops, partial=bool(cursor))
 
 
-def serve(catalog, port):
+def serve(catalog, port, *, stop=None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -176,7 +176,12 @@ def serve(catalog, port):
 
     with HTTPServer(("127.0.0.1", port), Handler) as http:
         print(f"http://127.0.0.1:{http.server_port}/", flush=True)
-        http.serve_forever()
+        if stop is None:
+            http.serve_forever()
+        else:
+            http.timeout = 0.2
+            while not stop.exists():
+                http.handle_request()
 
 
 def main():
