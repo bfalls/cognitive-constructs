@@ -124,6 +124,46 @@ Use `cck show REPORT_DIGEST` to inspect old and new RDF terms. Review [observati
 - If a validation failed, read its report in history, correct the inputs and validate afresh. If the expected event advanced, inspect the new predecessor and rebuild against it. Keep the old candidate.
 - For corruption use `cck restore DIGEST --file BACKUP` with independently retained matching bytes. It checks the requested SHA-256 and isolates a damaged file before replacement. Recheck pins and run replay. Maintain a quiescent backup of the entire registry including SQLite, objects and toolchain. A digest alone cannot reconstruct lost bytes.
 
+### Scientific replay
+
+[Scientific Silver](EXPERIMENTS.md#e-011-reusable-scientific-silver) extends the same registry with a schema 2 lock. [Prepare](../experiments/knowledge/science/__main__.py) copies verified core objects and publisher pins into an isolated research store. A prepared lock does not activate a view. Existing schema 1 commands still handle the separate cores.
+
+The tested local root is `.e007/e011/verified`. Use the [E-007 environment](../experiments/e007/README.md) from the repository root. Supply `PYTHONPATH=.:.venv/lib` when using the flattened local dependency directory. Readers need the object store and its SQLite event history. The comparison harness and network can stay offline.
+
+```sh
+export SCI_ROOT=.e007/e011/verified
+python3 -B -m experiments.knowledge.science --root "$SCI_ROOT" convert Length cm m 100
+python3 -B -m experiments.knowledge.science --root "$SCI_ROOT" convert Mass mg kg 1 --brief
+python3 -B -m experiments.knowledge.science --root "$SCI_ROOT" convert Length cm m 100 --event 1 --brief
+python3 -B -m experiments.knowledge.science --root "$SCI_ROOT" audit
+python3 -B -m experiments.knowledge.science.controls "$SCI_ROOT" .e007/e011/pairs-replay.json
+```
+
+A full receipt binds the request to an event, source digests, authority rows, original identifiers, reference proofs and rule versions. Use exact IRIs for ambiguity. Treat a withheld answer as a scoped refusal. A view cannot silently advance to a later publication. Open a new view after a switch. Revocation also blocks historical reads. The CLI opens the object and checks its ledger against the manifest. No ontology recompilation occurs during conversion.
+
+**Build inputs.** Keep original files outside Git. The local cache `.e007/e011/incoming` uses [pin names](../experiments/knowledge/science/pins.json) as filenames. The archive supplies the named OWL member. The core cache and prior registry are read only. Retain the E-008 local registry under `.e007/e008-final` or point the prior option at an equivalent verified object store with both cores and the three [UO releases](../experiments/knowledge/uo-review.json). Only the listed SHA-256 digests are eligible. The optional online mode retrieves missing pinned web objects. Page drift requires separate source review. Keep the exact local bytes for replay. Preserve the [BIPM terms](https://www.bipm.org/en/copyright) and all publisher notices.
+
+- The QUDT.org contributors’ v3.5.5 release is CC BY 4.0 with embedded third-party terms. Keep its notices, including UCUM. Verify the publisher archive digest, one bounded combined OWL member and both transitive import targets. Preserve LinkedModel.org VAEM attribution and share-alike terms and [W3C SKOS notices](https://www.w3.org/TR/skos-reference/). Import metadata carries no conversion authority.
+- Credit Units Ontology authors and contributors under the lock-specific rights. The default UO graph is a complete selected OWL release. The separate historical base slices are comparison evidence. January's missing rights entry keeps the corresponding objects, derived data and history local. The registry has no distribution grant.
+- Credit BIPM for the [reference table](https://www.bipm.org/en/measurement-units/si-base-units) and [prefix table](https://www.bipm.org/en/measurement-units/si-prefixes). Restrict these captured pages to local research under [BIPM terms](https://www.bipm.org/en/copyright). The pinned authority uses the decimal prefixes and the six selected non-temperature references. The complete pages remain in Bronze.
+
+For an ordinary new candidate in a compatible registry, run the following with an unused name, the current event number, and the lock returned by prepare. Use the exact run ID of a successful validation. Preserve each prior grant and proof in its original event.
+
+```sh
+python3 -B -m experiments.knowledge.science --root "$SCI_ROOT" prepare v2026-10-12 --cache .e007/e011/incoming --prior .e007/e008-final
+```
+
+Feed that lock to the existing [build and validation procedure](#build-and-inspect-offline), then use the [explicit local event gate](#activate-in-a-local-trial). The compiler evaluates mappings automatically within the pinned scope. Technical activation requires an expected predecessor, validation proof and reason. Use ordinary impact, replay and rollback commands. For a full isolated correction study select an empty directory. The revision command supplies distinct run names.
+
+```sh
+PYTHONHASHSEED=17 python3 -B -m experiments.knowledge.science.revision --root .e007/e011/replay-local --cache .e007/e011/incoming --prior .e007/e008-final
+PYTHONHASHSEED=91 python3 -B -m experiments.knowledge --root .e007/e011/replay-local replay MANIFEST
+```
+
+Replace `MANIFEST` with the displayed active digest. Use a new destination for reports. Reserve the registry’s validation operation for candidates, since it runs the existing regression gate. For routine calculations use the reader directly. See the [measured release check](EXPERIMENTS.md#e-011-offline-release-check) for the original checks and [final identity](EXPERIMENTS.md#e-011-binding-and-final-registry).
+
+**Profile changes.** Candidate replay binds the source catalog, compiler versions, mapping rules, evidence tables and reader. A change requires rebuilding and validating under that profile. The revision driver and external comparison scripts stay outside the interpretation digest. Older local research objects require their original toolchain for exact historical replay. Pending rights and manifest gates remain binding. For the current [verified manifest](EXPERIMENTS.md#e-011-binding-and-final-registry) use a fresh output filename with the all-pairs command.
+
 ## Release comparison
 
 The local comparator preserves anonymous RDF components, named boundaries, component multiplicities and ordered list links. It reports changed incident terms, both sides of changed components and graph equality. Added and removed counts refer to named subjects. Isomorphic parses with different file digests indicate a serialization difference under the pinned parser. The [E-007 comparison rules](FOUNDATIONAL-WORLD-MODEL.md#reusable-comparison-contract) cover isolated object-property fragments. The broader migration actions below require review.

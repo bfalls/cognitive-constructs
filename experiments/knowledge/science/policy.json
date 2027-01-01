@@ -1,0 +1,51 @@
+{
+  "version": "SI-base-linear/1",
+  "vectors": {
+    "length": [
+      "Length",
+      "A0E0L1I0M0H0T0D0"
+    ],
+    "mass": [
+      "Mass",
+      "A0E0L0I0M1H0T0D0"
+    ],
+    "time": [
+      "Time",
+      "A0E0L0I0M0H0T1D0"
+    ],
+    "electric current": [
+      "ElectricCurrent",
+      "A0E1L0I0M0H0T0D0"
+    ],
+    "amount of substance": [
+      "AmountOfSubstance",
+      "A1E0L0I0M0H0T0D0"
+    ],
+    "luminous intensity": [
+      "LuminousIntensity",
+      "A0E0L0I1M0H0T0D0"
+    ]
+  },
+  "mass_root": [
+    "mass",
+    "kilo",
+    "gram",
+    "g"
+  ],
+  "correspondence": {
+    "class": "centimetre",
+    "kind": "length",
+    "prefix": "centi",
+    "base": "metre",
+    "prefix_term": "0000298",
+    "predicate": "has_prefix",
+    "definition": "IAO_0000115",
+    "paths": [
+      "equivalentClass/intersectionOf",
+      "subClassOf"
+    ]
+  },
+  "unit_namespace": "https://si-digital-framework.org/SI/units/",
+  "prefix_namespace": "https://si-digital-framework.org/SI/prefixes/",
+  "unit_catalog": "http://qudt.org/vocab/unit/"
+}

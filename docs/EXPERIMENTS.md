@@ -16,6 +16,7 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-008 | [Local knowledge lifecycle](#e-008-local-knowledge-lifecycle) | Bounded run | Offline replay, activation and rollback passed. UO interpretation remains open. |
 | E-009 | [Role-separated units](#e-009-role-separated-units) | Bounded run | Five premises yielded ten class judgments in each view. Six lost support after withdrawal. |
 | E-010 | [Quantities and exact conversions](#e-010-quantities-and-exact-conversions) | Bounded run | [Automated review](#e-010-first-local-run) blocked January, admitted July and October and prevented stale conversions. |
+| E-011 | [Reusable scientific Silver](#e-011-reusable-scientific-silver) | Bounded run | [Revision and replay](#e-011-offline-release-check) across three historical views. |
 
 ## Recording a run
 
@@ -531,3 +532,84 @@ cmp .e007/e010/replay-17.json .e007/e010/replay-91.json
 - Both local ledgers `.e007/e010/review-{17,91}.json` were byte-identical. SHA-256 `4c26b94435203e06ba169997f9c0fdd6975a7c86e3bb13cf3af04c75119686ac`. Pin manifest SHA-256 `ec20c3e1ea6ad56a5dce86c83409f018adacd290eaccd9dd129ce61f984c4f81`. The ledger connects query grounds to records by digest. Registry history and subset manifest digests matched before and after. Regression suites passed 38/38 kernel and console checks and 53/53 pipeline, semantics, inspector, lifecycle and unit checks.
 
 **Interpretation and limits.** The trial met its bounded criteria. The extracted class graph alone missed a consequential correction. Following the external definition allowed automated review to reject one mapping while retaining independent knowledge. The SI and QUDT readings share ancestry. The synthetic reversal changes a projected record in memory. The trial assumes pinned correspondence rules and a small vocabulary of literal readings. It leaves [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) open for additional expressions and kinds. No conversions were published.
+
+## E-011 reusable scientific Silver
+
+**Pre-run contract, 2027-01-01 UTC.** M-03. Test whether the [E-009](#e-009-role-separated-units) roles and [E-010](#e-010-first-local-run) correction survive integration with a reusable scientific store. Replicate those controls to test persistency, source change and fresh-process reasoning. Retain the two independent core views. Use Python 3.15.2, RDFLib 7.2.1 and pyparsing 3.2.5 in a separate local registry. Pin the complete UO release and historical base views, QUDT 3.5.5 unit import closure and BIPM SI tables. Record missing evidence and license restrictions. Keep January local.
+
+**Resource gate.** Publisher inventory found an 11,433,808-byte archive. A preliminary read of the 4,108,274-byte unit module yielded 86,859 triples in 0.82 s. The nine selected QUDT modules peaked near 211 MB in a shared parsing process. For this pinned profile cap transfer at 12 MiB per archive, individual members at 5 MiB and 100,000 triples, and the selected graph closure at 200,000 triples. Retain the original Bronze and E-007 guards for their own inputs. Measure wall time, high water memory and unique persisted bytes.
+
+**Gate.** Account for every selected artifact, import, triple and deferred construct. Require exact SI arithmetic with independent controls of 100 cm = 1 m, 1 km = 1000 m, 1 g = 1/1000 kg and 1 ms = 1/1000 s. Hold out at least one additional prefix. Reject missing evidence, incompatible kinds and dimensions, affine, nonlinear, synthetic, obsolete, corrupt and ambiguous requests. Require zero unauthorized answers or silent omissions. Change January to July, trace impacted records, deny stale reuse, compare fresh and restored judgments with complete offline rebuilding, and retain rollback and history. Run the existing regression suites. Report acquired, evaluated, rejected and unresolved coverage separately. Publication is local experimental Silver only.
+
+**Profile amendment before building.** Use the complete publisher OWL distribution as the single QUDT graph. It includes units, kinds, prefixes, systems, dimensions and schema. Its declared imports are VAEM and SKOS. The separate Turtle modules redirect into SHACL and user testing. Keep those bytes in the archive, outside this OWL view. The 6,982,142-byte combined graph measured 134,411 triples and 237,731,840 bytes peak RSS during inspection. Allow only this digest a 7 MiB and 150,000 triple ceiling. Use exact pinned lengths for smaller inputs. Bind HTML SI base and decimal tables by digest. Replicate the class matrix for replay after extracting reusable role and arithmetic operations. Hold out micrometres with one million per metre.
+
+### E-011 initial integration
+
+**Development findings, 2027-01-01 UTC.** A preparation probe exposed incompatible core cache layouts. A readback caught an unbound catalog and a shadowed release identifier. Corrected staging and binding before testing publication. The first revision attempt found missing historical context on withheld answers. Corrected the receipt. The next isolated registry reached event 5 and matched the transaction controls. Replay with a different process seed failed. The named statement ledgers agreed, but 524 subject descriptions had order differences. The replay gate withheld equivalence. Preserve the run under `.e007/e011/integration`.
+
+### E-011 offline release check
+
+**Replication contract, 2027-01-01 UTC.** Repeat the [initial integration](#e-011-initial-integration) once with canonical statement order feeding descriptions. Use the same pins, local environment and gates. Build with hash seed 17. Require identical content in a separate offline replay with seed 91 to rule out shared in-process order. Keep the new event history separate. Verify deterministic clean historical reasoning, a correction, stale view refusals, activation, impact and rollback. Abort on missing candidates, failed validation or unexplained digest drift.
+
+**Observed.** In the separate local registry `.e007/e011/release`, three exact rebuilds and the existing validation controls passed. Five activation events selected January, July, January, July and October in that order. The isolated active event is 5. The original E-008 registry served only as an object cache. Independent offline replay with seed 91 matched the seed 17 active manifest and core Silver stream. Local-only details are in `metrics.json` beside the history. See [operating instructions](KNOWLEDGE-OPERATIONS.md#scientific-replay).
+
+**Additional coverage question, registered before the scan.** Beyond the representative revision queries, will any stored unit silently yield a number under a different kind? In a new offline process, request one unit of each selected vocabulary ID under each of the six recognized kinds against that kind’s reference. Check each allowed scale against the raw publisher multiplier under the exact scope and require no output fields for every other combination. Require no E-009 or E-010 module loads. This expands refusal coverage beyond the revision sample without redoing acquisition or compilation.
+
+**Acceptance result.** The first registry scan covered 17,670 requests. Use the same matrix once through the packaged [scope control](../experiments/knowledge/science/controls.py) to verify that the replay procedure preserves every decision and its order. Compare its canonical file against the independent scan. The multiplier comparison tests persisted fidelity and refusal scope. The predeclared SI examples test the scale definitions separately.
+
+The two pair ledgers matched byte for byte. The reader admitted 55 kind-scoped mappings and withheld 17,615 requests. None of the withheld responses contained a ratio or numerical payload. Every admitted ratio matched the lexical publisher multiplier. All grants were reachable by complete source identifier. No E-009 or E-010 module loaded in that process. Local file `pairs.json`, SHA-256 `40d739987db92621635e66ed095c76c5df6eae208d855852a1d275136b7553f0`.
+
+### E-011 evidence and limits
+
+**Bronze.** [Source catalog](../experiments/knowledge/science/pins.json) · [UO review controls](../experiments/knowledge/uo-review.json) · [core pins](../experiments/e007/manifest.json). The latest lock references ten objects totaling 20,427,870 bytes including the archive and its selected member. The registry retains two earlier UO bases, bringing the historical union to twelve objects and 21,723,040 bytes. The [operator profile](KNOWLEDGE-OPERATIONS.md#scientific-replay) identifies authority, rights and recovery limits.
+
+| Publisher scope in the latest view | Acquired bytes | RDF graph triples |
+| --- | ---: | ---: |
+| QUDT v3.5.5, complete OWL graph within the pinned distribution | 6,982,142 | 134,411 |
+| Imported SKOS and VAEM | 90,421 | 816 |
+| UO v2026-10-12, complete OWL release | 647,954 | 7,354 |
+| UO v2026-10-12, separate base projection | 647,751 | 7,352 |
+| BIPM base-unit and SI prefix pages | 462,924 | 6 scoped base rows and 24 decimal rows |
+| QUDT release archive | 11,433,808 | Container only |
+| Retained BFO and RO core files | 162,870 | [E-007](E-007.md#e-007-initial-scientific-ingestion) |
+
+**Compilation.** The five added RDF inputs contained 149,933 graph triples. Source-specific ledgers retained 120,077 named statements and deferred 29,856 triples involving blank nodes to their pinned graphs. No selected triple was unaccounted for. Projecting across source views yielded 6,572 distinct named subjects and 7,167 scoped descriptions, including two deprecated descriptions. Roles overlap. The normalized vocabulary contains 2,945 units, 1,247 quantity kinds, 249 vectors and 33 prefix resources. A reported multiplier is a candidate even when the operation is outside scope.
+
+| Current unit disposition | Count | Interpretation |
+| --- | ---: | --- |
+| Eligible | 55 | 12 mass, 12 electric current, 10 length, 10 time, 8 amount of substance and 3 luminous intensity. Counts include identities. |
+| Deferred | 2,886 | 2,183 unsupported expressions outside the selected profile, 592 other out-of-scope rows, 99 missing permitted decimal paths and 12 offset or expression cases inside the selected kinds. |
+| Unknown | 4 | Missing unambiguous symbols in the selected profile. |
+| Conflicting or quarantined | 0 | One conflicted publisher mapping in January. Historical evidence remains accessible locally. |
+
+All 2,945 units have a published multiplier and a recorded disposition. The two expression groups total 2,195 and include conservative exclusions. Counts use the first applicable reason per unit in this release. General OWL expressions and other scientific predicates keep their source records. No offset, logarithmic, compound, synthetic or cross-kind operation qualified.
+
+**Revision.** January’s prefix literal yielded 100 against the SI hundredth. July changed the external definition. Both role-separated six-class matrices retained ten warranted and 26 unknown pairs. The two paths under UO:0000015 reach UO:0000298. The dependency walk from the two artifact hashes reached four IDs including the roots. Only the length-scoped centimetre judgment changed from conflict to eligible. The other 2,944 judgment IDs were stable. Rebuilding the whole lock rechecked them. October retained the corrected scale despite the separate centiMorgan edit. Changed evidence and a changed manifest each require a new proof.
+
+The [revision controls](../experiments/knowledge/science/revision.py) ran 29 predeclared requests at each of three views. All 31 licensed values matched and 56 refusals had no number. Examples include 1,000,000 µm → 1 m, 1/3 m → 1,000,000/3 µm, 1 mg → 1/1,000,000 kg and 1 ms → 1/1,000 s. The engine withheld metres to seconds, temperature offsets, unsupported kinds, ambiguous requests and fixture identifiers. The fresh reader used the persisted scopes. It did not consult the control answers. The BFO and RO views still produced 25 and 121 warrants independently.
+
+**Costs and identity.** Three full builds took 2.6543, 2.7196 and 2.7930 seconds in release order. Process peak RSS was 467,255,296 bytes including lifecycle work. The final scientific object was 7,497,913 bytes. Its named ledgers, core Silver and dependency graph bring the distinct compiled payload to 22,564,229 bytes. All isolated object files across history totaled 63,821,884 bytes excluding SQLite, scratch files and report copies.
+
+- Active manifest `3023746f4a3c20dab72d3baeb671d08ede3ce3cb3ca474b0ee918708d8b19d4f`. Core stream `fa5ef16f58cdc0317c0effc15d4623fa3a1703f0e0e765ac0158460728ae7462`. Scientific object `38031e20ea6a7500cda7f7bb6cc715ecac11a5ae7d3ec196d3cbeaabbbb7ac46`.
+- [Publisher lock](../experiments/knowledge/science/pins.json) SHA-256 `f71793413977bb607b9a1e4661fe2fc4f722129f51ad6479c96bb8d34ea824a1`. Each release also names its selected UO projection, two independent core originals, code profile and [policy](../experiments/knowledge/science/policy.json).
+- Passed 38 kernel and console checks at validation and 53 pipeline, semantics, inspector, operations and unit checks. After [extracting rational arithmetic](../src/quantities.py) and [restriction tracing](../src/restrictions.py), 162 E-010 probes retained the prior dispositions and outputs. Its evaluator identity intentionally changed. The new local control logs `.e007/e011/e010-control.json` and `.e007/e011/e010-seed91.json` were identical.
+
+**Interpretation.** [D-009](DECISIONS.md#d-009--accumulate-verified-scientific-silver) now has evidence for offline, reversible scientific reuse within the scoped SI scaling profile. The original SI tables establish reference and prefix semantics. The QUDT multiplier cross-check shares SI ancestry. The publisher projection limits the external literal review to one pinned correspondence. The compiler handles named RDF statements and a small selected restriction language. General definitions, equivalence, lack of an SI symbol and unseen syntax remain under [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries). This local trial exercised full rebuilds, without a production deployment, new kernel rules or general scientific publication.
+
+### E-011 binding and final registry
+
+**Reason for the repeat, 2027-01-01 UTC.** The [seed check](#e-011-offline-release-check) passed, then import cleanup in the revision driver alone changed its code digest. A fresh reader refused the previously matched profile. The earlier evidence remains historical. Restrict the profile to named mapping, storage and consumer inputs, including the interpretation tables. Keep the same scope, seeds, hardware, offline pins, comparison controls and five-event sequence. Require the same accepted identities, scales, source counts and dispositions as event 5 in the prior registry. Expect new object identities because the method is versioned. Check fresh replay, controller isolation and full scope on the replacement registry. Stop on any mismatch.
+
+**Verified.** [Revision procedure](../experiments/knowledge/science/revision.py) built the final registry at `.e007/e011/verified`. Event 5 identifies manifest `088e55877a3dcecfee4ccca7f2bd3b2e16b43c0e056dc604b1a35ebca5ff3b74`. Its scientific object is `d8a84e6bd2e51e004bc5f67843e990c01a9393e2f74a48adda8b5b640175e38d`. The separate two-core stream remains `fa5ef16f58cdc0317c0effc15d4623fa3a1703f0e0e765ac0158460728ae7462`. A new offline process with seed 91 reproduced the exact manifest from the frozen sources. The historical and final methods have different profiles. Their scientific statements, scoped judgments, reasons, roots, original predicates, data tables and eligibility decisions compared equal. All five event transitions and three historical validation gates passed.
+
+[Acquisition and eligibility](#e-011-evidence-and-limits) were identical. The packaged refusal control found the same 55 accepted and 17,615 withheld requests with zero mismatches. Comparing the ordered pairs across registries excluded the intended manifest difference. The final registry's `metrics.json` and `pairs.json` preserve the local measurements and queries. The new manifest is the [resume point](STATUS.md#next-action).
+
+| Final build observation | Measurement |
+| --- | ---: |
+| January, July and October compilation within the full builder | 2.6543 s, 2.6372 s, 2.7930 s |
+| Lifecycle process high-water memory, macOS bytes | 467,255,296 |
+| Active scientific object | 7,497,691 bytes |
+| Distinct active compiled payload, same boundary as above | 22,564,007 bytes |
+| Historical registry object bytes | 63,820,552 bytes |
+
+The conversion profile and ledger directly support fresh SI decisions. The system still needs reviewed correspondence and syntax rules for genuinely new representations. Persisted records should drive that investigation before the next acquisition.

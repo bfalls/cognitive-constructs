@@ -21,6 +21,12 @@ A published release should answer “which knowledge did this evaluator use?” 
 
 For example, a shared assertion P and a private challenge to P may suspend the holder’s judgment. The shared judgment stays scoped to shared evidence. Never reuse the holder’s result, counts or dependency references in another view. Publishing an authorized abstraction requires a separately justified contribution with permitted provenance.
 
+### Scientific Silver extension
+
+The local [E-011 build](EXPERIMENTS.md#e-011-offline-release-check) exercises the [boundary](FOUNDATIONAL-WORLD-MODEL.md#reusable-scientific-records). Its extended lock names the original two-core lock, publisher catalog and one immutable historical unit projection. A single parent-linked manifest retains the existing core stream and adds a scientific object and statement references. The same dependency index covers both. Immutable objects deduplicate across dates. A complete offline replay must reconstruct the full manifest even when the core stream is unchanged.
+
+The prototype loads a whole scientific view for local reads. Proofs use release-specific role and grant IDs and include their source witnesses. Current readers check the event on access. Event-specific readers carry a historical marker. Those controls demonstrate safe scoped reuse in a single registry. Gold, serving indexes and selective rebuilds still require independent evaluation.
+
 ## Collaborative revision and release
 
 Preserve [A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) and [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection). Consensus describes agreement. Authorization determines who may review, merge or publish. Evidential justification determines which claims qualify under a policy. A credential can grant domain review rights. Neither a signature nor a unanimous vote establishes objective truth.

@@ -1,0 +1,95 @@
+{
+  "base": {
+    "attribution": "BIPM",
+    "bytes": 228394,
+    "license": "BIPM terms: restricted local use",
+    "sha256": "43e8ac461299ff2c13e235a8a5cce59f5a37cf0cc6bdc998777fc53f4a66727a",
+    "url": "https://www.bipm.org/en/measurement-units/si-base-units"
+  },
+  "qudt": {
+    "attribution": "QUDT.org contributors, retain embedded rights and UCUM terms",
+    "bytes": 6982142,
+    "format": "turtle",
+    "imports": [
+      "http://www.linkedmodel.org/schema/vaem",
+      "http://www.w3.org/2004/02/skos/core"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "member": "QUDT-all-in-one-OWL.ttl",
+    "ontology": [
+      "http://qudt.org/3.5.5/qudt-all"
+    ],
+    "sha256": "533c899d364e3630d5792a6d8d4255cb55b3fea2d2371b707bb50a7178fee21d",
+    "triples": 134411,
+    "url": "https://github.com/qudt/qudt-public-repo/releases/download/v3.5.5/qudt-public-repo-3.5.5.zip#QUDT-all-in-one-OWL.ttl",
+    "version": [
+      "http://qudt.org/3.5.5/qudt-all",
+      "http://qudt.org/3.5.5/qudt-all"
+    ]
+  },
+  "qudt.zip": {
+    "attribution": "QUDT.org contributors, retain embedded rights and UCUM terms",
+    "bytes": 11433808,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "publisher_digest": "sha256:7d7661212ca5028c1b7641819ba473db590a65cae5869a891588005c7a3da592",
+    "release": "v3.5.5",
+    "sha256": "7d7661212ca5028c1b7641819ba473db590a65cae5869a891588005c7a3da592",
+    "url": "https://github.com/qudt/qudt-public-repo/releases/download/v3.5.5/qudt-public-repo-3.5.5.zip"
+  },
+  "si": {
+    "attribution": "BIPM",
+    "bytes": 234530,
+    "license": "BIPM terms: restricted local use",
+    "sha256": "ae0134386904c38802e3cbcf6eb73f38efc71294e2bcb237c6b7f7bbb777699e",
+    "url": "https://www.bipm.org/en/measurement-units/si-prefixes"
+  },
+  "skos": {
+    "attribution": "W3C SKOS",
+    "bytes": 28966,
+    "format": "xml",
+    "imports": [],
+    "license": "W3C document terms",
+    "ontology": [
+      "http://www.w3.org/2004/02/skos/core"
+    ],
+    "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+    "triples": 252,
+    "url": "https://www.w3.org/2009/08/skos-reference/skos.rdf",
+    "version": []
+  },
+  "uo.owl": {
+    "attribution": "Units Ontology authors and contributors",
+    "bytes": 647954,
+    "commit": "311f3d222444fcf8adf032dfa58f3c1b55bd22af",
+    "format": "xml",
+    "git_blob": "6f6a12f1936fb4a3129ce5a53bf6295e87610db7",
+    "imports": [],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "ontology": [
+      "http://purl.obolibrary.org/obo/uo.owl"
+    ],
+    "release": "v2026-10-12",
+    "sha256": "6b29d48454d1e8b6ec07a1d3e7e22012c0e4933a5fb1ef7c0beaa106e7367e10",
+    "triples": 7354,
+    "url": "https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/311f3d222444fcf8adf032dfa58f3c1b55bd22af/uo.owl",
+    "version": [
+      "http://purl.obolibrary.org/obo/uo/releases/2026-10-12/uo.owl"
+    ]
+  },
+  "vaem": {
+    "attribution": "LinkedModel.org",
+    "bytes": 61455,
+    "format": "xml",
+    "imports": [],
+    "license": "CC BY-SA 3.0 US",
+    "ontology": [
+      "http://www.linkedmodel.org/schema/vaem"
+    ],
+    "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+    "triples": 564,
+    "url": "https://www.linkedmodel.org/schema/vaem",
+    "version": [
+      "http://www.linkedmodel.org/2.0/schema/vaem"
+    ]
+  }
+}

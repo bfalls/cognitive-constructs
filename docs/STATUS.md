@@ -6,13 +6,13 @@ Authoritative operational entry point. **Objective** — investigate whether exp
 
 **Active milestone M-03 · In progress.** Verify scientific knowledge compiled for the finite kernel under [D-005](DECISIONS.md#d-005--foundational-world-model-research). The local lifecycle tangent is closed. Scientific work resumed with E-009.
 
-**Active task** — assess the next scientific admission boundary under M-03. [E-010](EXPERIMENTS.md#e-010-first-local-run) completed the isolated length trial under [D-008](DECISIONS.md#d-008--automated-e-010-review). Automated review withheld the January mapping and accepted July and October. Routine revisions require no owner signoff.
+**Active task** — scope the next reusable time mapping in M-03. [E-011](EXPERIMENTS.md#e-011-binding-and-final-registry) completed the bounded [scientific Silver profile](FOUNDATIONAL-WORLD-MODEL.md#reusable-scientific-records) with six verified quantity kinds. [D-009](DECISIONS.md#d-009--accumulate-verified-scientific-silver) keeps this on the primary roadmap.
 
 ## Next action
 
-Use the [unit screen](E-007.md#candidate-units-module) and [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) to identify the next bounded scientific question. Check the register before assigning an experiment ID. Keep the E-010 evidence and revision controls as the reference for future mappings.
+Inspect the deferred minute and hour records in [event 5](KNOWLEDGE-OPERATIONS.md#scientific-replay) against the BIPM SI Brochure table of non-SI units accepted for use with the SI. Determine whether the evidence licenses a reusable exact interval-to-reference rule. Include a refusal for unsupported calendar intervals. Check the register and record a prospective control under the next free ID before extending the compiler. This is a proposed scope.
 
-**Resume boundary.** Exact arithmetic is warranted only within the reviewed length fixtures. The active two-core registry is separate. Wider scientific admission remains open.
+**Resume boundary.** The local registry is `.e007/e011/verified`. Exact arithmetic applies to licensed quantity-kind and unit pairs. [Event 5](EXPERIMENTS.md#e-011-binding-and-final-registry) passed offline replay and full scope checks. January stays local. No external dependency blocks the next evidence read. [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) remains open. Preserve the separate core views and research-only publication scope.
 
 ## Master roadmap
 
@@ -22,7 +22,7 @@ M-01 through M-08 follow the [development sequence](ARCHITECTURE.md#development-
 | --- | --- | --- |
 | M-01 | Maintain the finite reference kernel throughout | In progress. [E-001, E-003 and E-005](EXPERIMENTS.md#execution-records) completed within fixtures. [Concealed dependence](EXPERIMENTS.md#e-003-consensus-independence-test) remains a failure case. |
 | M-02 | Scope the Foundational World Model | Completed for the [initial vocabulary and admission boundary](E-007.md#sources-and-admission-boundary). [Scientific mappings](FOUNDATIONAL-WORLD-MODEL.md) remain provisional. |
-| M-03 | Acquire Bronze and verify Silver records | In progress. [E-007](E-007.md#e-007-initial-scientific-ingestion) completed bounded BFO and RO core builds and classification. [E-009](EXPERIMENTS.md#e-009-role-separated-units) completed role-separated Units Ontology classification. [E-010](EXPERIMENTS.md#e-010-first-local-run) completed automated review and exact conversion in the length fixture. |
+| M-03 | Acquire Bronze and verify Silver records | In progress. [E-007](E-007.md#e-007-initial-scientific-ingestion) completed bounded BFO and RO core builds and classification. [E-009](EXPERIMENTS.md#e-009-role-separated-units) completed role-separated Units Ontology classification. [E-010](EXPERIMENTS.md#e-010-first-local-run) completed automated review and exact conversion in the length fixture. [E-011](EXPERIMENTS.md#e-011-binding-and-final-registry) passed bounded persistence, revision and fresh-process reuse. |
 | M-04 | Evaluate persistent Gold and bounded retrieval | Pending verified records and [reference equivalence](STORAGE-ARCHITECTURE.md#storage-boundary-and-equivalence). |
 | M-05 | Integrate scientific reasoning | Pending [counterexample and revision checks](OPEN-QUESTIONS.md#q-012--scientific-compilation-and-reuse) including incomplete searches. |
 | M-06 | Evaluate active acquisition and task reasoning | Pending [retention and plan verification](ACTIVE-KNOWLEDGE-ACQUISITION.md). |

@@ -159,6 +159,8 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 
 **Partially investigated.** The [occurs in review](E-007.md#occurs-in-review) leaves 0000066 unresolved across releases. What verified context model allows temporally qualified part chains? Can a boundary or coextensive region discriminate between the two readings? [E-009](EXPERIMENTS.md#e-009-role-separated-units) isolated class slots while retaining individual provenance. Which external restrictions, prefix versions and independent dimensional evidence must be checked before arithmetic? How can a dependency change reopen conversion review even when the extracted class graph is isomorphic?
 
+[E-011](EXPERIMENTS.md#e-011-offline-release-check) reopened one length judgment under the January correction while the class answers stayed fixed. How can a new correspondence be licensed when the prefix definition contains unfamiliar wording or a vector is insufficient to distinguish the kinds? What evidence establishes an exact non-decimal interval without admitting compound or offset operations?
+
 **Original questions.** What test of incoming as well as outgoing axioms licenses a shared property mapping across RO and BFO? When do inverse differences indicate aliases, temporal specialization or a genuine exclusion? How should membership, restrictions and property context survive grounding without inventing missing witnesses? Can revisions add paths beyond the initial rule domain without stale conclusions?
 
 ## Q-016 — Knowledge operations

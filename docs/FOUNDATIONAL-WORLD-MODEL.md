@@ -55,6 +55,21 @@ Start with named subclass edges, explicit instance membership and labels. Keep a
 
 For example, supplied dog ⊆ mammal and mammal ⊆ animal can justify dog ⊆ animal under a licensed rule. Preserve both premises and the rule. If an imported file already contains that consequence, check its origins before treating it as corroboration. Withdrawing the mammal edge must leave only independently warranted routes. These examples are external test expectations.
 
+### Reusable scientific records
+
+[D-009](DECISIONS.md#d-009--accumulate-verified-scientific-silver) places integrated scientific verification on the main development path. [E-011](EXPERIMENTS.md#e-011-reusable-scientific-silver) demonstrates one operational profile. The kernel continues to handle finite class claims in separate views. The [evidence compiler](../experiments/knowledge/science/adapters.py) and [admission rules](../experiments/knowledge/science/rules.py) supply the scientific interpretation. The [offline consumer](../src/scientific.py) uses only persisted evidence and operation-specific judgments for arithmetic.
+
+| Record | Meaning and boundary |
+| --- | --- |
+| Source statement | One source digest, named subject, predicate and RDF object with its datatype or language. Keep blank-node context in the pinned document. Defer arbitrary restrictions. Source-local descriptions, labels, aliases, class and individual roles persist even when deprecated or unresolved. |
+| Scientific concept | A stable identifier with release-specific testimony and role. Kinds, dimensions with exponents, prefix relations and units are scientific data. A unit may serve several kinds. The caller must choose a kind. Labels locate candidates only. |
+| Scoped mapping | Subject, kind, matching dimension, reference unit, offset status, publisher factor, grounds and mapping version. A claim can remain unknown, unsupported, deprecated or contradicted while the source bytes and explanation survive. The reverse dependency index carries affected claims through reference and prefix changes. |
+| Licensed operation | Require an exact positive scale warranted by compatible evidence and the current rule, kind and scope. Distinct grant identities include the actual dependencies. Evaluate the ratio of two approved scales in one dimension and reference. Preserve exactness without converting uncertainty into certainty. |
+
+**Interpretive boundary.** SI reference roles follow the pinned SI base table and the [mapping policy](../experiments/knowledge/science/policy.json). Decimal multiplication uses explicit publisher links and an independent read of SI symbols and exponents. The mass path accounts for the prefix in the name of the SI reference. Reject alternative scales, vector mismatches, withdrawn support and obsolete inputs. A whitelisted external correspondence adds evidence requirements for the reviewed boundary. General definitions remain deferred. Dependencies sharing SI ancestry count as one origin. No new experimental mapping mutates the kernel’s axioms.
+
+The manifest binds technical scope and policy version. Admission is local to the licensed operation. The [local lifecycle](KNOWLEDGE-OPERATIONS.md#scientific-replay) keeps event history and stale-answer protection outside the numerical operation. Gold evaluation, full ontology entailment, offsets, compounds and user measurement authorization remain open.
+
 ### Gold evaluation and reuse
 
 Build a versioned view of evaluated knowledge with inspectable grounds. Gold can be wrong. Its purpose is to reuse warranted work while keeping every answer open to challenge. The proposed contract applies [A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) and [D-003](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection).

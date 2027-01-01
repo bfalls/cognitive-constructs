@@ -54,3 +54,9 @@ Record accepted choices that affect future research or implementation, with enou
 **Accepted.** The owner explicitly replaced D-007’s individual signoff with automated evidence-based review and authorized implementation and execution of [E-010](EXPERIMENTS.md#e-010-quantities-and-exact-conversions). This supersedes the prior hold. [D-003](#d-003--automated-learning-with-evidence-based-revision-protection) applies to each revision. The policy evaluates evidence, records its reasons and withholds affected answers on gaps or disagreement. Routine changes proceed without an owner queue.
 
 **Basis and limits.** The owner identified manual review of every unit as a barrier to learning. The current instruction delegates this bounded length trial. [D-006](#d-006--knowledge-pipeline-lifecycle) still governs publication. Changes to scientific scope or authority remain separate decisions.
+
+## D-009 — Accumulate verified scientific Silver
+
+**Accepted direction.** The owner instructed M-03 to integrate reusable, versioned scientific knowledge into the Foundational World Model and authorized automated evaluation, local implementation and execution. Keep prior experiments as controls and use [D-003](#d-003--automated-learning-with-evidence-based-revision-protection), D-005, D-006 and D-008 for revision, scope and publication. Extend automated review to supported SI base kinds in [E-011](EXPERIMENTS.md#e-011-reusable-scientific-silver). Scientific eligibility requires evidence for the specific operation.
+
+**Basis.** Owner agreement in [Knowledge Pipeline Review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d) after E-010 and the current explicit implementation instruction. Per-experiment compilation had left prior numerical evidence unavailable to fresh readers.

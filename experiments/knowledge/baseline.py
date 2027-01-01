@@ -144,6 +144,9 @@ def index(rows, entries):
 
 def compile_full(store, lock):
     spec = store.load(lock)
+    if spec.get("schema") == 2:
+        from .science.build import extend
+        return extend(store, spec, compile_full)
     if spec["schema"] != 1 or not spec["sources"]:
         raise ValueError("unsupported lock")
     entries = spec["sources"]
@@ -219,7 +222,13 @@ def verify(store, key):
             raise ValueError("parent event mismatch")
     for field in ("lock", "silver", "dependencies"):
         store.read(manifest[field])
-    for entry in store.load(manifest["lock"])["sources"]:
+    spec = store.load(manifest["lock"])
+    if spec["schema"] == 2:
+        from .science.build import verify_extension
+        verify_extension(store, manifest, spec)
+    elif "science" in manifest:
+        raise ValueError("unbound scientific extension")
+    for entry in spec["sources"]:
         bronze.verify(entry, store.read(entry["sha256"]))
     return manifest
 
@@ -311,7 +320,11 @@ def activate(store, action, key, expected, reason, validation=None):
         if store.one("SELECT 1 FROM revoked WHERE manifest=?", key):
             raise ValueError("revoked target")
         m = verify(store, key)
-        if m["profile"] != profile():
+        expected_profile = profile()
+        if "science" in m:
+            from .science.build import fingerprint
+            expected_profile["science"] = fingerprint()
+        if m["profile"] != expected_profile:
             raise ValueError("incompatible runtime")
         if action == "rollback":
             row = store.one("SELECT validation FROM events WHERE manifest=?", key)

@@ -8,7 +8,6 @@ from fractions import Fraction
 from pathlib import Path
 
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import OWL, RDFS
 
 from experiments.e009.module import PINS, TERMS, extract, silver, source
 
@@ -101,17 +100,11 @@ def projection(entry, raw):
     part, _, _ = extract(graph)
     unit = TERMS["centimetre"]
     prefix = OBO.UO_0000298
-    paths = []
-    for node in part.subjects(OWL.someValuesFrom, prefix):
-        if (node, OWL.onProperty, OBO.has_prefix) not in part:
-            continue
-        if (unit, RDFS.subClassOf, node) in part:
-            paths.append("subClassOf")
-        for eq in part.objects(unit, OWL.equivalentClass):
-            for head in part.objects(eq, OWL.intersectionOf):
-                if node in part.items(head):
-                    paths.append("equivalentClass/intersectionOf")
-    literal = graph.value(prefix, OBO.IAO_0000115, any=False)
+    from src.restrictions import boundary_definition
+
+    paths, literal = boundary_definition(
+        part, graph, unit, prefix, OBO.has_prefix, OBO.IAO_0000115
+    )
     return dict(
         release=entry["release"],
         source=entry["sha256"],
