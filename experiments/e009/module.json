@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "policy": "UO-six-named-class-review-v1",
+  "pins": "../knowledge/uo-review.json",
+  "namespace": "http://purl.obolibrary.org/obo/UO_",
+  "terms": {
+    "unit": "0000000",
+    "length": "0000001",
+    "metre": "0000008",
+    "centimetre": "0000015",
+    "base": "0000045",
+    "family": "1000008"
+  },
+  "individuals": ["metre", "centimetre"],
+  "edges": [
+    ["metre", "family"],
+    ["centimetre", "family"],
+    ["family", "length"],
+    ["length", "unit"],
+    ["metre", "base"]
+  ],
+  "held_out": [["base", "unit"]],
+  "boundary": {
+    "incident_triples": 196,
+    "anonymous_nodes": 34,
+    "external_iris": 95,
+    "external_classes": 73,
+    "max_classes": 120,
+    "follow": "Incoming and outgoing and predicate uses, recursively through blank nodes only",
+    "stop": "Stop before expanding any other named node. Record its declarations only.",
+    "exclude": "Incoming assertions from other terms, anonymous expressions, labels, definitions, membership, all individual roles, numerical mappings and held-out edges"
+  }
+}

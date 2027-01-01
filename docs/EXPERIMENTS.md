@@ -14,6 +14,7 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-006 | Software engineering as a learning domain | Provisional proposal | Not run; none recorded. |
 | E-007 | [Foundational World Model](E-007.md#e-007-initial-ingestion-and-evaluation) | Bounded run | [Two reproducible builds](E-007.md#e-007-initial-scientific-ingestion), 121 scoped judgments. Further gates open. |
 | E-008 | [Local knowledge lifecycle](#e-008-local-knowledge-lifecycle) | Bounded run | Offline replay, activation and rollback passed. UO interpretation remains open. |
+| E-009 | [Role-separated units](#e-009-role-separated-units) | Bounded run | Five premises yielded ten class judgments in each view. Six lost support after withdrawal. |
 
 ## Recording a run
 
@@ -357,3 +358,48 @@ Acquired three complete publisher base files from resolved commits, checked Git 
 ### Final regression check
 
 On the same local checkout, standard discovery under `tests` passed 38/38. The E-007 ingestion, semantic comparison, inspector and lifecycle suites passed 44/44 combined, including 21 lifecycle checks. Both checks used the pinned E-007 packages. The [offline operator example](KNOWLEDGE-OPERATIONS.md#normal-operation) also ran as separate CLI processes against a fresh temporary directory through event 3. The control in this second walkthrough reused both cores to isolate event lineage. The first trial used a one-core successor. Both ended with the original active manifest.
+
+## E-009 role-separated units
+
+**Pre-run contract, 2026-12-31 local.** Follow the [E-007 screen](E-007.md#candidate-units-module) with [E-008 publisher pins](../experiments/knowledge/uo-review.json) in January, July and October order. Test whether separating two uses of one identifier recovers bounded class paths lost under mixed-role quarantine. Use the original E-007 compiler and unchanged kernel, with only explicit source testimony and scoped subclass transitivity. Run offline using the pinned E-007 packages in an isolated view per file. Preserve the local publication event.
+
+**Negative controls first.** Require zero false warrants. Unknown (U) is distinct from explicit rejection. Stop on digest, header, import, role, closure or accounting failure. Reject mixed-release inputs and individual endpoints before grounding.
+
+1. For both metre and centimetre require unknown for reversal of length inclusion, mutual subclass, base status for centimetre and any individual in a class slot. Withhold mass, physical object, measured bearer, measurement episode, and conversion in both directions. Similar text or a duplicated definition must add no independent ground.
+2. Remove the shared metre-based → length premise by audit. Both length paths must lose warrant while the direct metre → base and length → unit controls survive. Inspect the original explanation at its own revision. Require full-rebuild agreement after removal.
+3. Keep the corrected prefix definitions, obsolete UO:0010048 and replacement UO:0000039 outside the six-term class universe. An unlicensed replacement, label collision, class/individual swap, incoming anonymous use or copied annotation must never grant a new edge. Test missing declarations, altered source bytes and extra dependencies. Require a recorded exclusion for every omitted reference.
+4. Retain the six IRIs 0000000, 0000001, 0000008, 0000015, 0000045 and 1000008. Inspect incident anonymous structures including lists, declare the exact five allowed named edges from the screen and freeze the manifest before execution. Stop if extraction needs over 120 classes. No chemical import, alignment, conversions or wider trial.
+
+**Positive controls.** Expect both unit classes to reach length and unit, and metre to reach base. Require the ordered premises, rule IDs and release-specific evidence for each derived claim. Compare the original output and the role-separated projection on the same slice, then compare all three views for drift. Require deterministic replay under seeds 17 and 91. Record all discrepancies, limits and commands before interpreting outcomes.
+
+**Boundary inspection before grounding.** Each source contains a sixth named edge, base unit → unit. The initial screen described five. Keep the sixth as a held-out observation in the primary projection and test its addition separately. The [frozen extractor](../experiments/e009/module.json) retains every touching triple and closes over anonymous neighbours in either direction. Its 73 external declared classes are inspection context only. The two prefix restrictions refer to centi. The obsolete identifier and replacement remain historical controls. Require an unsupported query outside the six classes to be refused at the adapter boundary. For well-typed pairs inside it require the kernel’s U for missing grounds. Historical replay is confined to local review.
+
+### E-009 first local run
+
+**Observed, 2026-12-31.** Used the E-008 local objects offline, the [six-class adapter](../experiments/e009/module.py) and the original E-007 interpreter, grounding, kernel and witness traversal. Python 3.15.2, RDFLib 7.2.1, pyparsing 3.2.5. Both [replays](../experiments/e009/README.md) produced the same complete report with hash seeds 17 and 91.
+
+- Extraction plan identity `sha256:98d270c456af549a0033bb819a12e8b8c8ab96acfaf81e3ce4c35a0ce3e03630`
+- Local report SHA-256 `9cf3409ed79a093cd12bdd7d3a50e5ee7a06edec051bc43feb60983ad9c84b69`
+
+**Boundary.** Each 7,352-triple base graph supplied 196 incident triples. The inventory recorded 34 anonymous nodes, 95 other IRIs and 73 external class declarations. Six focal plus 73 external classes fit the 120-class inspection bound. Only six entered the classification domain. Of the 196 records, 100 describe anonymous context, 67 are external references, 15 are annotations, eight are declarations, five are input edges and one is held out. The other 7,156 graph triples stayed outside the extraction. Only the published artifact and this boundary together can support wider review.
+
+**Baseline and role gate.** The original E-007 interpretation quarantined three of the five subclass assertions because metre and centimetre each have both roles. The original bounded view rejected all four target queries outside its class domain. Its metre-based → unit control succeeded. The experimental interpretation distinguished six class handles and two individual handles, each tied to a release, source IRI and declaration. It used the explicit named subclass position to select the class handle. Neither individual supplied class evidence.
+
+| Condition per publisher file | Warranted | Unknown | Interpretation |
+| --- | ---: | ---: | --- |
+| Five direct reports only | 5 | 31 | The desired multi-hop queries await a rule. |
+| Scoped transitivity | 10 | 26 | Five new paths including both target lengths and both target units. |
+| Add held-out base unit → unit | 11 | 25 | The sixth direct report adds one settled pair. Metre already reached unit. |
+| Inject copied wording into centimetre | 10 | 26 | Same five edge reports, same outcomes. |
+| Audit metre-based → length away | 4 | 32 | The removed report and five dependent judgments lose warrant. |
+| Clean rebuild omitting that report | 4 | 32 | All 36 answers matched the audited view. Historical revision 1 still returned 10 warranted pairs. |
+
+**Explanation check.** For example, centimetre → unit uses centimetre → metre-based, metre-based → length, and length → unit. Each of the four target explanations needed the shared parent. After withdrawal, metre → base and length → unit still held. The two units still reached their family. The result depends on holding out base unit → unit and deferring restrictions. Reinstating the held-out edge would provide another path to unit for metre. An unknown answer in this trial is an absence of grounds in the selected fragment.
+
+**Negative controls.** Each release passed the full ordered six-by-six query matrix, including reversals, self-pairs, mutual inclusion and centimetre → base. No contrary or conflicting classification appeared. The six diagonal pairs were unknown because the control omitted reflexivity. The adapter rejected four individual-slot substitutions and seven external targets including mass, object, event, bearer and obsolete/replacement IDs. The policy refused four additional conversion or measurement predicates. Cross-release claims, mixed views, bad bytes, missing declarations, historical deprecation and changed dependency inventory were exercised by the [fixtures](../experiments/e009/test_units.py). All classifications were temporary. The local two-core registry stayed at event 3.
+
+**Historical controls and follow-up.** The [E-008 changes](#historical-units-ontology-comparison) survived in the full files. The January → July definition digests changed for UO:0000297, UO:0000298 and UO:0010009. The July → October change concerned UO:0000326. UO:0010048 retained deprecation while losing the old named individual declaration, enumeration and parent. The replacement reference remained outside the trial. **Post-run observation:** all three 196-triple slices were isomorphic. Two anonymous restrictions reach centi (UO:0000298), but the slice stops before its corrected definition. The added follow-up test checks both the stable slice and the differing external literal. A stable class result cannot certify that a cached conversion is current.
+
+**Failures and corrections.** The first grounded harness omitted the row kind expected by the bridge. The next attempt treated a domain error as an unknown answer. A copied-annotation control also compared synthetic and publisher IDs directly, so a legitimate scope change tripped the check. Corrected the record envelope, counted out-of-domain separately and compared named premise pairs and evidence counts across scopes. The six initial negative fixture groups passed before the first grounded run. Final suites passed 38/38 kernel and console controls and 53/53 ingestion, semantics, inspector, lifecycle and units checks, including nine E-009 tests. The second seed checks determinism of the ledger and proof choice.
+
+**Limits.** This isolated finite projection tests explicit named edges and one transitivity rule. It omits entailments from anonymous axioms, enumerations, identity, property restrictions, instance membership and external definitions. A refused query measures vocabulary protection only. The compiler and fixtures share the reviewed manifest, so independent semantic review remains open. The experiment establishes no conversion, measured quantity, physical alignment, publisher independence or general OWL equivalence. Retain January source data and derived ledgers locally pending rights verification. [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) remains open.
