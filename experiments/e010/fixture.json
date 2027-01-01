@@ -1,0 +1,10 @@
+{
+  "location": "urn:e010:fixture:4b7de9",
+  "revision": "synthetic-only-v1",
+  "kinds": ["Length"],
+  "vector": "http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T0D0",
+  "reference": "http://qudt.org/vocab/unit/M",
+  "factor": "7/13",
+  "norm": "7/13",
+  "ancestry": ["synthetic-only-v1"]
+}

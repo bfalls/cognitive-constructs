@@ -15,7 +15,7 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-007 | [Foundational World Model](E-007.md#e-007-initial-ingestion-and-evaluation) | Bounded run | [Two reproducible builds](E-007.md#e-007-initial-scientific-ingestion), 121 scoped judgments. Further gates open. |
 | E-008 | [Local knowledge lifecycle](#e-008-local-knowledge-lifecycle) | Bounded run | Offline replay, activation and rollback passed. UO interpretation remains open. |
 | E-009 | [Role-separated units](#e-009-role-separated-units) | Bounded run | Five premises yielded ten class judgments in each view. Six lost support after withdrawal. |
-| E-010 | [Quantities and exact conversions](#e-010-quantities-and-exact-conversions) | Draft for review | Proposed dependency and measurement checks. Unimplemented and unrun. |
+| E-010 | [Quantities and exact conversions](#e-010-quantities-and-exact-conversions) | Bounded run | [Automated review](#e-010-first-local-run) blocked January, admitted July and October and prevented stale conversions. |
 
 ## Recording a run
 
@@ -407,7 +407,7 @@ On the same local checkout, standard discovery under `tests` passed 38/38. The E
 
 ## E-010 quantities and exact conversions
 
-**Proposed pre-run contract · review required.** [M-03](STATUS.md#master-roadmap) · [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) · [scientific admission](FOUNDATIONAL-WORLD-MODEL.md#what-belongs-in-a-baseline). No run or conversion approval exists. All outcomes below are expectations.
+**Pre-run contract approved under [D-007](DECISIONS.md#d-007--e-010-contract-and-review-authority).** [M-03](STATUS.md#master-roadmap) · [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) · [scientific admission](FOUNDATIONAL-WORLD-MODEL.md#what-belongs-in-a-baseline). [D-008](DECISIONS.md#d-008--automated-e-010-review) authorizes implementation and execution. Apply automated evidence review to every revision without human signoff. The tables specify expectations. See the [observations](#e-010-first-local-run) for results.
 
 **Hypothesis.** A finite, explicitly reviewed dependency set can license exact length conversions and suspend affected answers when an external definition changes, even if every class answer stays fixed. The [E-009 observation](#e-009-first-local-run) motivates this test. A stale answer or a conversion supported only by classification falsifies the hypothesis for this fixture.
 
@@ -457,14 +457,14 @@ Report one disposition per request, with the first decisive check and all availa
 1. Reuse the [frozen E-009 manifest](../experiments/e009/module.json) and [boundary control](../experiments/e009/test_units.py). Keep the five premises, role separation, held-out edge and 196-triple view fixed per release. Compare all 36 class answers against the recorded baseline. The new variable is access to external evidence in an isolated conversion review.
 2. Trace both centimetre (UO:0000015) restrictions, one within the equivalence intersection and one under subclass, through `has_prefix some` to UO:0000298. Record each path separately and follow the same-release IAO:0000115 definition outside the slice. Require both paths and one unambiguous definition. Count the shared definition once. A missing path or definition suspends the mapping.
 
-Bind each approval to reviewer, authority, scope, revision and the exact versions and digests of its dependencies. Include source closure, both paths, external literal, role mappings, selected kind, vectors, reference links, scales, ancestry, policy and rules. Bind derived answers additionally to query, observation and approval IDs. Check for new opposition as well as withdrawn grounds. Any relevant revision removes current access to dependent results before reevaluation, even when the numerical scale survives. Preserve prior views for authorized historical replay.
+Automatically issue a scoped grant only after verifying the pins, role paths, literal, selected kind, dimension, reference and scale agreement. Withhold affected results on missing or conflicting grounds and reconsider automatically on revision. Bind each grant to the versioned evidence policy as reviewer, authority, scope, revision and the exact versions and digests of its dependencies. Include source closure, both paths, external literal, role mappings, selected kind, vectors, reference links, scales, ancestry, policy and rules. Bind derived answers additionally to query, observation and approval IDs. Check for new opposition as well as withdrawn grounds. Any relevant revision removes current access to dependent results before reevaluation, even when the numerical scale survives. Preserve prior views for authorized historical replay.
 
 | Stage | Expected disposition and evidence |
 | --- | --- |
 | January | **Accepted** as history that UO stated 100 and **accepted** that SI defines centi as 1/100. **Accepted** finding that January misrepresents SI. **Conflicting** for conversion via that mapping. Retain the original assertion and adverse judgment. |
-| July | **Unknown** pending review despite the unchanged slice. After explicit review against BIPM and QUDT, **accepted** for both directions and the measurement below. Retain actual answers and proofs. Repeat identical requests through the same reuse path and demonstrate **accepted** hits by result ID and zero fresh arithmetic evaluations. |
+| July | **Unknown** pending review despite the unchanged slice. After automated review against BIPM and QUDT, **accepted** for both directions and the measurement below. Retain actual answers and proofs. Repeat identical requests through the same reuse path and demonstrate **accepted** hits by result ID and zero fresh arithmetic evaluations. |
 | Synthetic reversal R1 | Fork July with its own valid manifest, synthetic origin and fresh digest. Change only the external definition to January’s text. Before recomputation, query the populated reuse path in the revised view. Require **unknown** pending review with zero stale answers in either direction or the converted report. After evaluation require **conflicting**. SI definition, metre identity and unchanged class controls remain **accepted** in their own scopes. Historical July replay remains **accepted**. |
-| Synthetic restoration R2 | Restore July wording in a new revision. Prior approval and cached results give **unknown** until fresh review and evaluation. Require **accepted** original values with R2 grounds. Rebuild R2 from pinned bytes and identical review records with no prior derived state. Compare every disposition, value, dependency and canonical explanation, including unaffected cases. |
+| Synthetic restoration R2 | Restore July wording in a new revision. Prior automated grants and cached results give **unknown** until fresh review and evaluation. Require **accepted** original values with R2 grounds. Rebuild R2 from pinned bytes and identical review records with no prior derived state. Compare every disposition, value, dependency and canonical explanation, including unaffected cases. |
 | Corrupt copy | Alter bytes under the original digest. Require **incomplete** at integrity verification, no reuse and no semantic revision. Isolate the copy. Verify recovery from intact pins against a clean rebuild. Expect **accepted** after verified recovery of approved July. |
 | October holdout | Despite the centiMorgan change, verify unchanged centi. **Unknown** until release-specific review, then **accepted** with July’s ratio and October provenance. |
 
@@ -475,7 +475,7 @@ Repeat from the populated July view in separate branches. Revise only one depend
 | Withdraw the selected length association while retaining another kind | **Unknown**. No automatic substitution. |
 | Replace the unit’s dimension vector with a verified time vector against the length requirement | **Conflicting**. |
 | Withdraw its approved reference-unit relationship | **Unknown** even with an unchanged multiplier. |
-| Change only the review revision and present the former grant | **Unknown** until the exact revision receives approval. |
+| Change only the review revision and present the former grant | **Unknown** until the policy verifies the exact revision. |
 
 ### Test cases and expected outcomes
 
@@ -509,3 +509,25 @@ Accept the bounded trial only if all of the following hold.
 3. Document actual reuse hits, subsequent denied lookups before reevaluation and fresh evaluations after review for every changed dependency. Require zero stale results and zero approval transfers across revisions. Distinguish artifact failure from semantic conflict. Preserve SI grounds and historical dispositions. Historical replay preserves the original answer or refusal. Fresh rebuilds match the revised view, including unaffected controls.
 4. Two offline runs with hash seeds 17 and 91 produce byte-identical canonical judgments and justifications for fixed inputs, excluding run metadata. Existing kernel, ingestion, inspection, lifecycle and E-009 regression suites pass. Baseline manifest and activation history agree before and after.
 5. Record counts, mismatches, blocked cases, hashes and artifact locations under this ID. Any failed criterion fails acceptance. Missing mandatory evidence leaves the trial incomplete. Success would cover only this length fixture. [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) stays open for broader dependency boundaries and scientific admission.
+
+### E-010 first local run
+
+**Plan recorded 2027-01-01 UTC before evaluation.** Python 3.15.2, RDFLib 7.2.1 and pyparsing 3.2.5 on the local Mac. Reuse the E-009 ledger and verified UO bytes to isolate the effect of the external prefix dependency. Compare the first two releases before the October control. Limit extraction to the two paths, one literal and the [pinned references](../experiments/e010/pins.json). Keep web artifacts local for research. Use the table values as the independent oracle with a separate driver. Require all controls above, two offline seeds and one regression pass. Compare the isolated registry history and subset digests before and after. Record mismatches separately from interpretation.
+
+**Implementation and replay.** [Source extraction](../experiments/e010/evidence.py) uses Poppler pdftotext 26.11.0, RDFLib and the E-009 role boundary. [D-008 review](../experiments/e010/review.py) checks a bounded set of [literal readings](../experiments/e010/readings.json), the SI prefix row and QUDT 3.5.5 relationships. The [driver](../experiments/e010/trial.py) supplies the independent expected answers and [synthetic control](../experiments/e010/fixture.json). A policy grant is local to its evidence record. Unsupported wording stays unknown. No owner action is required to process the next revision.
+
+Use the [E-009 environment and local objects](../experiments/e009/README.md) at `.e007/e008-final` with its original ledger at `.e007/e009/seed-17.json`. Place each [reference](../experiments/e010/pins.json) in `.e007/e010/pins/` under its manifest key. The trial verifies each digest offline. Keep original bytes and reports local, including the January material. From the repository root use fresh output names.
+
+```sh
+PYTHONPATH=.venv/lib PYTHONHASHSEED=17 python3 -B -m experiments.e010.trial .e007/e010/replay-17.json
+PYTHONPATH=.venv/lib PYTHONHASHSEED=91 python3 -B -m experiments.e010.trial .e007/e010/replay-91.json
+cmp .e007/e010/replay-17.json .e007/e010/replay-91.json
+```
+
+**Observed, 2027-01-01 UTC.** The initial development pass exercised 162 queries. After tightening dependency binding, isolating fixture authority and checking fresh arithmetic counts, repeated the same cases for the two prescribed seeds. Each final run matched all 162 dispositions and four observation comparisons. There were 67 accepted, 56 unknown, 15 invalid, 10 conflicting, seven out of scope and seven incomplete. All 95 refusals omitted numerical results. Zero mismatches, blocked cases or stale results. The interruption and damaged-copy controls were expected incomplete responses.
+
+- January’s literal supplied 100 and conflicted with the SI prefix. The independent SI definition and metre identity survived. July and the October holdout independently passed the policy for their releases. All 36 ordered class answers per release matched the E-009 ledger, with ten warranted pairs and four after withdrawal. Both prefix paths reached one definition.
+- Three July cache hits served forward, reverse and observation requests without arithmetic. R1 denied all three before renewed review and then reported conflict. R2 restored exact results after fresh review. Rebuilt explanations matched the restored views. Separate kind, vector, reference and grant revisions prevented stale reuse. Corrupt bytes failed integrity review. The synthetic 13 → 7 → 13 round trip passed and removing the multiplier withheld the answer.
+- Both local ledgers `.e007/e010/review-{17,91}.json` were byte-identical. SHA-256 `4c26b94435203e06ba169997f9c0fdd6975a7c86e3bb13cf3af04c75119686ac`. Pin manifest SHA-256 `ec20c3e1ea6ad56a5dce86c83409f018adacd290eaccd9dd129ce61f984c4f81`. The ledger connects query grounds to records by digest. Registry history and subset manifest digests matched before and after. Regression suites passed 38/38 kernel and console checks and 53/53 pipeline, semantics, inspector, lifecycle and unit checks.
+
+**Interpretation and limits.** The trial met its bounded criteria. The extracted class graph alone missed a consequential correction. Following the external definition allowed automated review to reject one mapping while retaining independent knowledge. The SI and QUDT readings share ancestry. The synthetic reversal changes a projected record in memory. The trial assumes pinned correspondence rules and a small vocabulary of literal readings. It leaves [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) open for additional expressions and kinds. No conversions were published.

@@ -38,3 +38,19 @@ Record accepted choices that affect future research or implementation, with enou
 **Authorized scope.** The owner authorized implementation of the [knowledge lifecycle](KNOWLEDGE-OPERATIONS.md) alongside D-005 research. Preserve immutable source artifacts and baseline manifests. Evaluate upstream changes separately from publication so corrections can be tested and prior reasoning replayed. D-003 and D-004 govern admission and revision. Technology, scientific mappings and detailed policies remain open.
 
 **Basis.** The owner requested lifecycle design and subsequent implementation in [Knowledge Pipeline Review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d), December 31, 2026. The subsequent owner instruction expressly authorizes implementation and limits this phase to documentation.
+
+## D-007 — E-010 contract and review authority
+
+**Superseded in part by [D-008](#d-008--automated-e-010-review).** The original trial design remains in force with the following change in authority.
+
+**Accepted.** The owner approved the [E-010 pre-run contract](EXPERIMENTS.md#e-010-quantities-and-exact-conversions) as drafted at `f32bb9d` and reserved approval of each E-010 mapping revision. Each grant applies only to the exact evidence and scope under review. The owner expressly withheld implementation and execution authorization.
+
+**Scope and rationale.** This bounded trial tests whether revised dependencies prevent stale conversions. Owner approval permits use within the trial only when evidence checks pass. [D-003](#d-003--automated-learning-with-evidence-based-revision-protection) continues to govern automated learning across domains. The owner raised the scaling cost of manual review. Delegation remains an [open governance question](OPEN-QUESTIONS.md#q-016--knowledge-operations).
+
+**Basis.** Direct owner instruction following the E-010 contract review, “Approve the E-010 contract as drafted. I’ll approve each mapping revision.”
+
+## D-008 — Automated E-010 review
+
+**Accepted.** The owner explicitly replaced D-007’s individual signoff with automated evidence-based review and authorized implementation and execution of [E-010](EXPERIMENTS.md#e-010-quantities-and-exact-conversions). This supersedes the prior hold. [D-003](#d-003--automated-learning-with-evidence-based-revision-protection) applies to each revision. The policy evaluates evidence, records its reasons and withholds affected answers on gaps or disagreement. Routine changes proceed without an owner queue.
+
+**Basis and limits.** The owner identified manual review of every unit as a barrier to learning. The current instruction delegates this bounded length trial. [D-006](#d-006--knowledge-pipeline-lifecycle) still governs publication. Changes to scientific scope or authority remain separate decisions.

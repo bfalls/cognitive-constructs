@@ -1,0 +1,56 @@
+{
+  "M": {
+    "url": "https://qudt.org/vocab/unit/M.ttl",
+    "sha256": "86c458a0c87fcb10ee12a413e87c839ba4f3ca4add85b33e9d67de5c28515e33",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "CentiM": {
+    "url": "https://qudt.org/vocab/unit/CentiM.ttl",
+    "sha256": "f94c640423259d227fc364ae951181b9827344559d1cfd33528f48a0ad8462d3",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "Length": {
+    "url": "https://qudt.org/vocab/quantitykind/Length.ttl",
+    "sha256": "7741ea99591fd62f5298ce6ac9717c88eda0c910e690d72cb7fc11fbb6eb4fa8",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "si": {
+    "url": "https://www.bipm.org/en/measurement-units/si-prefixes",
+    "sha256": "ae0134386904c38802e3cbcf6eb73f38efc71294e2bcb237c6b7f7bbb777699e",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "brochure": {
+    "url": "https://www.bipm.org/en/publications/si-brochure",
+    "sha256": "6dbca0829931fa5462c4809eb70cc150607029d01ae1527c387561a0c577d430",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "precision": {
+    "url": "https://jcgm.bipm.org/vim/en/2.15.html",
+    "sha256": "f67925151684d337b7b22e4bfabf6f3c09b661177ce80fb54da24b767cd6169b",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "uncertainty": {
+    "url": "https://jcgm.bipm.org/vim/en/2.26.html",
+    "sha256": "8d11e6f91bc7f9707b20ccbca3f4f9ec3bb2de86174f71d5edbd27dac312f123",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "english": {
+    "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0&t=1780410776583&download=true",
+    "sha256": "5442eea2c680caf77a9d96879205a97f57c7c270b98a0bd0126c18fefe47e02c",
+    "retrieved": "2027-01-01T08:05Z",
+    "use": "local reference only"
+  },
+  "Time": {
+    "url": "https://qudt.org/vocab/quantitykind/Time.ttl",
+    "sha256": "6c50626eb419cfc41aca075355accb45d75f32bc58572e3772697c3ffc1eebae",
+    "retrieved": "2027-01-01T08:10Z",
+    "use": "local reference only"
+  }
+}

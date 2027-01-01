@@ -6,13 +6,13 @@ Authoritative operational entry point. **Objective** — investigate whether exp
 
 **Active milestone M-03 · In progress.** Verify scientific knowledge compiled for the finite kernel under [D-005](DECISIONS.md#d-005--foundational-world-model-research). The local lifecycle tangent is closed. Scientific work resumed with E-009.
 
-**Active task** — owner review of the revised [E-010 contract](EXPERIMENTS.md#e-010-quantities-and-exact-conversions) following the [pipeline review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d). Draft only. Implementation and execution are pending.
+**Active task** — assess the next scientific admission boundary under M-03. [E-010](EXPERIMENTS.md#e-010-first-local-run) completed the isolated length trial under [D-008](DECISIONS.md#d-008--automated-e-010-review). Automated review withheld the January mapping and accepted July and October. Routine revisions require no owner signoff.
 
 ## Next action
 
-Review the [dispositions](EXPERIMENTS.md#evaluation-dispositions), [reuse and correction sequence](EXPERIMENTS.md#correction-and-dependency-test) and [acceptance criteria](EXPERIMENTS.md#justification-and-acceptance-criteria). Confirm the synthetic fixture, measurement boundaries and authority to approve revision-specific mappings. Record revisions or explicit approval. Await separate authorization before implementation or execution. [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) remains open beyond this trial.
+Use the [unit screen](E-007.md#candidate-units-module) and [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) to identify the next bounded scientific question. Check the register before assigning an experiment ID. Keep the E-010 evidence and revision controls as the reference for future mappings.
 
-**Resume boundary.** All three slices excluded the corrected definition. Class paths survived across releases, and withdrawing the shared parent reduced warranted pairs from ten to four per view. Numerical conversion remains unlicensed. Keep the two-core baseline separate from these temporary views.
+**Resume boundary.** Exact arithmetic is warranted only within the reviewed length fixtures. The active two-core registry is separate. Wider scientific admission remains open.
 
 ## Master roadmap
 
@@ -22,7 +22,7 @@ M-01 through M-08 follow the [development sequence](ARCHITECTURE.md#development-
 | --- | --- | --- |
 | M-01 | Maintain the finite reference kernel throughout | In progress. [E-001, E-003 and E-005](EXPERIMENTS.md#execution-records) completed within fixtures. [Concealed dependence](EXPERIMENTS.md#e-003-consensus-independence-test) remains a failure case. |
 | M-02 | Scope the Foundational World Model | Completed for the [initial vocabulary and admission boundary](E-007.md#sources-and-admission-boundary). [Scientific mappings](FOUNDATIONAL-WORLD-MODEL.md) remain provisional. |
-| M-03 | Acquire Bronze and verify Silver records | In progress. [E-007](E-007.md#e-007-initial-scientific-ingestion) completed bounded BFO and RO core builds and classification. [E-009](EXPERIMENTS.md#e-009-role-separated-units) completed role-separated Units Ontology classification. The [E-010 draft](EXPERIMENTS.md#e-010-quantities-and-exact-conversions) awaits review. |
+| M-03 | Acquire Bronze and verify Silver records | In progress. [E-007](E-007.md#e-007-initial-scientific-ingestion) completed bounded BFO and RO core builds and classification. [E-009](EXPERIMENTS.md#e-009-role-separated-units) completed role-separated Units Ontology classification. [E-010](EXPERIMENTS.md#e-010-first-local-run) completed automated review and exact conversion in the length fixture. |
 | M-04 | Evaluate persistent Gold and bounded retrieval | Pending verified records and [reference equivalence](STORAGE-ARCHITECTURE.md#storage-boundary-and-equivalence). |
 | M-05 | Integrate scientific reasoning | Pending [counterexample and revision checks](OPEN-QUESTIONS.md#q-012--scientific-compilation-and-reuse) including incomplete searches. |
 | M-06 | Evaluate active acquisition and task reasoning | Pending [retention and plan verification](ACTIVE-KNOWLEDGE-ACQUISITION.md). |
