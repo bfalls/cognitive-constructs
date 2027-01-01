@@ -15,6 +15,7 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-007 | [Foundational World Model](E-007.md#e-007-initial-ingestion-and-evaluation) | Bounded run | [Two reproducible builds](E-007.md#e-007-initial-scientific-ingestion), 121 scoped judgments. Further gates open. |
 | E-008 | [Local knowledge lifecycle](#e-008-local-knowledge-lifecycle) | Bounded run | Offline replay, activation and rollback passed. UO interpretation remains open. |
 | E-009 | [Role-separated units](#e-009-role-separated-units) | Bounded run | Five premises yielded ten class judgments in each view. Six lost support after withdrawal. |
+| E-010 | [Quantities and exact conversions](#e-010-quantities-and-exact-conversions) | Draft for review | Proposed dependency and measurement checks. Unimplemented and unrun. |
 
 ## Recording a run
 
@@ -403,3 +404,64 @@ On the same local checkout, standard discovery under `tests` passed 38/38. The E
 **Failures and corrections.** The first grounded harness omitted the row kind expected by the bridge. The next attempt treated a domain error as an unknown answer. A copied-annotation control also compared synthetic and publisher IDs directly, so a legitimate scope change tripped the check. Corrected the record envelope, counted out-of-domain separately and compared named premise pairs and evidence counts across scopes. The six initial negative fixture groups passed before the first grounded run. Final suites passed 38/38 kernel and console controls and 53/53 ingestion, semantics, inspector, lifecycle and units checks, including nine E-009 tests. The second seed checks determinism of the ledger and proof choice.
 
 **Limits.** This isolated finite projection tests explicit named edges and one transitivity rule. It omits entailments from anonymous axioms, enumerations, identity, property restrictions, instance membership and external definitions. A refused query measures vocabulary protection only. The compiler and fixtures share the reviewed manifest, so independent semantic review remains open. The experiment establishes no conversion, measured quantity, physical alignment, publisher independence or general OWL equivalence. Retain January source data and derived ledgers locally pending rights verification. [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) remains open.
+
+## E-010 quantities and exact conversions
+
+**Proposed pre-run contract · review required.** [M-03](STATUS.md#master-roadmap) · [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) · [scientific admission](FOUNDATIONAL-WORLD-MODEL.md#what-belongs-in-a-baseline). No run or conversion approval exists. All outcomes below are expectations.
+
+**Hypothesis.** A finite, explicitly reviewed dependency set can license exact length conversions and suspend affected answers when an external definition changes, even if every class answer stays fixed. The [E-009 observation](#e-009-first-local-run) motivates this test. A stale answer or a conversion supported only by classification falsifies the hypothesis for this fixture.
+
+### Evidence and authority
+
+| Source | Permitted use in this trial |
+| --- | --- |
+| [BIPM SI Brochure, ninth edition](https://www.bipm.org/en/publications/si-brochure) and [prefix table](https://www.bipm.org/en/measurement-units/si-prefixes) | Normative reference for the metre and the exact decimal prefix centi (c), 10⁻². Freeze the applicable edition and table entry independently of the UO extraction. |
+| QUDT [Length](https://qudt.org/vocab/quantitykind/Length), [M](https://qudt.org/vocab/unit/M) and [CentiM](https://qudt.org/vocab/unit/CentiM) | Check kind, dimension vector, reference unit and multipliers 1 and 0.01 in one pinned release. Review each correspondence to a UO role. Shared SI ancestry counts once. |
+| [Units Ontology pins](../experiments/knowledge/uo-review.json) and [E-008 comparison](#historical-units-ontology-comparison) | Supply historical assertions and the dependency under test. Require a reviewed reading of each literal. Labels, class paths and copied annotations alone cannot license a factor. |
+| JCGM VIM [precision](https://jcgm.bipm.org/vim/en/2.15.html) and [uncertainty](https://jcgm.bipm.org/vim/en/2.26.html) | Distinguish agreement among repeated measurements from uncertainty attached to a reported result. |
+
+Before an authorized run, follow the [run protocol](#recording-a-run). Freeze a dated plan with environment, tool versions, limits, input fixtures, expected answers and independently prepared reference values before inspecting outputs. Pin original bytes, edition or release, retrieval time, rights, SHA-256, dependency closure, statement locations and reviewer decisions. Keep January local pending rights clearance. If a required source cannot be verified, record the blocked case. Never substitute a live lookup during replay.
+
+### Quantity and measurement contract
+
+- A **quantity kind** specifies what can be compared. A **quantity** is a particular magnitude of that kind, such as the length of a given rod at a specified time. A **unit** is a reference of that kind. A **quantity value** pairs a number with a unit. Preserve the difference between a unit class, its individual designation and a measured object.
+- A **measurement** records an observation of a specified quantity. Require an observation ID, bearer, property, time and conditions, method or instrument, reporting source, reported value and uncertainty status. A converted report retains the same observation ID and grounds. It supplies no additional independent observation.
+- Admit only length in metre and centimetre. Require explicit source and target kind agreement, identical verified SI dimension exponents (length exponent one, all others zero), a common reference and reviewed linear scales. Equal dimensions alone cannot identify a kind. Comparisons of observations also require the same measurand and compatible context.
+- Interpret finite decimal strings and integer fractions exactly. Normalize to coprime integers with positive denominator and zero as 0/1. For positive scale s in metres per unit, compute **y = x × s(source) / s(target)** once, with s(m) = 1 and s(cm) = 1/100. Reverse by exchanging units. Preserve rational results through comparison and round trips. Exclude implicit rounding, approximate factors, offsets, nonlinear scales and compound-unit algebra.
+- Keep original spelling, reported resolution, uncertainty type and coverage metadata. Scale an explicit absolute standard uncertainty by the absolute conversion ratio and transform stated interval endpoints separately. Missing uncertainty stays unknown. Decimal places alone establish neither precision nor accuracy. Exclude propagation across observations, statistical inference, inferred significant digits and claims of exact physical equality.
+
+### Correction and dependency test
+
+1. Reuse the [frozen E-009 manifest](../experiments/e009/module.json) and [boundary control](../experiments/e009/test_units.py). Keep the five premises, role separation, held-out edge and 196-triple view fixed per release. Compare all 36 class answers against the recorded baseline. The new variable is access to external evidence in an isolated conversion review.
+2. Trace both centimetre (UO:0000015) restrictions, one within the equivalence intersection and one under subclass, through `has_prefix some` to UO:0000298. Record each path separately and follow the same-release IAO:0000115 definition outside the slice. Require both paths and one unambiguous definition. Count the shared definition once. A missing path or definition suspends the mapping.
+3. Compare January’s factor 100 with July’s 1/100 against the frozen SI reference. Quarantine January’s mapping. On switching to July, reopen review before answering, even for an unchanged slice digest. Require an explicit scoped mapping review and agreement with QUDT and BIPM before releasing July fixture answers. Preserve the January refusal and original wording.
+4. Hold October out as a control. Check its unchanged centi definition despite the centiMorgan edit. Recheck the full dependency set before carrying review forward with new provenance. In a synthetic copy of approved July inputs, replace only the external definition with January’s literal. Require immediate suspension of both directions and dependent measurements, while metre identity and class answers survive. Restore verified inputs, review again and compare with a clean rebuild.
+
+### Test cases and expected outcomes
+
+Positive rows assume all review gates have passed. Exercise each negative control independently with otherwise valid inputs.
+
+| Case | Expected outcome |
+| --- | --- |
+| Exact definitions and identity | 1 cm → 1/100 m, 100 cm → 1 m, 1 m → 100 cm, 0 cm → 0 m. Identity preserves value and unit. |
+| Fraction and decimal | 1/3 m → 100/3 cm → 1/3 m. 0.1 cm → 1/1000 m. Exact normalized equality on return. |
+| Reported measurement | 12.30 cm with standard uncertainty 0.05 cm and resolution 0.01 cm gives 0.1230 m, standard uncertainty 0.0005 m and resolution 0.0001 m. A separate [12.25, 12.35] cm interval maps to [0.1225, 0.1235] m. |
+| Incomplete measurement | With uncertainty unspecified, retain unknown uncertainty after conversion. Refuse a claim of exact physical equality or improved precision. Without a bearer or time, withhold the observation claim. |
+| Dimension and kind | Refuse length → time and length → mass. Reject a synthetic target with length dimensions but an unapproved kind. Keep these controls outside the six-class projection. |
+| Scope and arithmetic | Refuse a class in a unit slot, ambiguous symbol, unknown unit, zero denominator, nonfinite input, nonpositive scale or offset conversion. Return no numeric payload. |
+| Evidence failure | Remove each restriction separately, omit the definition, mix releases, withdraw a required mapping or introduce a contradictory multiplier. Withhold dependent numbers in each case. A label alone gives no factor. Duplicating an approved annotation leaves the result and support count unchanged. |
+| Historical revision | January blocked, July blocked until reviewed, October checked for unchanged factor. Reject a stale July answer after the synthetic reversal. Replay the original July answer only in its historical scope. |
+
+### Justification and acceptance criteria
+
+Keep arithmetic in an isolated research view outside the [finite kernel](COGNITIVE-KERNEL.md#first-executable-slice). Preserve existing scoped admission, protected revision, full rebuilding and historical explanations. Distinguish malformed or out-of-domain requests from missing support and conflicting reports. Keep [D-006](DECISIONS.md#d-006--knowledge-pipeline-lifecycle) controls in force. Use offline copies with immutable manifests and operator gates. Leave the active registry, publication history and kernel rules untouched.
+
+For every answer or refusal, retain the query, view and revision, input record, evidence IDs and exact source locations, both paths where applicable, mapping and policy versions, reviewer, kind and dimension checks, factor direction, exact intermediate values, uncertainty treatment and final reason. Include missing or opposing grounds. Bind reuse to all dependencies, including external definition digests. Record the earliest failed check for a refusal.
+
+Accept the bounded trial only if all of the following hold.
+
+1. Every table case and correction stage matches its expected disposition. All licensed values and round trips equal the independent rational oracle exactly. Zero unauthorized numbers, false precision claims or unexplained answers.
+2. All 36 primary class answers per release match E-009, including ten warranted pairs. Preserve the four warranted pairs under the existing withdrawal control. Both prefix paths are traceable in every view.
+3. Every affected answer is withheld before renewed review. Historical replay preserves the original answer or refusal. Fresh rebuilds match the revised view, including unaffected controls.
+4. Two offline runs with hash seeds 17 and 91 produce byte-identical canonical judgments and justifications for fixed inputs, excluding run metadata. Existing kernel, ingestion, inspection, lifecycle and E-009 regression suites pass. Baseline manifest and activation history agree before and after.
+5. Record counts, mismatches, blocked cases, hashes and artifact locations under this ID. Any failed criterion fails acceptance. Missing mandatory evidence leaves the trial incomplete. Success would cover only this length fixture. Broader scientific admission requires separate review.

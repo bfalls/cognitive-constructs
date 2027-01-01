@@ -6,11 +6,11 @@ Authoritative operational entry point. **Objective** — investigate whether exp
 
 **Active milestone M-03 · In progress.** Verify scientific knowledge compiled for the finite kernel under [D-005](DECISIONS.md#d-005--foundational-world-model-research). The local lifecycle tangent is closed. Scientific work resumed with E-009.
 
-**Active task** — scope the proposed E-010 experiment on quantity representation, dimensional compatibility, measurement semantics and deterministic unit conversion. The [pipeline discussion](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d) proposed this follow-up. Design review, implementation and validation are pending.
+**Active task** — review the [E-010 pre-run contract](EXPERIMENTS.md#e-010-quantities-and-exact-conversions) proposed after the [pipeline discussion](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d). Draft saved. Approval, implementation and execution are pending.
 
 ## Next action
 
-Draft a pre-run contract for review under [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries). Start with the [E-009 six-class view](EXPERIMENTS.md#e-009-first-local-run). Hold it fixed and trace both restrictions to the external **centi** definition (UO:0000298). Compare January and July against an independent exact prefix reference. Specify how a changed definition reopens review, how a measurement relates a value and unit to a quantity kind, and when incompatible dimensions or missing evidence must prevent arithmetic. Stop at the proposed contract pending authorization.
+Review the [correction test](EXPERIMENTS.md#correction-and-dependency-test) and [acceptance criteria](EXPERIMENTS.md#justification-and-acceptance-criteria) against [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries). Confirm the evidence required to reopen and reapprove the centimetre mapping, the length-only scope and uncertainty limits. Record requested revisions or explicit approval. Await implementation authorization before coding or running E-010.
 
 **Resume boundary.** All three slices excluded the corrected definition. Class paths survived across releases, and withdrawing the shared parent reduced warranted pairs from ten to four per view. Numerical conversion remains unlicensed. Keep the two-core baseline separate from these temporary views.
 
@@ -22,7 +22,7 @@ M-01 through M-08 follow the [development sequence](ARCHITECTURE.md#development-
 | --- | --- | --- |
 | M-01 | Maintain the finite reference kernel throughout | In progress. [E-001, E-003 and E-005](EXPERIMENTS.md#execution-records) completed within fixtures. [Concealed dependence](EXPERIMENTS.md#e-003-consensus-independence-test) remains a failure case. |
 | M-02 | Scope the Foundational World Model | Completed for the [initial vocabulary and admission boundary](E-007.md#sources-and-admission-boundary). [Scientific mappings](FOUNDATIONAL-WORLD-MODEL.md) remain provisional. |
-| M-03 | Acquire Bronze and verify Silver records | In progress. [E-007](E-007.md#e-007-initial-scientific-ingestion) completed bounded BFO and RO core builds and classification. [E-009](EXPERIMENTS.md#e-009-role-separated-units) completed role-separated Units Ontology classification. E-010 is the proposed next semantic check. |
+| M-03 | Acquire Bronze and verify Silver records | In progress. [E-007](E-007.md#e-007-initial-scientific-ingestion) completed bounded BFO and RO core builds and classification. [E-009](EXPERIMENTS.md#e-009-role-separated-units) completed role-separated Units Ontology classification. The [E-010 draft](EXPERIMENTS.md#e-010-quantities-and-exact-conversions) awaits review. |
 | M-04 | Evaluate persistent Gold and bounded retrieval | Pending verified records and [reference equivalence](STORAGE-ARCHITECTURE.md#storage-boundary-and-equivalence). |
 | M-05 | Integrate scientific reasoning | Pending [counterexample and revision checks](OPEN-QUESTIONS.md#q-012--scientific-compilation-and-reuse) including incomplete searches. |
 | M-06 | Evaluate active acquisition and task reasoning | Pending [retention and plan verification](ACTIVE-KNOWLEDGE-ACQUISITION.md). |
