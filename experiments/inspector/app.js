@@ -1,9 +1,15 @@
 "use strict";
+
 const el = id => document.getElementById(id);
 const OBO = "http://purl.obolibrary.org/obo/";
 const short = id => id.startsWith(OBO) ? id.slice(OBO.length) : id;
 const state = {root:"", sources:[], search:"", graph:"", details:{}};
-const jobs = new Map();
+
+const jobs = createRequests(
+  () => el("src").value,
+  message => { el("message").textContent = message; }
+);
+const {request} = jobs;
 
 function part(tag, text, parent) {
   const node = document.createElement(tag);
@@ -14,33 +20,31 @@ function part(tag, text, parent) {
 
 function link(parent, id, label, src=el("src").value) {
   const button = part("button", label, parent);
-  button.onclick = () => {
-    if (src !== el("src").value) {
-      el("src").value = src;
-      search();
-    }
-    select(id);
-  };
+  button.dataset.term=id;
+  button.dataset.source=src;
   return button;
 }
 
-// Replace pages rather than retaining detached DOM, prior payloads or paths.
-async function request(slot, params, render) {
-  jobs.get(slot)?.abort();
-  const token = new AbortController();
-  jobs.set(slot, token);
-  try {
-    const url = "/api?" + new URLSearchParams({src:el("src").value,...params});
-    const result = await fetch(url, {signal:token.signal, cache:"no-store"});
-    if (!result.ok) throw Error("Request incomplete (" + result.status + ")");
-    const data = await result.json();
-    if (!token.signal.aborted) render(data);
-  } catch (err) {
-    if (!token.signal.aborted) el("message").textContent = err.message + ". Coverage incomplete.";
-  } finally {
-    if (jobs.get(slot) === token) jobs.delete(slot);
+// Results and records are replaced independently. Keep actions on the
+// permanent containers so individual buttons never close over a page.
+function follow(event) {
+  const button=event.target.closest("button[data-term]");
+  if(!button) return;
+  const {source,term,action}=button.dataset;
+  if(action==="explain") return explain(state.root,term);
+  if(action==="evidence"){
+    el("tab").value="evidence";
+    el("layout").value="radial";
   }
+  if(source!==el("src").value){
+    el("src").value=source;
+    search();
+  }
+  select(term);
 }
+el("hits").onclick=follow;
+el("records").onclick=follow;
+el("proof").onclick=follow;
 
 function search(after="") {
   el("hits").replaceChildren();
@@ -65,235 +69,21 @@ function select(id) {
   inspect();
 }
 
-function svg(tag, attrs, text="") {
-  const n = document.createElementNS("http://www.w3.org/2000/svg",tag);
-  for (const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
-  n.textContent=text;
-  return n;
-}
-
-const map = el("map"), world = el("world");
-let panX=0, panY=0, scale=1, drag;
-function transform() {
-  world.setAttribute("transform","translate("+panX+" "+panY+") scale("+scale+")");
-}
-function zoom(factor,x=400,y=310) {
-  const next = Math.min(5, Math.max(.02,scale*factor));
-  panX = x - (x-panX)*next/scale;
-  panY = y - (y-panY)*next/scale;
-  scale=next;
-  transform();
-}
-function point(e) {
-  return new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
-}
-map.onpointerdown=e=>{
-  if(e.target.closest("g[role]")) return;
-  map.setPointerCapture(e.pointerId);
-  drag=point(e);
-};
-map.onpointermove=e=>{
-  if(!drag) return;
-  const p=point(e);
-  panX+=p.x-drag.x; panY+=p.y-drag.y; drag=p;
-  transform();
-};
-map.onlostpointercapture=()=>{drag=null;};
-el("plus").onclick=()=>zoom(1.25);
-el("minus").onclick=()=>zoom(.8);
-
-function fit(){
-  if(!world.childElementCount) return;
-  const bounds=world.getBBox();
-  scale=Math.min(1.55,760/bounds.width,580/bounds.height);
-  panX=400-scale*(bounds.x+bounds.width/2);
-  panY=310-scale*(bounds.y+bounds.height/2);
-  transform();
-}
-el("fit").onclick=fit;
-map.onwheel=e=>{
-  e.preventDefault();
-  const p=point(e);
-  zoom(e.deltaY<0?1.18:1/1.18,p.x,p.y);
-};
-
-const ctx=document.createElement("canvas").getContext("2d");
-ctx.font="600 16px system-ui";
-function wrap(label){
-  const lines=[];
-  let line="";
-  for(const word of label.split(/\s+/)){
-    if(line && ctx.measureText(line+" "+word).width>190){
-      lines.push(line);
-      line="";
-    }
-    for(const char of word){
-      if(ctx.measureText(line+char).width>195){
-        lines.push(line);
-        line="";
-      }
-      line+=char;
-    }
-    line+=" ";
-  }
-  return [...lines,line.trim()];
-}
-
-function arrange(nodes,edges,radial){
-  const width=Math.max(...nodes.map(n=>n.w)), height=Math.max(...nodes.map(n=>n.h));
-  if(radial){
-    const count=nodes.length-1;
-    const radius=Math.max(1.42,count/5.7);
-    nodes.forEach((n,i)=>{
-      const angle=2*Math.PI*(i-1)/Math.max(1,count)-Math.PI/2;
-      n.x=i?radius*(width+42)*Math.cos(angle):0;
-      n.y=i?radius*(height+62)*Math.sin(angle):0;
-    });
-    return;
-  }
-  // Collapse mutually reachable vertices to one rank, retaining every edge.
-  const reach=new Map(nodes.map(n=>[n,new Set([n])]));
-  for(const {a,b} of edges) reach.get(a).add(b);
-  for(const k of nodes) for(const set of reach.values())
-    if(set.has(k)) for(const v of reach.get(k)) set.add(v);
-  for(const n of nodes) n.rank=0;
-  for(let i=0;i<nodes.length;i++){
-    let changed=false;
-    for(const {a,b} of edges){
-      if(!reach.get(b).has(a) && a.rank<=b.rank){
-        a.rank=b.rank+1;
-        changed=true;
-      }
-    }
-    if(!changed) break;
-  }
-  const rows=new Map();
-  for(const n of nodes){
-    if(!rows.has(n.rank)) rows.set(n.rank,[]);
-    rows.get(n.rank).push(n);
-  }
-  for(const row of rows.values()) row.forEach((n,i)=>{
-    n.x=(i-(row.length-1)/2)*(width+80);
-    n.y=n.rank*(height+84);
-  });
-}
-
-function port(n,dx,dy){
-  const t=Math.max(Math.abs(dx)/(n.w/2+2),Math.abs(dy)/(n.h/2+2),.001);
-  return [n.x+dx/t,n.y+dy/t];
-}
-
-function activate(group,action){
-  group.onclick=action;
-  group.onkeydown=e=>{if(e.key==="Enter" || e.key===" "){e.preventDefault();action();}};
-}
+const viewer = createViewer(el, {
+  select,
+  explain,
+  showRoute: id => el("route"+id).scrollIntoView({block:"nearest"})
+});
 
 function draw(page) {
-  world.replaceChildren();
-  const proof=page.gaps!==undefined;
-  const nodes=proof?page.nodes:page.nodes.map(n=>({...n}));
-  const byId=new Map(nodes.map(n=>[n.id,n]));
-  for(const n of nodes){
-    n.lines=wrap(n.label);
-    n.w=Math.max(n.review?206:130,...n.lines.map(s=>ctx.measureText(s).width+32));
-    n.h=40+21*n.lines.length;
-  }
-  const edges=page.edges.map(e=>({...e,a:byId.get(e.child),b:byId.get(e.parent)}));
-  const radial=el("layout").value==="radial";
-  arrange(nodes,edges,radial);
-  const occupied=nodes.map(n=>[n.x,n.y,n.w,n.h]);
-  const labels=[];
-  let lane=0;
-  for(const {a,b,mode} of edges){
-    const imported=proof && a.routes?.some(r=>r.evidence);
-    const group=svg("g",{class:"relation "+mode+(imported?" direct":"")});
-    const color=mode==="derived"?"derived":"direct";
-    const caption=proof?(mode==="support"?"premise":"yields"):"subclass of";
-    group.append(svg("title",{},a.label+" "+caption+" "+b.label));
-    if(!proof && mode==="derived"){
-      group.setAttribute("role","button");
-      group.setAttribute("tabindex",0);
-      group.setAttribute("aria-label","Explain "+a.label+" → "+b.label);
-      activate(group,()=>explain(a.id,b.id));
-    }
-    let x=(a.x+b.x)/2, y=(a.y+b.y)/2, dx=0, dy=0;
-    const skip=!radial && Math.abs(a.rank-b.rank)>1;
-    const parallel=edges.some(e=>e.a===b && e.b===a || e.a===a && e.b===b && e.mode!==mode);
-    if(a===b){
-      x=a.x+a.w/2+54;
-      y=a.y-44;
-      group.append(svg("polyline",{points:[[a.x,a.y-a.h/2],[a.x,a.y-a.h/2-32],[x,a.y-a.h/2-32],[x,a.y],[a.x+a.w/2+2,a.y]].join(" "),
-        "marker-end":"url(#"+color+")"}));
-    }else if(skip || parallel){
-      const sign=lane++%2?1:-1;
-      x=sign*(Math.max(...nodes.map(n=>Math.abs(n.x)+n.w/2))+65+Math.floor((lane-1)/2)*48);
-      const offset=(Math.floor((lane-1)/2)%3-1)*13;
-      const start=port(a,x-a.x,0), end=port(b,x-b.x,0);
-      start[1]+=offset;
-      end[1]+=offset;
-      if(proof){
-        start[0]=a.x;
-        start[1]=a.y-a.h/2-2;
-      }
-      group.append(svg("polyline",{points:[start,...(proof?[[a.x,start[1]-21],[x,start[1]-21]]:[[x,start[1]]]),[x,end[1]],end].join(" "),
-        "marker-end":"url(#"+color+")"}));
-    }else{
-      const [x1,y1]=port(a,b.x-a.x,b.y-a.y),[x2,y2]=port(b,a.x-b.x,a.y-b.y);
-      group.append(svg("line",{x1,y1,x2,y2,"marker-end":"url(#"+color+")"}));
-      x=(x1+x2)/2;
-      y=(y1+y2)/2;
-      dx=x2-x1;
-      dy=y2-y1;
-    }
-    if(skip) y+=26;
-    const label=svg("text",{});
-    for(const fraction of [0,.12,-.12,.24,-.24,.35,-.35]){
-      const tx=x+dx*fraction, ty=y+dy*fraction;
-      if(occupied.every(([cx,cy,w,h])=>Math.abs(cx-tx)>w/2+47 || Math.abs(cy-ty)>h/2+11)){
-        x=tx;
-        y=ty;
-        break;
-      }
-    }
-    for(const offset of [0,-22,22,-44,44,-66,66,-88,88]){
-      if(occupied.every(([cx,cy,w,h])=>Math.abs(cx-x)>w/2+47 || Math.abs(cy-y-offset)>h/2+11)){
-        y+=offset;
-        break;
-      }
-    }
-    occupied.push([x,y,94,21]);
-    label.setAttribute("x",x);
-    label.setAttribute("y",y+4);
-    label.textContent=caption;
-    labels.push([group,label]);
-    world.append(group);
-  }
-  for(const [group,label] of labels) group.append(label);
-  for(const n of nodes){
-    const selected=proof?n===nodes[0]:n.id===state.root;
-    const warn=n.review?.status==="unresolved";
-    const conflict=n.review?.status==="conflict";
-    const kind=n.rule?"rule":n.routes?.length?n.routes.some(r=>r.rule)?"deduced":"reported":"";
-    const group=svg("g",{role:"button",tabindex:0,"aria-label":n.label,
-      class:[selected?"focus":"",warn?"warn":conflict?"conflict":"",kind].join(" "),transform:"translate("+n.x+" "+n.y+")"});
-    group.append(svg("title",{},n.label+" · "+(n.rule||n.pair?.join(" → ")||n.id)),
-      svg("rect",{x:-n.w/2,y:-n.h/2,width:n.w,height:n.h,rx:10}));
-    n.lines.forEach((line,i)=>group.append(svg("text",{y:22+i*21-n.h/2},line)));
-    const sub=n.rule?"Rule · "+n.rule.slice(7,15):n.pair?
-      n.routes.length>1?n.routes.length+" warrants":n.routes.map(r=>r.rule?"Derived":"Imported").join("")||"Unexpanded":
-      (warn||conflict?"◇ "+n.review.status+" · ":"")+short(n.id).slice(0,19);
-    const subtitle=svg("text",{class:"subtitle",y:n.h/2-12},sub);
-    group.append(subtitle);
-    activate(group,()=>proof?el("route"+n.id).scrollIntoView({block:"nearest"}):select(n.id));
-    world.append(group);
-  }
-  fit();
+  const scene = layoutPage(page, el("layout").value);
+  viewer.render(scene, state.root, short);
 }
 
 function explain(child,target){
   for(const kind of ["derived","direct","support"]){
     el(kind+"Filter").checked=true;
-    world.classList.remove("hide-"+kind);
+    viewer.show(kind,true);
   }
   if(child!==state.root){
     state.root=child;
@@ -306,7 +96,7 @@ function explain(child,target){
 }
 
 function trace(target){
-  world.replaceChildren();
+  viewer.clear();
   el("proof").replaceChildren();
   el("coverage").textContent="Loading warrants…";
   state.preferred=target;
@@ -336,11 +126,7 @@ function trace(target){
         }else{
           part("div","Imported · "+r.check.join(" · "),card);
           part("small","Silver assertion "+r.evidence,card);
-          part("button","Source evidence",card).onclick=()=>{
-            el("tab").value="evidence";
-            el("layout").value="radial";
-            select(n.pair[0]);
-          };
+          link(card,n.pair[0],"Source evidence").dataset.action="evidence";
         }
       }
     }
@@ -350,7 +136,7 @@ function trace(target){
 
 function graph(after="",target="") {
   if (!state.root) return;
-  world.replaceChildren();
+  viewer.clear();
   const proof=el("layout").value==="justification";
   el("proof").replaceChildren();
   el("goal").hidden=el("supportKey").hidden=!proof;
@@ -405,7 +191,7 @@ function record(parent, item, src) {
     if(item.assertion) part("small","Claim "+item.assertion,card);
   } else if(item.target) {
     part("strong",item.status,card);
-    if(item.rule) part("button","Explain conclusion",card).onclick=()=>explain(state.root,item.target);
+    if(item.rule) link(card,item.target,"Explain conclusion",src).dataset.action="explain";
     link(card,item.target,short(item.target),src);
     part("small",item.rule || item.evidence+" · "+item.check.join(" · "),card);
     for(const [child,parentId] of item.premises || [])
@@ -414,7 +200,7 @@ function record(parent, item, src) {
 }
 
 function inspect(advance=false) {
-  for (const [key,job] of jobs) if(key.startsWith("panel"))job.abort();
+  jobs.cancel("panel");
   const id=state.root;
   const tab=el("tab").value;
   const compare=tab==="compare";
@@ -465,7 +251,7 @@ el("tab").onchange=()=>inspect();
 for(const id of ["layout","mode","side"])el(id).onchange=()=>graph();
 el("target").onchange=()=>trace(el("target").value);
 for(const kind of ["direct","derived","support"]){
-  el(kind+"Filter").onchange=()=>world.classList.toggle("hide-"+kind,!el(kind+"Filter").checked);
+  el(kind+"Filter").onchange=()=>viewer.show(kind,el(kind+"Filter").checked);
 }
 function expand(){
   if(el("layout").value==="justification" && el("target").value) return trace(el("target").value);
@@ -477,10 +263,10 @@ el("src").onchange=()=>{
   const old=state.root;
   state.preferred="";
   state.root="";
-  jobs.get("graph")?.abort();
+  jobs.cancel("graph");
   el("proof").replaceChildren();
   el("target").replaceChildren();
-  world.replaceChildren();
+  viewer.clear();
   el("name").textContent="Select a search result";
   el("coverage").textContent=el("key").textContent="";
   el("next").disabled=true;

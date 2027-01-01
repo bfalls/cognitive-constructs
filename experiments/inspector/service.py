@@ -229,10 +229,10 @@ def serve(catalog, port, *, stop=None):
                     self.send_error(413, "Incomplete page")
                     return
                 mime = "application/json"
-            elif url.path in ("/", "/app.js", "/style.css"):
+            elif url.path in ("/", "/app.js", "/style.css", "/layout.js", "/viewer.js", "/requests.js"):
                 name = url.path[1:] or "index.html"
                 data = (ASSETS / name).read_bytes()
-                mime = {"/": "text/html", "/app.js": "text/javascript", "/style.css": "text/css"}[url.path]
+                mime = {"/": "text/html", "/style.css": "text/css"}.get(url.path, "text/javascript")
             else:
                 self.send_error(404)
                 return

@@ -396,6 +396,21 @@ Retained heap stayed below the doubling threshold. Default renderer growth incre
 
 The [scientific replay and captures](../experiments/inspector/README.md#layouts-and-recorded-support) used separate release views. BFO_0000040 reached entity through two recorded transitivity alternatives sharing three imported assertions. The two-hop window left one assertion unexpanded. Three hops showed six claims and four rules joined by twelve links. BFO_0000066 remained unresolved with separate release records and no displayed subclass link. The browser also checked RO navigation, relationship visibility, a synthetic shared child, a cycle and long labels. The pinned inputs supplied no positive conflict fixture. 38 kernel and console, 11 ingestion, 5 semantic and 7 inspector checks passed (61 total, including all 58 earlier controls).
 
+### E-007 inspector memory diagnosis
+
+The [layout replay](#e-007-inspector-layout-replay) measured a cold-to-warm increase. Repeat the 100,000-edge case across ten consecutive batches in one tab to distinguish redraw churn from accumulating live state. Keep the same hub and leaf workload and forced collection. Compare equal end windows at 100 and 1,000 selections. Sample Chromium document, DOM node and JavaScript listener counts as well as retained heap and summed renderer RSS. Chromium 159.0.8154.6, existing indexes and the [browser driver](../experiments/inspector/measure.cjs) on the same host. Units are MiB.
+
+| Run | Renderer start / 100 / 1,000 | Live heap 100 → 1,000 | Nodes 100 → 1,000 | Listeners 100 → 1,000 |
+| --- | ---: | ---: | ---: | ---: |
+| Original viewer | 132.88 / 158.81 / 178.63 | 2.10 → 2.15 | 578 → 578 | 91 → 91 |
+| Reused shapes and delegated actions | 133.11 / 154.48 / 173.69 | 2.12 → 2.18 | 586 → 586 | 53 → 53 |
+
+**Diagnostic controls.** With the original client, clearing the display instead of drawing SVG reduced the total RSS increase from 45.75 to 26.19. Replacing canvas text measurement with estimated widths still yielded 42.52. A temporary fixed-response fetch substitute with the same window sizes and repeated leaf data gave 132.73 → 148.63 → 153.92. Separately, a direct Chromium debugging-pipe driver alternated the same selections with and without network event capture. On the original page the last 900 selections added 21.47 with capture and 8.69 without. After refactoring they added 18.81 with capture and 9.47 without. These short control runs point to initial rendering costs and a contribution from network instrumentation. They do not establish the owner of every resident page. No evidence of accumulating graph objects or per-navigation listeners surfaced in the sampled counts.
+
+**Other checks.** The 1,000- and 10,000-edge stars ended their first 100 selections at 2.12 MiB live JS each and 154.67 and 154.42 MiB renderer RSS respectively. Median expansion was 2.4 ms on both and 2.5 ms on the largest first batch. On the pinned BFO projection, 1,000 alternating hierarchy and justification renders of BFO_0000040 ended each even selection at four rule instances. From batch 1 to 10 the renderer rose 213.38 → 225.20, heap 2.21 → 2.25 and listener count stayed at 53. DOM counts fluctuated between 894 and 900, ending at 894. The real run used a larger viewport and comparison panels. Its absolute RSS is not directly comparable with the stars.
+
+The measured improvement is concentrated in warm-up and listener count. Browser RSS still grew after collection. These finite sessions cannot establish an indefinite ceiling or rule out native leaks. Compare steady windows at fixed viewport and instrumentation before attributing further changes to the client. All 61 Python checks and browser navigation controls passed. The four saved reference views matched byte for byte on replay.
+
 ## Candidate units module
 
 **Exploratory screen only.** Prefer the [Units Ontology](https://obofoundry.org/ontology/uo.html) [base file](https://github.com/bio-ontology-research-group/unit-ontology/blob/311f3d222444fcf8adf032dfa58f3c1b55bd22af/uo-base.owl) over an immediate broad chemical import. The project is independently maintained and exercises a scientific distinction the existing adapter cannot safely flatten. No new Bronze pin or scientific admission was made.
