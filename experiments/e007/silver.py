@@ -25,13 +25,18 @@ def identity(*parts):
     return "sha256:" + digest(encode(parts).encode("utf-8"))
 
 
-def parse(entry, data):
+def read_graph(entry, data):
     if b"<!DOCTYPE" in data.upper() or b"\0" in data:
         raise ValueError("only DTD-free UTF-8 RDF/XML allowed")
     data.decode("utf-8")
     graph = Graph().parse(data=data, format="xml", publicID=entry["url"])
     if len(graph) > 10000:
         raise ValueError("graph too large")
+    return graph
+
+
+def parse(entry, data):
+    graph = read_graph(entry, data)
     iri = URIRef(entry["ontology"])
     licenses = {URIRef("http://purl.org/dc/elements/1.1/license"), DCTERMS.license}
     if (set(graph.subjects(RDF.type, OWL.Ontology)) != {iri}

@@ -16,6 +16,11 @@ def digest(data):
 
 def manifest(path=DEFAULT):
     data = json.loads(path.read_text(encoding="utf-8"))
+    return validate_manifest(data)
+
+
+def validate_manifest(data):
+    """Check an in-memory lock using the same contract as a file."""
     if data["schema"] != 1 or not data["sources"]:
         raise ValueError("unsupported or empty manifest")
     seen = set()

@@ -1,8 +1,10 @@
 # Storage architecture and scalability
 
-**Authoritative working specification for storage. Proposed and unbenchmarked.** The current [in-memory evaluator](COGNITIVE-KERNEL.md#first-executable-slice) remains the finite reference. Production selection is open. This specification governs how to assess future alternatives. The [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md) owns scientific interpretation and [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) retains its existing scope.
+**Authoritative working specification for storage. Proposed and unbenchmarked.** The current [in-memory evaluator](COGNITIVE-KERNEL.md#first-executable-slice) remains the finite reference. Production selection is open. This specification governs how to assess future alternatives. The [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md) owns scientific interpretation and [E-007](E-007.md#e-007-initial-ingestion-and-evaluation) retains its existing scope.
 
 **Owner’s vision.** In [Kernel Design and Cognitive Models](https://chatgpt.com/c/6b35f3f0-3384-83e8-8629-7d63c964e701), the owner welcomed SQLite for experimentation, asked about production alternatives and envisioned a single shared project open to specialists and potentially the public. Fast reads during complex questions were a priority. The subsequent response proposed publishing one governed baseline to many reasoning instances. The owner left the timing and participation model open. The separation, candidates and targets below are proposals. [D-005](DECISIONS.md#d-005--foundational-world-model-research) authorizes research into the model and compilation. It leaves database selection open.
+
+The [local research registry](KNOWLEDGE-OPERATIONS.md#normal-operation) uses one SQLite event history and immutable digest files. It serves experimental Silver only. [E-008](EXPERIMENTS.md#e-008-local-knowledge-lifecycle) exercised predecessor checks and local replay. Shared deployment and the performance study remain proposals.
 
 ## What each store owns
 
@@ -25,10 +27,9 @@ Preserve [A-000](AXIOMS.md#a-000--objective-reality-and-truth-seeking) and [D-00
 
 1. **Propose.** Accept a scientific release, expert correction or potentially a public submission as a versioned change against a named baseline. Record authorship, affected claims, conditions, evidence for and against, upstream inputs, rights and reason. Preserve withdrawn and superseded IDs.
 2. **Review.** Check interpretation, domain, time, independence, applicability and credible challenges. Apply protection requirements and record dissent. Qualifying imports may use automated review under D-003. Reserve privileged changes for authorized reviewers. Challenges to established knowledge must remain admissible.
-3. **Validate.** Check identity collisions, imports, integrity, signatures where required, policy and scope, circular support, incompatible values and shared origin sets. Compare affected and unrelated control queries, replay past revisions and run regression checks before promotion. Route unresolved issues to review or publish explicit conflict where the policy permits. Failure to verify blocks claims of completeness.
+3. **Validate.** Apply the [candidate gates](KNOWLEDGE-OPERATIONS.md#validation-and-manifest) before promotion. Attach the review disposition and any dissent to the revision.
 4. **Record.** Bind the approved changes, actor, review basis, predecessor, evaluation settings and dependency changes in a transaction. Revalidate if the predecessor changed during review. Keep a distinct history of accepted repository changes and reader-visible releases.
-5. **Publish.** Stage immutable files for that exact revision. Manifest entries pin source digests, transformation, policy, rules, interpretation, ID map, indexes, justification versions, coverage and file hashes. Verify all required parts and replay controls before atomically advancing a release reference. Readers verify the same manifest before switching. An interrupted build leaves the last complete release addressable. A reader missing a required part must report incomplete for that release.
-6. **Recover.** Pin existing requests to their original view. Log rollback as a new publication event referring to a verified earlier build. Preserve the failed release and the corrective history. Respect later revocations and access restrictions. A known defective or stale answer may be inspected historically. It cannot silently serve as a current answer. If no eligible complete revision is available for the requested scope, report incomplete.
+5. **Release.** The [publication and recovery runbook](KNOWLEDGE-OPERATIONS.md#publication-and-recovery) owns staging, activation, rollback and historical replay. Keep the transactional revision and the reader-visible publication event distinct.
 
 One logical baseline can have many replicas at different release positions. Return the release ID and freshness basis with each result. Check whether divergence arises from snapshot, time, scope, overlays, rules, evidence or work bounds before comparing judgments.
 
@@ -69,17 +70,17 @@ The discussion favored investigating PostgreSQL for writes and compact graph str
 
 ### Lessons from the first ingestion trial
 
-The [bounded release replay](EXPERIMENTS.md#e-007-initial-scientific-ingestion) preserved two publishers’ 47 direct edge records behind 35 distinct subclass assertions. Keep the source-to-assertion mapping many-to-one. Each anonymous reference needs its own graph scope. Role and release must survive ID compaction even for identical labels. A hash of a rendered term may change when the parser changes. Require an explicit migration check before reusing evidence IDs across compiler profiles.
+Use the [E-007 edge counts](E-007.md#e-007-initial-scientific-ingestion) as a compaction control. Keep the source-to-assertion mapping many-to-one. Each anonymous reference needs its own graph scope. Role and release must survive ID compaction even for identical labels. A hash of a rendered term may change when the parser changes. Require an explicit migration check before reusing evidence IDs across compiler profiles.
 
 The trial used a ground rule set larger than its admitted evidence set. An edge insertion outside the original binding domain can require new joins. Future readers must compare regenerated bindings, opposing paths, alternative grounds and withdrawal behavior before reusing prior explanations. The current inspection count excludes canonicalization and grounding. Report these costs separately. The two JSONL files tested interchange determinism only. The storage benchmark remains unrun.
 
 ### Inspection boundary exercised in E-007
 
-The [developer inspector](../experiments/inspector/README.md) reads immutable, disposable SQLite projections through a bounded provider. The scientific builder relies on the small in-memory reference. The synthetic writer generates adjacency pressure independently. [Browser measurements](EXPERIMENTS.md#e-007-source-comparison-and-inspection) concern only the display path. A partial neighborhood never certifies retrieval coverage for inference. An eventual large scientific exporter must stream authorized revision records and complete evaluation witnesses without materializing the entire release inside the trial adapter.
+The [developer inspector](../experiments/inspector/README.md) reads immutable, disposable SQLite projections through a bounded provider. The scientific builder relies on the small in-memory reference. The synthetic writer generates adjacency pressure independently. [Browser measurements](E-007.md#e-007-source-comparison-and-inspection) concern only the display path. A partial neighborhood never certifies retrieval coverage for inference. An eventual large scientific exporter must stream authorized revision records and complete evaluation witnesses without materializing the entire release inside the trial adapter.
 
 ## Proposed evaluation
 
-**Unrun engineering hypotheses.** No production choice, timing guarantee or validated capacity follows from these targets. [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) retains its existing progression. The following scalability study would use its validated outputs later.
+**Unrun engineering hypotheses.** No production choice, timing guarantee or validated capacity follows from these targets. [E-007](E-007.md#e-007-initial-ingestion-and-evaluation) retains its existing progression. The following scalability study would use its validated outputs later.
 
 | Operation | Provisional elapsed target |
 | --- | ---: |

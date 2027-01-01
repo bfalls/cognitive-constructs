@@ -4,6 +4,8 @@ Deterministic Cognitive AI is an exploratory research project investigating whet
 
 This repository, `bfalls/cognitive-constructs`, is the single authoritative source for project documentation, as adopted in [D-002](docs/DECISIONS.md#d-002--adopt-repository-based-documentation). Start here and follow the relevant working documents.
 
+Start with [current work](docs/STATUS.md), [accepted decisions](docs/DECISIONS.md) or the [knowledge lifecycle runbook](docs/KNOWLEDGE-OPERATIONS.md#normal-operation). For measurements and negative results see the [experiment register](docs/EXPERIMENTS.md#register).
+
 ## Documentation
 
 | Document | Purpose |
@@ -11,7 +13,9 @@ This repository, `bfalls/cognitive-constructs`, is the single authoritative sour
 | [Vision](docs/VISION.md) | Goals, developmental motivation, prior work, and references. |
 | [Architecture](docs/ARCHITECTURE.md) | Components, terminology, grounding, learning, and values proposal. |
 | [Storage architecture](docs/STORAGE-ARCHITECTURE.md) | Proposed shared releases, local reasoning, candidate stores and scalability checks. |
-| [Foundational World Model](docs/FOUNDATIONAL-WORLD-MODEL.md) | Scientific sources, proposed compilation contracts and initial E-007 ingestion plan. |
+| [Foundational World Model](docs/FOUNDATIONAL-WORLD-MODEL.md) | Scientific sources, proposed compilation contracts and semantic checks. |
+| [Knowledge operations](docs/KNOWLEDGE-OPERATIONS.md) | Local CLI, experimental Silver activation, offline replay and recovery. |
+| [E-007](docs/E-007.md) | Scientific study plan, ingestion, semantic review, inspector measurements and units screen. |
 | [Active knowledge acquisition](docs/ACTIVE-KNOWLEDGE-ACQUISITION.md) | Proposed research, task reasoning, retention and vehicle evaluation. |
 | [Axioms](docs/AXIOMS.md) | Accepted A-000 and five draft principles for truth, evidence, and belief revision, with their discussion history. |
 | [Cognitive kernel](docs/COGNITIVE-KERNEL.md) | Candidate primitives and the first executable kernel. |
@@ -23,7 +27,7 @@ This repository, `bfalls/cognitive-constructs`, is the single authoritative sour
 
 ## Working in this repository
 
-Read [status](docs/STATUS.md) before choosing the next task and [agent instructions](AGENTS.md) before editing. Research content remains exploratory; the adopted documentation decisions do not adopt the draft axioms or implementation choices.
+Read [status](docs/STATUS.md) before choosing the next task and [agent instructions](AGENTS.md) before editing. Use [decisions](docs/DECISIONS.md) to distinguish adopted directions from proposals and [experiments](docs/EXPERIMENTS.md) to check what was measured.
 
 ## Try your own evidence
 
@@ -61,8 +65,19 @@ From the repository root with Python 3.11+ run `python3 -B -m unittest discover 
 
 ## Replay E-007
 
-Follow the [isolated installation and replay guide](experiments/e007/README.md) for the pinned BFO and RO cores. This study uses RDFLib in a separate evaluation environment. The existing kernel tests and console still use only the standard library. See [results](docs/EXPERIMENTS.md#e-007-initial-scientific-ingestion) for the fragment and limitations.
+Follow the [isolated installation and replay guide](experiments/e007/README.md) for the pinned BFO and RO cores. This study uses RDFLib in a separate evaluation environment. The existing kernel tests and console still use only the standard library. See [results](docs/E-007.md#e-007-initial-scientific-ingestion) for the fragment and limitations.
 
 ## Inspect E-007 locally
 
-Use the [workbench launch instructions](experiments/inspector/README.md#launch) to inspect a bounded neighborhood from real Silver data. Compare [source interpretations](docs/FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review), trace separately authorized deductions and examine [resource limits](docs/EXPERIMENTS.md#e-007-source-comparison-and-inspection). This local inspection index is disposable.
+Use the [workbench launch instructions](experiments/inspector/README.md#launch) to inspect a bounded neighborhood from real Silver data. Compare [source interpretations](docs/E-007.md#occurs-in-review), trace separately authorized deductions and examine [resource limits](docs/E-007.md#e-007-source-comparison-and-inspection). This local inspection index is disposable.
+
+## Operate a local knowledge baseline
+
+Start with the [offline build and publication walkthrough](docs/KNOWLEDGE-OPERATIONS.md#normal-operation) or [repeat the UO comparison](docs/KNOWLEDGE-OPERATIONS.md#repeat-the-historical-comparison). Use the same environment as E-007. Read [E-008](docs/EXPERIMENTS.md#e-008-local-knowledge-lifecycle) for evidence and limitations.
+
+```sh
+.venv/bin/python -B -m experiments.knowledge --help
+.venv/bin/python -B -m unittest experiments.knowledge.test_lifecycle
+```
+
+The lifecycle tests need the two E-007 Bronze files locally. They use temporary registries and mocked publisher responses. Run the [kernel controls](#run-the-bounded-kernel-experiments) separately.

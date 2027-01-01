@@ -30,7 +30,7 @@ Supply the full declared dependencies externally. Two separately named feeds can
 
 ### Proposed scientific interface
 
-The [E-007 adapter](../experiments/e007/bridge.py) exercises a finite, explicitly admitted subclass fragment under one interpretation per view. External IRIs identify child subjects and parameterize parent predicates. Premises refer to release-specific evidence and applicable rule instances. [Observed coverage](EXPERIMENTS.md#e-007-initial-scientific-ingestion) is limited to this fragment. Typed instance assertions, property context and anonymous restrictions remain outside this bridge. Compare any future indexed evaluation with complete rebuilding over the same inputs. The [task controller](ACTIVE-KNOWLEDGE-ACQUISITION.md#responsibilities-above-the-kernel) would supply new evidence through authorized revisions. Incomplete work cannot license an answer from an older snapshot.
+The [E-007 adapter](../experiments/e007/bridge.py) exercises a finite, explicitly admitted subclass fragment under one interpretation per view. External IRIs identify child subjects and parameterize parent predicates. Premises refer to release-specific evidence and applicable rule instances. [Observed coverage](E-007.md#e-007-initial-scientific-ingestion) is limited to this fragment. Typed instance assertions, property context and anonymous restrictions remain outside this bridge. Compare any future indexed evaluation with complete rebuilding over the same inputs. The [task controller](ACTIVE-KNOWLEDGE-ACQUISITION.md#responsibilities-above-the-kernel) would supply new evidence through authorized revisions. Incomplete work cannot license an answer from an older snapshot.
 
 ## Provably correct cognitive constructs
 

@@ -8,7 +8,8 @@ Working conceptual architecture. [D-003](DECISIONS.md#d-003--automated-learning-
 
 1. Maintain the tested kernel as the finite reference throughout.
 2. Define the [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md) and choose a scoped scientific vocabulary and semantic boundary.
-3. Implement Bronze acquisition and Silver compilation under [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). Require pinned sources and traceable, replayable mappings.
+3. Implement Bronze acquisition and Silver compilation under [E-007](E-007.md#e-007-initial-ingestion-and-evaluation). Require pinned sources and traceable, replayable mappings.
+   - Under [D-006](DECISIONS.md#d-006--knowledge-pipeline-lifecycle), extend the bounded builds with [release management](KNOWLEDGE-OPERATIONS.md).
 4. Evaluate [persistent Gold storage and bounded retrieval](STORAGE-ARCHITECTURE.md) after verifying compiled records. Require semantic agreement with the reference.
 5. Integrate and evaluate scientific reasoning against controlled counterexamples, including dependency changes and incomplete searches.
 6. Develop [active acquisition and task reasoning](ACTIVE-KNOWLEDGE-ACQUISITION.md) on those evidence and revision contracts. Evaluate retention and plan verification before relying on them.

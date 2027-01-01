@@ -27,8 +27,14 @@ Record accepted choices that affect future research or implementation, with enou
 
 ## D-005 — Foundational World Model research
 
-**Accepted direction.** Maintain the tested kernel and take up the Foundational World Model next. Investigate existing scientific ontologies and the acquisition and compilation stages needed to transform large collections into reusable knowledge. The immediate milestone is a small [ontology ingestion experiment](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation). This updates research priority while retaining the earlier E-006 candidate and unfinished kernel questions.
+**Accepted direction.** Maintain the tested kernel and take up the Foundational World Model next. Investigate existing scientific ontologies and the acquisition and compilation stages needed to transform large collections into reusable knowledge. The immediate milestone is a small [ontology ingestion experiment](E-007.md#e-007-initial-ingestion-and-evaluation). This updates research priority while retaining the earlier E-006 candidate and unfinished kernel questions.
 
 **Rationale and scope.** The owner agreed to move to model design and requested deep research on Bronze acquisition, a possible Silver builder and optimized storage. The owner also asked how to avoid unsupported inference and research unfamiliar tasks selectively. The current handoff specifies the [development direction](ARCHITECTURE.md#development-sequence). Gold contracts, particular ontologies, implementations, retention thresholds and planning mechanisms remain proposals. D-003 and D-004 continue to govern revision and truth seeking.
 
 **Basis.** [Kernel Design and Cognitive Models](https://chatgpt.com/c/6b35f3f0-3384-83e8-8629-7d63c964e701), owner’s “Agreed” message immediately before “1. Proposed Foundational World Model architecture”, subsequent questions and explicit current milestone instruction.
+
+## D-006 — Knowledge pipeline lifecycle
+
+**Authorized scope.** The owner authorized implementation of the [knowledge lifecycle](KNOWLEDGE-OPERATIONS.md) alongside D-005 research. Preserve immutable source artifacts and baseline manifests. Evaluate upstream changes separately from publication so corrections can be tested and prior reasoning replayed. D-003 and D-004 govern admission and revision. Technology, scientific mappings and detailed policies remain open.
+
+**Basis.** The owner requested lifecycle design and subsequent implementation in [Knowledge Pipeline Review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d), December 31, 2026. The subsequent owner instruction expressly authorizes implementation and limits this phase to documentation.

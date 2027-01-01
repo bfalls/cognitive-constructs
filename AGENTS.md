@@ -31,10 +31,14 @@ Read the relevant local documents before changing or building anything. These fi
 | [README.md](README.md) | Primary entry point and documentation navigation. |
 | [VISION.md](docs/VISION.md) | Vision, scope, origins, and references. |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Conceptual architecture, terminology, grounding, and learning proposals. |
-| [AXIOMS.md](docs/AXIOMS.md) | Draft truth, evidence, and belief-revision principles; adoption status must remain explicit. |
+| [AXIOMS.md](docs/AXIOMS.md) | Accepted A-000 and candidate axioms and policies. Keep adoption explicit. |
 | [COGNITIVE-KERNEL.md](docs/COGNITIVE-KERNEL.md) | Candidate primitives and kernel specification work. |
 | [DECISIONS.md](docs/DECISIONS.md) | Accepted decisions, rationale, provenance, and supersession history. |
-| [EXPERIMENTS.md](docs/EXPERIMENTS.md) | Plans, run records, evidence, results, limitations, and negative findings. |
+| [FOUNDATIONAL-WORLD-MODEL.md](docs/FOUNDATIONAL-WORLD-MODEL.md) | Scientific interpretation and admission. |
+| [STORAGE-ARCHITECTURE.md](docs/STORAGE-ARCHITECTURE.md) | Persistence, distribution and read coverage. |
+| [ACTIVE-KNOWLEDGE-ACQUISITION.md](docs/ACTIVE-KNOWLEDGE-ACQUISITION.md) | Task research and retention. |
+| [KNOWLEDGE-OPERATIONS.md](docs/KNOWLEDGE-OPERATIONS.md) | Lifecycle, manifests, proposed commands and recovery. |
+| [EXPERIMENTS.md](docs/EXPERIMENTS.md) | Register, run protocol and kernel evidence. Follow the register to [E-007](docs/E-007.md) before ingestion or inspection work. |
 | [OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) | Unresolved research questions. |
 | [STATUS.md](docs/STATUS.md) | Accurate current state and next research steps. |
 
@@ -65,5 +69,5 @@ Chats provide exploration and provenance; they do not silently override the loca
 - Before running an experiment, check `docs/EXPERIMENTS.md` and any existing run artifacts. Avoid repeating completed experiments; a justified replication must identify the earlier run and explain what the repeat will test.
 - Document new findings, decisions, experiments, and limitations in the appropriate record. Separate observations from interpretation, and never present assumptions, proposals, or thought experiments as established facts.
 - Keep documentation concise: one authoritative working location per topic, stable identifiers for decisions, questions, axioms, and experiments, and relative Markdown links between documents. Retain details that help future research or implementation; omit routine file-location history, migration inventories, verification logs, and inconsequential administrative decisions.
-- `src/`, `tests/`, and `experiments/` are reserved directories. Empty `.gitkeep` files preserve their structure only. Do not select technology or begin implementation as part of documentation work.
+- `src/`, `tests/`, and `experiments/` contain the research prototype, checks and replay tools. Keep measured outcomes in the experiment records and tool instructions beside the tools. Documentation work excludes software implementation and technology selection.
 - Do not commit, push, or create a pull request unless explicitly authorized by the user.

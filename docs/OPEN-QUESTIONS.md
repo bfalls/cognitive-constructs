@@ -8,7 +8,7 @@ Unresolved-question register. Questions and suggested answers are not accepted d
 
 How should the system determine what justifies accepting a claim as true, while allowing uncertainty, mistaken observations, contextual meaning, and later revision?
 
-The project owner identified high-level axioms about truth as a central concern. The discussion suggested explicit truth conditions, traceable justification, dependence of deductions on premises, and permission to suspend judgment. These remain candidate principles; see [Architecture#Foundational axioms — unresolved](AXIOMS.md#foundational-axioms--unresolved).
+The project owner identified high-level axioms about truth as a central concern. The discussion suggested explicit truth conditions, traceable justification, dependence of deductions on premises, and permission to suspend judgment. These remain candidate principles; see [Axioms#Foundational axioms — unresolved](AXIOMS.md#foundational-axioms--unresolved).
 
 Resolve the following before treating any axiom set as established:
 
@@ -20,7 +20,7 @@ Resolve the following before treating any axiom set as established:
 - When should conflicting claims trigger further investigation or revision of existing beliefs?
 - What evidence would support or challenge the proposed principles?
 
-**Draft progress:** [Architecture#Draft v0.1 — Five candidate axioms](AXIOMS.md#draft-v01--five-candidate-axioms) proposes five commitments covering contextual claims, justified acceptance, conditional inference, suspended judgment and conflict, and dependency-aware revision. The initial four suggestions remain preserved there. This is a draft, not an accepted resolution.
+**Draft progress:** [Axioms#Draft v0.1 — Five candidate axioms](AXIOMS.md#draft-v01--five-candidate-axioms) proposes five commitments covering contextual claims, justified acceptance, conditional inference, suspended judgment and conflict, and dependency-aware revision. The initial four suggestions remain preserved there. This is a draft, not an accepted resolution.
 
 **Next action:** Review A-001 through A-005 against counterexamples, then assess the provisional evidence policy and inference rules needed to evaluate the contradictory-testimony and disagreeing-probes scenarios in [Experiments](EXPERIMENTS.md). Record adoption only after an explicit decision.
 
@@ -145,7 +145,7 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 
 ## Q-012 — Scientific compilation and reuse
 
-**Open.** Which [E-007](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) mappings preserve entailment under local conflict? Which unsupported axioms invalidate a module boundary? How can a bounded lookup demonstrate coverage of new opposition and preserve all sufficient alternatives? What scale warrants persistent indexes, and which licensing constraints limit reproducibility?
+**Open.** Which [E-007](E-007.md#e-007-initial-ingestion-and-evaluation) mappings preserve entailment under local conflict? Which unsupported axioms invalidate a module boundary? How can a bounded lookup demonstrate coverage of new opposition and preserve all sufficient alternatives? What scale warrants persistent indexes, and which licensing constraints limit reproducibility?
 
 ## Q-013 — Research and task applicability
 
@@ -157,9 +157,13 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 
 ## Q-015 — Ontology boundaries
 
-**Partially investigated.** The [occurs in review](FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review) leaves 0000066 unresolved across releases. What verified context model allows temporally qualified part chains? Can a boundary or coextensive region discriminate between the two readings? How would a unit class and its same-IRI individual be isolated in the [suggested module](EXPERIMENTS.md#candidate-units-module) without authorizing conversion?
+**Partially investigated.** The [occurs in review](E-007.md#occurs-in-review) leaves 0000066 unresolved across releases. What verified context model allows temporally qualified part chains? Can a boundary or coextensive region discriminate between the two readings? How would a unit class and its same-IRI individual be isolated in the [suggested module](E-007.md#candidate-units-module) without authorizing conversion?
 
 **Original questions.** What test of incoming as well as outgoing axioms licenses a shared property mapping across RO and BFO? When do inverse differences indicate aliases, temporal specialization or a genuine exclusion? How should membership, restrictions and property context survive grounding without inventing missing witnesses? Can revisions add paths beyond the initial rule domain without stale conclusions?
+
+## Q-016 — Knowledge operations
+
+**Partially exercised.** [E-008](EXPERIMENTS.md#e-008-local-knowledge-lifecycle) used a local registry and an operator gate for research. Which channels, polling intervals, attribution and signature requirements apply per publisher? Who approves replacements or scope exceptions under Q-011 and Q-015? Which retention rules, historical runtime archives and restore objectives are required? How should moved tags and withdrawals affect readers? Which dependency evidence would justify incremental execution under Q-005? Q-014 tracks disconnected readers.
 
 ## Stage 3 contract boundaries
 

@@ -1,0 +1,5 @@
+{
+  "bfo": {"repo":"BFO-ontology/BFO-2020","default":"core","variants":{"core":"src/owl/bfo-core.owl"},"credit":"BFO 2020 authors and contributors"},
+  "ro": {"repo":"oborel/obo-relations","default":"core","variants":{"core":"core.owl","full":"ro.owl","base":"ro-base.owl"},"credit":"OBO Relation Ontology contributors"},
+  "uo": {"repo":"bio-ontology-research-group/unit-ontology","default":"base","variants":{"base":"uo-base.owl","full":"uo.owl","obo":"uo.obo"},"credit":"Units Ontology authors and contributors"}
+}

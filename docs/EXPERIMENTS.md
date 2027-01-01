@@ -12,7 +12,21 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-004 | Concept composition and causal learning | Proposed | Not run; none recorded. |
 | E-005 | LLM-assisted acquisition | Bounded run | Structured lesson corrected and reused offline. |
 | E-006 | Software engineering as a learning domain | Provisional proposal | Not run; none recorded. |
-| E-007 | [Foundational World Model](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) | Bounded run | [Two reproducible builds](#e-007-initial-scientific-ingestion), 121 scoped judgments. Further gates open. |
+| E-007 | [Foundational World Model](E-007.md#e-007-initial-ingestion-and-evaluation) | Bounded run | [Two reproducible builds](E-007.md#e-007-initial-scientific-ingestion), 121 scoped judgments. Further gates open. |
+| E-008 | [Local knowledge lifecycle](#e-008-local-knowledge-lifecycle) | Bounded run | Offline replay, activation and rollback passed. UO interpretation remains open. |
+
+## Recording a run
+
+Before running an experiment, add a dated record under its stable ID covering:
+
+- The hypothesis and a measurable success or failure criterion.
+- Initial knowledge, built-in assumptions, environment, inputs, and configuration.
+- Method, controls, held-out cases, and reproducibility information.
+- Observations and results, kept separate from interpretations.
+- Conclusions, limitations, negative findings, and follow-up questions.
+- Links to resulting decisions and the evidence or local artifacts supporting the result.
+
+Preserve each run and its conclusions when later runs change the interpretation. The [test suite](../tests/test_kernel.py) is the executable fixture record.
 
 ## Initial proof-of-concept experiments
 
@@ -155,6 +169,8 @@ Proposed structured checks within the above IDs. Inspect judgment, stated uncert
 
 ## Execution records
 
+Bounded kernel runs follow here. See also [console](#console-evaluation), [stress](#e-001-and-e-003-stress-evaluation), [consensus](#e-003-consensus-independence-test) and [E-007](E-007.md).
+
 ### 2026-12-31 run 1 — E-001, E-003 and E-005
 
 Pre-run plan. On Python 3.15.2 darwin/arm64 use python3 -B -m unittest discover -s tests -v with the [Stage 3 fixtures](#stage-3-fixtures), empty isolated stores and supplied ground rules. Hypothesis per ID: full rebuilding recovers the corrected score without cyclic support, isolates the probe dispute while allowing audited recovery, and transfers the corrected base offline respectively. Use the listed controls, ordered branches, hidden labels, inspection limits and bounded targets above. Compare complete replay snapshots and check strict witness depth descent. Count the initial wrong score, wrong model prediction, K3 and its wrong first index separately. Challenge independence with falsely distinct origins. Record deviations and failures below.
@@ -188,17 +204,6 @@ Repeat the same three IDs with PYTHONHASHSEED explicitly set to 17 and 91 and th
 
 **Observed.** Both explicit seeds passed 18/18 in 0.162 seconds each.
 
-Before running an experiment, add a dated record under its stable ID covering:
-
-- The hypothesis and a measurable success or failure criterion.
-- Initial knowledge, built-in assumptions, environment, inputs, and configuration.
-- Method, controls, held-out cases, and reproducibility information.
-- Observations and results, kept separate from interpretations.
-- Conclusions, limitations, negative findings, and follow-up questions.
-- Links to resulting decisions and the evidence or local artifacts supporting the result.
-
-Preserve each run and its conclusions when later runs change the interpretation. The [test suite](../tests/test_kernel.py) is the executable fixture record.
-
 ## Candidate extension to E-003 — Disagreeing probes
 
 The truth-axioms discussion suggested two probes reporting different temperatures for the same ice sample. This is an unrun candidate scenario within E-003, not a completed experiment or a separate experiment.
@@ -207,7 +212,7 @@ Investigate whether the system can retain both reports, track their contexts, pr
 
 ## Proposed follow-up evaluations
 
-- **E-007.** See [initial scientific ingestion](#e-007-initial-scientific-ingestion) for the first bounded trial and [remaining gates](FOUNDATIONAL-WORLD-MODEL.md#e-007-initial-ingestion-and-evaluation) for extensions.
+- **E-007.** See [initial scientific ingestion](E-007.md#e-007-initial-scientific-ingestion) for the first bounded trial and [remaining gates](E-007.md#e-007-initial-ingestion-and-evaluation) for extensions.
 - **E-003.** The [fictional battery scenario](ACTIVE-KNOWLEDGE-ACQUISITION.md#vehicle-battery-evaluation) extends the [consensus controls](#e-003-consensus-independence-test) to task applicability and unnecessary action. No planning run has occurred.
 
 ## E-006 — Software engineering as a learning domain
@@ -291,134 +296,64 @@ A separate cumulative probe replay appended only the missing copies at each step
 
 Consensus is neither necessary nor sufficient for objective truth. The conflict controls test resistance to repetition. Permissions represent externally assigned reporting roles. The kernel cannot detect an opinion disguised as an authorized observation. The finite counterexample uses a supplied implication for one tray and inspection. Applicability and explicit opposition are separate from withdrawing a justification. There is no automatic universal reasoning, automatic discovery of hidden copying or guarantee that declared disjointness establishes actual independence. Dependency set size and snapshot copies still affect costs outside the rule scan count.
 
-## E-007 initial scientific ingestion
-
-### Pre-run contract
-
-2026-12-31, local arm64, Python standard library plus pinned RDFLib. First bounded acquisition and compilation under D-005. Hypothesis: two pinned cores can replay to identical canonical records and expose all omissions while the unchanged finite evaluator reproduces reviewed subclass consequences. This phase ends at the in-memory bridge.
-
-Freeze BFO release-2024-01-29 and RO v2026-09-04 core.owl per the acquisition manifest. Treat RO's embedded subset as a separate interpretation pending comparison. Inspect the complete named class and object property sets up to 120 combined IDs. Only BFO named subclass edges enter the reasoning trial. Freeze external controls before running: BFO 0000040 → 0000004 → 0000002 → 0000001, also 0000015 → 0000003 → 0000001. Expect the first two-hop and three-hop results with authorization, unknown in reverse and on unrelated or unsupported relations. Preserve the restriction on 0000040 separately. Inject shared IRIs, same labels, imports, unsupported expressions, a separate opposition and alternative grounds. Expect explicit conflict, loss of ungrounded descendants after withdrawal, intact independent support, and refusal of damaged or unpinned inputs.
-
-Require two clean offline compilations, identical bytes and IDs, complete triple accounting, zero unsupported warranted conclusions and every warranted route traceable. Record SHA-256, release identities, graph counts, withheld constructs, compilation wall time, process peak RSS, rules, inspections and work. Limit each source to 2 MiB, each graph to 10,000 triples, each build to 60 seconds and 512 MiB observed peak RSS, kernel to 1,000,000 work units. Stop on divergence. Use the existing 38 tests as the unchanged regression control. Record failures before justified retries.
-
-**Pilot and retry rationale.** The first ad hoc summary indexed a triple field on a release row and raised KeyError. Filtering by record kind fixed the inspection. The first automated run passed 3/5. The synthetic ontology IRI coincided with its alternative class. Header classification hid that declaration and the bridge rejected the missing predicate. Separate fixture identities, narrow header recognition and quarantine mixed roles. Retest with deliberate punning, whole-graph accounting, independent closure and two fresh offline builds. No change to the evaluator.
-
-### Sources and admission boundary
-
-Use the [replay instructions and rights notices](../experiments/e007/README.md) and [release lock](../experiments/e007/manifest.json) for exact URLs, SHA-256, ontology and version IRIs, attribution and licenses. Verified both tag resolutions against GitHub and compared the tagged files’ Git blob identities with the acquired bytes. The RDF/XML ontology, version and license fields agreed with the pins. Both declared empty import sets.
-
-- [BFO release-2024-01-29](https://raw.githubusercontent.com/BFO-ontology/BFO-2020/044490fc5100ffed6df7d4d15cbc167698b6fdee/src/owl/bfo-core.owl), commit `044490fc5100ffed6df7d4d15cbc167698b6fdee`, 97,258 bytes. Acquired 2026-12-31T22:14:13+00:00 UTC (local cache creation time).
-- [RO v2026-09-04](https://raw.githubusercontent.com/oborel/obo-relations/091f4761ec84657cc336d623e02006d6c351722c/core.owl), commit `091f4761ec84657cc336d623e02006d6c351722c`, 65,612 bytes. Acquired 2026-12-31T22:14:13+00:00 UTC (local cache creation time).
-
-The [RO Core background](https://oborel.github.io/obo-relations/ro-core/) describes an embedded BFO subset. All twelve RO named subclass pairs also appear in BFO. Among 14 shared classes and three shared properties, eight outgoing structural signatures differ. The label for BFO_0000054 varies (“has realization” versus “realized in”). BFO_0000066 has inverse BFO_0000183 in BFO and BFO_0000067 in RO. RO also supplies domain and range there. Distinct inverse names alone do not prove incompatibility because distinct IRIs need not denote different properties. These differences prevent automatic substitution. No explicit contradiction was detected among the admitted named edges. No full logical consistency check was performed.
-
-RO’s BFO_0000050 part-of carries a transitivity declaration and RO_0001900 context metadata pointing at RO_0001901. BFO distinguishes continuant parthood (BFO_0000176). A role may inhere over its own lifetime without being realized throughout. Preserve the original restrictions and temporal annotations. A binary property cannot be presumed to license a timeless rule. BFO’s named taxonomy alone supplied the primary evaluation view. RO served as a separate direct view and overlap control.
-
-### Observations
-
-Both clean offline processes (Python 3.15.2, RDFLib 7.2.1, macOS arm64, hash seeds 17 and 91) emitted **655034 bytes**, byte-for-byte identical including stable IDs. Silver SHA-256 was `fa5ef16f58cdc0317c0effc15d4623fa3a1703f0e0e765ac0158460728ae7462`. Compilation through serialization and hashing took 0.1619 and 0.1621 s. Total measured build and bridge wall times were 0.1704 and 0.1708 s, with process peaks of 48.17 and 48.00 MiB. These local timings exclude online transfer, package install and interpreter startup. Memory includes imports and the reference snapshot.
-
-| Release | Graph triples | Supported | Metadata | Deferred | Quarantined | Classes | Object properties | Named subclass edges |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BFO | 1,015 | 122 | 252 | 641 | 0 | 36 | 40 | 35 |
-| RO | 519 | 69 | 129 | 321 | 0 | 14 | 30 | 12 |
-
-Of 1,534 triples, 191 were supported, 381 metadata and 962 deferred. Each graph triple has one release-local evidence or preservation row. The 1,588 rows also include two releases, 35 distinct assertion records and 17 comparisons. There are 36 distinct named classes and 67 object properties, 103 combined identifiers. Both restored release graphs were isomorphic to their publisher inputs. No declared named individuals occurred. Instance mapping and quarantine were tested synthetically. The inputs include 120 label triples, nine SKOS alternate labels, 33 IAO alternative terms and 31 plus two restrictions. Declarations are distinct from property entailments. Unsupported structures remain inspectable and cannot serve as facts in this trial.
-
-**Reference evaluation.** Direct BFO admission produced 35 warrants. With transitivity enabled, 35 reports and 174 ground rules produced 121 warranted signed atoms (86 added), 1,392 rule inspections and 1,636 budget units. Grounded witness coverage was 121/121. A separate traversal of the original named-vertex taxonomy agreed with the complete support and warrant sets. Zero extra or missing conclusions under that oracle. Material entity reached entity through independent continuant and continuant. The reverse and process under continuant were unknown. Withdrawal removed dependent support, preserved the earlier answer and left the unrelated process branch intact. The synthetic diamond retained another justification after withdrawal. Injected explicit opposition produced conflict, then correction restored acceptance.
-
-**Controls.** After fixing the pilot, six checks passed. Adding negative acquisition, release boundary, profile and isomorphic reconstruction controls brought the final [ingestion suite](../experiments/e007/test_pipeline.py) to 11/11 in 0.685 s. All 38 pre-existing tests passed in 2.570 s. The output comparison used two new directories with the same verified Bronze cache. No kernel or prior regression changes were needed.
-
-### Interpretation and remaining limits
-
-The results support repeatable projection of the named fragment under fixed inputs and a tested parser. Source edges are publisher assertions. A class definition constrains interpretation. Neither constitutes an independent empirical measurement. The 86 additional conclusions follow conditionally from the supplied graph and authorized rule. This trial supplies no objective truth labels or evidence that an entire ontology is consistent. A graph-level accounting test cannot establish full OWL meaning. The pilot identity collision demonstrates the risk of normalizing a resource before considering its roles.
-
-The finite adapter grounds joins for possible reachable pairs before the first pass. This can approach cubic rule volume. Canonical blank-node comparison, full graph materialization, complete recomputation and copied explanation snapshots have separate costs. The work budget does not meter parsing, grounding or memory. The limits above are stop criteria for this trial. Timing and RSS are observations rather than enforced process isolation. Stable replay here does not establish cross-parser byte equivalence. No Gold performance experiment, full science transfer, measurement conversion, real-world counterexample or next scale gate was attempted.
 
 ## E-007 source comparison and inspection
 
-### Pre-run plan
-
-2026-12-31, local arm64. Reuse the first trial's identical Bronze pair to test a new inspection boundary and regression equivalence. No ingestion scale gate or Gold run. Check both directions of 0066, inverse typing, chain order, annotations and neighboring axioms in separate release graphs. Expect no automatic mapping. Require justified structural match, equivalence, conditional, incompatible and unresolved controls. Compare separately evaluated named-class routes with the reference and expose exclusions. Screen one additional module before authorizing any admission.
-
-Build disposable indexes from fixed synthetic stars of 1,000, 10,000 and 100,000 edges. Use one fresh headless Chromium page per size. Measure build, first view and repeated indexed lookup and expansion, heap and resident memory before and after 100 navigations. Require exact limits, explicit truncation, bounded client lists and no inferred edges from navigation. Hypothesis: tenfold increases in the index will not double retained JS heap with a fixed view. Compare observed renderer and backend costs separately. Stop on incomplete inputs, 512 MiB backend RSS or 120 s per scale. Retain prior 38 regressions and 11 E-007 checks.
-
-Pilot: the index exposed 35 direct and 86 derived BFO links and 12 direct and 13 derived RO links in independent views. The first browser driver timed out on a horizontal SVG line despite two derived edges in the DOM. Playwright visibility requires a nonempty bounding box. Check attachment for lines and visibility for interactive nodes. Repeat the real-source smoke check before the planned stars.
-
-Replication control: repeat the same browser workload after making the scientific file handle explicit (the first API run reported an unclosed Silver stream), adding class review flags and exposing evaluation tick. Check root page advance and rapid navigation cancellation. Compare the largest star with a second, tighter 5-node/4-edge/3-record view to isolate view size. No increase in repository scale.
-
-### Semantic observations
-
-The [review](FOUNDATIONAL-WORLD-MODEL.md#occurs-in-review) classified BFO_0000066 as unresolved. The local formal partition contained 16 BFO and 14 RO triples. 0000054 and 0000055 matched structurally with different notes. The two inverse identifiers each lacked its counterpart declaration in the other core. The ordered-chain, incoming-inverse, union, swapped-axiom, domain-overlap and disjoint-witness controls tested the limited review mechanism. None granted authority. Both modules remained separately evaluated. No object-property reasoning was enabled.
-
-The [scientific projection](../experiments/inspector/README.md) built locally in 0.053 s, 3,063,808 bytes. It read actual Silver records, re-evaluated each view independently at trial revision 1 and indexed the direct and derived counts above. The headless browser opened both property columns, located the unresolved warning, inspected a material-entity kernel route, zoomed, selected a neighbor and switched releases without page errors. The panel controls exercised pagination, bounds, deferred material and synthetic quarantine. Neither real release contained a quarantined record.
-
-### Local workload observations
-
-[Driver](../experiments/inspector/measure.cjs), Chromium headless shell 159.0.8154.6, Node 22.19.0, Playwright Core 1.56.1, local arm64. Per size start a new service and browser. Measure readiness from spawn to bound address, then browser launch through first search result. Use a root with N children, a common label prefix, one synthetic evidence card per child, no reasoning and a single browser. Build time is separate. The synthetic star is deliberately high degree. No server process approached the stop bounds in the samples.
-
-| Star edges | Index seconds / bytes | Server ready / browser to first hit ms | Prefix search p50 / p95 / p99 ms | Navigation p50 / p95 / p99 ms |
-| ---: | ---: | ---: | ---: | ---: |
-| 1,000 | 0.009 / 352,256 | 60 / 237 | 0.6 / 1.0 / 1.3 | 2.1 / 2.8 / 3.5 |
-| 10,000 | 0.183 / 3,203,072 | 50 / 165 | 0.7 / 1.1 / 1.6 | 2.1 / 2.7 / 3.5 |
-| 100,000 | 0.622 / 31,657,984 | 48 / 110 | 0.7 / 0.9 / 1.4 | 2.1 / 2.4 / 2.9 |
-| 100,000, tighter limits | same file | 44 / 129 | 0.6 / 0.9 / 1.0 | 2.1 / 2.5 / 3.3 |
-
-For each row repeat 100 prefix searches and 100 selections alternating leaf and hub. Time from browser dispatch through response handling and DOM updates. Navigation includes the graph and the selected panel. It includes polling delay and excludes any guarantee of completed display painting. The driver collected JS garbage before the initial and final measurements. Renderer RSS sums renderer processes reported by Chromium. Server RSS uses the Python reader PID. All memory columns are before → after in MiB.
-
-| Edges and limits | Live JS heap | Renderer RSS | Backend RSS |
-| --- | ---: | ---: | ---: |
-| 1,000 | 1.93 → 1.98 | 117.70 → 129.75 | 28.31 → 28.52 |
-| 10,000 | 1.93 → 1.98 | 117.56 → 129.44 | 28.34 → 28.59 |
-| 100,000 | 1.93 → 1.98 | 117.72 → 130.00 | 28.39 → 28.56 |
-| 100,000 tight | 1.86 → 1.93 | 117.44 → 126.53 | 28.30 → 28.47 |
-
-The initial real-release smoke replay passed. The first extended automation attempt timed out waiting for a synthetic line. Explicitly seed the root search and wait for current requests to drain before checking the active graph. The corrected driver confirmed truncation, different successive adjacency pages, search paging and the final leaf after a burst of obsolete root requests. The normal window allowed 15 nodes, 14 edges and 12 items per list. The tighter one allowed 5, 4 and 3. API controls also rejected excessive depth and invalid filters and exhausted all 31 synthetic neighbors with no duplicates. The client replaces current windows on navigation. No hidden records were interpreted as absent evidence.
-
-**Final checks.** 38/38 unchanged kernel and console controls, 11/11 original ingestion checks, 5/5 semantic tests and 4/4 inspector tests passed. A fresh scientific projection replayed successfully in the browser after adding metadata guards. JavaScript syntax checks passed. No change to the evaluator, original compiler or admission policy.
-
-### Interpretation and limits
-
-The retained JS heap satisfied the predeclared doubling check through a hundredfold change in index size. The tighter window slightly reduced retained heap and renderer RSS. Renderer RSS rose about 12 MiB over a default session even after JS collection. These single-machine samples support bounded display behavior for this workload. They cannot distinguish all caches from leaks or show indefinite stability. They omit peak renderer use, browser supervisor, GPU, shared OS pages, scientific build peak, cold disk eviction, multi-client load, long literals and production cardinalities. Search and navigation exercise inspection paths only. No billion-assertion or Gold result follows. The [storage evaluation](STORAGE-ARCHITECTURE.md#proposed-evaluation) remains separate.
+[Open the record](E-007.md#e-007-source-comparison-and-inspection).
 
 ### E-007 inspector layout replay
 
-Repeated the [inspection workload](#e-007-source-comparison-and-inspection) to check the additional SVG elements, text measurement and layout work. Reused the validated BFO and RO projection and the three existing star indexes. The [driver](../experiments/inspector/measure.cjs) ran Chromium 159.0.8154.6 with the same 100 searches and 100 alternating selections per row. Times below are milliseconds. Memory is MiB before → after collection at each endpoint.
-
-| Edges | Ready / first result | Search p50/95/99 | Expand p50/95/99 | JS heap | Renderer RSS | Reader RSS |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,000 | 62 / 253 | 0.7 / 1.0 / 1.3 | 2.4 / 3.3 / 5.8 | 2.02 → 2.10 | 130.66 → 151.17 | 28.58 → 28.80 |
-| 10,000 | 62 / 121 | 0.7 / 0.8 / 0.9 | 2.4 / 2.9 / 3.8 | 2.02 → 2.10 | 130.58 → 151.30 | 28.64 → 28.86 |
-| 100,000 | 44 / 121 | 0.7 / 1.0 / 1.4 | 2.4 / 3.2 / 3.5 | 2.02 → 2.10 | 130.69 → 150.88 | 28.59 → 28.88 |
-| 100,000 tight | 44 / 118 | 0.6 / 0.9 / 1.1 | 2.2 / 2.7 / 3.1 | 1.97 → 2.09 | 129.36 → 145.69 | 28.53 → 28.69 |
-
-Retained heap stayed below the doubling threshold. Default renderer growth increased from roughly 12 to 20–21 MiB per session. At 100,000 edges median expansion increased from 2.1 to 2.4 ms. These single runs measure radial navigation on synthetic stars. They exclude proof latency, sustained memory growth and peak costs. Paging, truncation, burst cancellation and DOM bounds passed.
-
-The [scientific replay and captures](../experiments/inspector/README.md#layouts-and-recorded-support) used separate release views. BFO_0000040 reached entity through two recorded transitivity alternatives sharing three imported assertions. The two-hop window left one assertion unexpanded. Three hops showed six claims and four rules joined by twelve links. BFO_0000066 remained unresolved with separate release records and no displayed subclass link. The browser also checked RO navigation, relationship visibility, a synthetic shared child, a cycle and long labels. The pinned inputs supplied no positive conflict fixture. 38 kernel and console, 11 ingestion, 5 semantic and 7 inspector checks passed (61 total, including all 58 earlier controls).
+[Open the record](E-007.md#e-007-inspector-layout-replay).
 
 ### E-007 inspector memory diagnosis
 
-The [layout replay](#e-007-inspector-layout-replay) measured a cold-to-warm increase. Repeat the 100,000-edge case across ten consecutive batches in one tab to distinguish redraw churn from accumulating live state. Keep the same hub and leaf workload and forced collection. Compare equal end windows at 100 and 1,000 selections. Sample Chromium document, DOM node and JavaScript listener counts as well as retained heap and summed renderer RSS. Chromium 159.0.8154.6, existing indexes and the [browser driver](../experiments/inspector/measure.cjs) on the same host. Units are MiB.
-
-| Run | Renderer start / 100 / 1,000 | Live heap 100 → 1,000 | Nodes 100 → 1,000 | Listeners 100 → 1,000 |
-| --- | ---: | ---: | ---: | ---: |
-| Original viewer | 132.88 / 158.81 / 178.63 | 2.10 → 2.15 | 578 → 578 | 91 → 91 |
-| Reused shapes and delegated actions | 133.11 / 154.48 / 173.69 | 2.12 → 2.18 | 586 → 586 | 53 → 53 |
-
-**Diagnostic controls.** With the original client, clearing the display instead of drawing SVG reduced the total RSS increase from 45.75 to 26.19. Replacing canvas text measurement with estimated widths still yielded 42.52. A temporary fixed-response fetch substitute with the same window sizes and repeated leaf data gave 132.73 → 148.63 → 153.92. Separately, a direct Chromium debugging-pipe driver alternated the same selections with and without network event capture. On the original page the last 900 selections added 21.47 with capture and 8.69 without. After refactoring they added 18.81 with capture and 9.47 without. These short control runs point to initial rendering costs and a contribution from network instrumentation. They do not establish the owner of every resident page. No evidence of accumulating graph objects or per-navigation listeners surfaced in the sampled counts.
-
-**Other checks.** The 1,000- and 10,000-edge stars ended their first 100 selections at 2.12 MiB live JS each and 154.67 and 154.42 MiB renderer RSS respectively. Median expansion was 2.4 ms on both and 2.5 ms on the largest first batch. On the pinned BFO projection, 1,000 alternating hierarchy and justification renders of BFO_0000040 ended each even selection at four rule instances. From batch 1 to 10 the renderer rose 213.38 → 225.20, heap 2.21 → 2.25 and listener count stayed at 53. DOM counts fluctuated between 894 and 900, ending at 894. The real run used a larger viewport and comparison panels. Its absolute RSS is not directly comparable with the stars.
-
-The measured improvement is concentrated in warm-up and listener count. Browser RSS still grew after collection. These finite sessions cannot establish an indefinite ceiling or rule out native leaks. Compare steady windows at fixed viewport and instrumentation before attributing further changes to the client. All 61 Python checks and browser navigation controls passed. The four saved reference views matched byte for byte on replay.
+[Open the record](E-007.md#e-007-inspector-memory-diagnosis).
 
 ## Candidate units module
 
-**Exploratory screen only.** Prefer the [Units Ontology](https://obofoundry.org/ontology/uo.html) [base file](https://github.com/bio-ontology-research-group/unit-ontology/blob/311f3d222444fcf8adf032dfa58f3c1b55bd22af/uo-base.owl) over an immediate broad chemical import. The project is independently maintained and exercises a scientific distinction the existing adapter cannot safely flatten. No new Bronze pin or scientific admission was made.
+[Open the record](E-007.md#candidate-units-module).
 
-For the [v2026-10-12 release](https://github.com/bio-ontology-research-group/unit-ontology/releases/tag/v2026-10-12), a separate read-only RDFLib screen of 647,751 bytes (SHA-256 `eabe138c8228962e2160f7c1735cb9a3fc21e0bf257f378c4709d1d6864d107b`) found 7,352 triples, no explicit OWL imports and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the Units Ontology authors and contributors, retain the release, attribution and license links and disclose extraction changes on redistribution. The base ontology IRI ends in /uo/uo-base.owl and the version IRI ends in /uo/releases/2026-10-12/uo-base.owl. Pin and check dependencies anew for any future trial. The screening bytes were read in memory only.
+## E-008 local knowledge lifecycle
 
-**Observed.** 574 named classes, 275 also declared individuals, 592 named-class subclass pairs and 160 restrictions. No direct BFO, RO or PATO IRI dependency surfaced in the scanned terms. UO_0000008 (metre) and UO_0000015 (centimetre) both point to UO_1000008 (metre based unit), which points to UO_0000001 (length unit) and then UO_0000000 (unit). The metre also points to UO_0000045 (base unit).
+**Pre-run plan, 2026-12-31.** Under D-006 use Python 3.15, the E-007 lock, temporary SQLite registries, synthetic RDF/XML and offline kernel controls. E-007 established bounded replay. This trial adds predecessor races, corruption, interrupted staging, validation, rollback, journal retry and selective source changes. Require identical canonical full builds, complete coverage, grounded scoped routes, no silent activation, one winner per predecessor and unchanged kernel expectations. Use the E-007 cores as replay controls. Inspect official UO base files for January 16, July 31 and October 12, 2026. Check prefix factors, obsolete IDs and spelling independently of release notes. Preserve uncertainty, exclude UO from inference and record network gaps separately. No timing target.
 
-**Proposed follow-up, unrun.** Limit the initial module to those six named terms plus the anonymous structures and declared dependencies needed to inspect those edges. Pin the complete source externally and freeze a local extraction manifest with excluded references. Stop if the dependency boundary exceeds the current admission limit. Keep the full publisher graph out of the trial kernel. Compare current quarantine of mixed roles with an independently reviewed compiler view keyed by release, IRI and class versus individual role. Require a retained source correspondence for each role and no substitution of an individual for a class. Check forward length classification, failed reversal, wrong quantity kinds, a copied definition and withdrawal of the common parent. No type conversion from unit to physical object, quantity bearer or occurrence follows from labels. The absence of top-level imports leaves alignment open.
+### Local trial and controls
 
-The current classification kernel can evaluate a qualified finite class projection with supplied grounds. Treat unit designators, measurement episodes and measured magnitudes separately. Keep numerical conversion unknown until an independent exact conversion definition, dimensional compatibility, uncertainty and arithmetic checks are licensed. A general typed quantity operation, contextual membership and richer restrictions would need distinct contracts and tests. Revisit ChEBI after these controls.
+**First run, 2026-12-31 local time.** Follow the [runbook](KNOWLEDGE-OPERATIONS.md#normal-operation) with the [two pins](../experiments/e007/manifest.json) in a fresh registry. Build with PYTHONHASHSEED=17 and replay and validate with seed 91. To reproduce the removal control, save the same schema 1 lock with only the first source to an ignored file. Verify that file and use its returned lock for the second build. Activate the subset after validation, restore the original via rollback and replay the subset again.
+
+Python 3.15.2, RDFLib 7.2.1, pyparsing 3.2.5. Both seeds reproduced the original E-007 Silver file byte for byte. Its SHA-256 was `fa5ef16f58cdc0317c0effc15d4623fa3a1703f0e0e765ac0158460728ae7462`.
+
+| View | Supported | Metadata | Deferred | Review conclusions |
+| --- | ---: | ---: | ---: | ---: |
+| BFO | 122 | 252 | 641 | 121 |
+| RO | 69 | 129 | 321 | 25 |
+
+**Observed.** All 1,534 triples were accounted for. The two isolated views exposed 240 routes. Retrying the publication run returned the first receipt. The subset impact walk visited 2,162 IDs including roots and predecessor records. Three events recorded first activation, subset activation and rollback. Historical replay retained event 3 with both original cores active. Both live validation runs executed all 38 kernel controls. Editing the compiler profile during development caused an earlier registry’s replay to fail closed. The final trial used a fresh registry.
+
+**Fault controls.** [Local tests](../experiments/knowledge/test_lifecycle.py) use a temporary registry per case. Mocked successful regression receipts isolate transaction behavior. Other tests inject control failure, missing dependencies, byte corruption, conflicting requests, independent SQLite writers, interruption before activation and a lost response after commit. Recovery used process locks and the SQLite journal. Physical power loss and database corruption remain untested.
+
+### Historical Units Ontology comparison
+
+GitHub discovery succeeded for BFO and [UO](https://github.com/bio-ontology-research-group/unit-ontology/releases). Five UO releases yielded four stable publication intervals of 962.231, 6.888, 196.772 and 71.979 days. GitHub published the July tag on August 1 UTC. The RO scan hit the public API quota. The reviewed RO pin remained available offline.
+
+Acquired three complete publisher base files from resolved commits, checked Git blob identities and SHA-256, then independently fetched them again from the [review pins](../experiments/knowledge/uo-review.json) in an empty directory. Each RDF/XML graph contained 7,352 triples and zero declared imports. January lacked a license in the inspected header fields. Restrict that file to local review pending rights verification. Credit Units Ontology contributors and preserve [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for July and October.
+
+| Publisher release | Pinned base file | Original SHA-256 |
+| --- | --- | --- |
+| [v2026-01-16](https://github.com/bio-ontology-research-group/unit-ontology/releases/tag/v2026-01-16) | [8feadc3686](https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/8feadc3686020c87a862b375c7d22a5f34d8fb39/uo-base.owl) | `9e00af47cc51fcb2b017014f3ee58d5292b80a3fdb1e0a70672ac45904f887dc` |
+| [v2026-07-31](https://github.com/bio-ontology-research-group/unit-ontology/releases/tag/v2026-07-31) | [c706cc712a](https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/c706cc712ae884d72642bb2b70f917e37511f269/uo-base.owl) | `09e665d10a57825cee7dacf7670799c80cc11d19f60a93e810a76d7f0593be2b` |
+| [v2026-10-12](https://github.com/bio-ontology-research-group/unit-ontology/releases/tag/v2026-10-12) | [311f3d2224](https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/311f3d222444fcf8adf032dfa58f3c1b55bd22af/uo-base.owl) | `eabe138c8228962e2160f7c1735cb9a3fc21e0bf257f378c4709d1d6864d107b` |
+
+**January → July.** The report flagged 16 affected terms including header context and four new named subjects. No named subjects disappeared. The files confirmed these changes from the [July notes](https://github.com/bio-ontology-research-group/unit-ontology/releases/tag/v2026-07-31).
+
+- UO:0000297 and UO:0000298 changed their factors from thousand and hundred to thousandth and hundredth. The identifiers and labels survived.
+- UO:0010009 changed its label from milli to millidalton. Its definition now describes a thousandth of a dalton. Matching only the old label would conflate it with the prefix.
+- UO:0010048 already carried a true deprecation flag in January. July added the obsolete label and IAO:0100001 replacement pointing to UO:0000039. The old subclass edge to UO:0000006, enumerated equivalence and named individual declaration disappeared. Keep the old structure for historical interpretation. Review the replacement’s scope before reuse.
+
+**July → October.** Four affected terms, zero named additions or removals. The one changed named definition was UO:0000326 (centiMorgan). Its spelling correction agrees with the [October notes](https://github.com/bio-ontology-research-group/unit-ontology/releases/tag/v2026-10-12). Annotation structures also changed. Equal triple counts masked both sets of changes.
+
+**Limits and negative results.** Two early comparison runs were interrupted during expensive anonymous graph work. Canonicalizing connected anonymous components separately and preserving multiplicities made these comparisons tractable. No result establishes equivalence of the full theories, conversion validity or scientific admission. No UO claims entered a kernel view. Continue with the [role-separated study](E-007.md#candidate-units-module).
+
+### Final regression check
+
+On the same local checkout, standard discovery under `tests` passed 38/38. The E-007 ingestion, semantic comparison, inspector and lifecycle suites passed 44/44 combined, including 21 lifecycle checks. Both checks used the pinned E-007 packages. The [offline operator example](KNOWLEDGE-OPERATIONS.md#normal-operation) also ran as separate CLI processes against a fresh temporary directory through event 3. The control in this second walkthrough reused both cores to isolate event lineage. The first trial used a one-core successor. Both ended with the original active manifest.

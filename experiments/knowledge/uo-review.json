@@ -1,0 +1,53 @@
+[
+  {
+    "attribution": "Units Ontology authors and contributors",
+    "commit": "8feadc3686020c87a862b375c7d22a5f34d8fb39",
+    "format": "xml",
+    "git_blob": "1b409256a136d0e388829a9469a7edd4d734453e",
+    "imports": [],
+    "license": null,
+    "name": "uo",
+    "ontology": "http://purl.obolibrary.org/obo/uo/uo-base.owl",
+    "published": "2026-01-16T13:33:59Z",
+    "release": "v2026-01-16",
+    "scope": "restricted-local-review",
+    "sha256": "9e00af47cc51fcb2b017014f3ee58d5292b80a3fdb1e0a70672ac45904f887dc",
+    "url": "https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/8feadc3686020c87a862b375c7d22a5f34d8fb39/uo-base.owl",
+    "variant": "base",
+    "version": "http://purl.obolibrary.org/obo/uo/releases/2026-01-16/uo-base.owl"
+  },
+  {
+    "attribution": "Units Ontology authors and contributors",
+    "commit": "c706cc712ae884d72642bb2b70f917e37511f269",
+    "format": "xml",
+    "git_blob": "be68573fd5025e01f1f65e8c3c9fae08601f0c4d",
+    "imports": [],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "uo",
+    "ontology": "http://purl.obolibrary.org/obo/uo/uo-base.owl",
+    "published": "2026-08-01T08:05:30Z",
+    "release": "v2026-07-31",
+    "scope": "review-only",
+    "sha256": "09e665d10a57825cee7dacf7670799c80cc11d19f60a93e810a76d7f0593be2b",
+    "url": "https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/c706cc712ae884d72642bb2b70f917e37511f269/uo-base.owl",
+    "variant": "base",
+    "version": "http://purl.obolibrary.org/obo/uo/releases/2026-07-31/uo-base.owl"
+  },
+  {
+    "attribution": "Units Ontology authors and contributors",
+    "commit": "311f3d222444fcf8adf032dfa58f3c1b55bd22af",
+    "format": "xml",
+    "git_blob": "6e6f5c5fe48b919c61b0ce2cdf6899a8584767a5",
+    "imports": [],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "uo",
+    "ontology": "http://purl.obolibrary.org/obo/uo/uo-base.owl",
+    "published": "2026-10-12T07:35:03Z",
+    "release": "v2026-10-12",
+    "scope": "review-only",
+    "sha256": "eabe138c8228962e2160f7c1735cb9a3fc21e0bf257f378c4709d1d6864d107b",
+    "url": "https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/311f3d222444fcf8adf032dfa58f3c1b55bd22af/uo-base.owl",
+    "variant": "base",
+    "version": "http://purl.obolibrary.org/obo/uo/releases/2026-10-12/uo-base.owl"
+  }
+]
