@@ -6,11 +6,11 @@ Authoritative operational entry point. **Objective** — investigate whether exp
 
 **Active milestone M-03 · In progress.** Verify scientific knowledge compiled for the finite kernel under [D-005](DECISIONS.md#d-005--foundational-world-model-research). The local lifecycle tangent is closed. Scientific work resumed with E-009.
 
-**Active task** — review the [E-010 pre-run contract](EXPERIMENTS.md#e-010-quantities-and-exact-conversions) proposed after the [pipeline discussion](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d). Draft saved. Approval, implementation and execution are pending.
+**Active task** — owner review of the revised [E-010 contract](EXPERIMENTS.md#e-010-quantities-and-exact-conversions) following the [pipeline review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d). Draft only. Implementation and execution are pending.
 
 ## Next action
 
-Review the [correction test](EXPERIMENTS.md#correction-and-dependency-test) and [acceptance criteria](EXPERIMENTS.md#justification-and-acceptance-criteria) against [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries). Confirm the evidence required to reopen and reapprove the centimetre mapping, the length-only scope and uncertainty limits. Record requested revisions or explicit approval. Await implementation authorization before coding or running E-010.
+Review the [dispositions](EXPERIMENTS.md#evaluation-dispositions), [reuse and correction sequence](EXPERIMENTS.md#correction-and-dependency-test) and [acceptance criteria](EXPERIMENTS.md#justification-and-acceptance-criteria). Confirm the synthetic fixture, measurement boundaries and authority to approve revision-specific mappings. Record revisions or explicit approval. Await separate authorization before implementation or execution. [Q-015](OPEN-QUESTIONS.md#q-015--ontology-boundaries) remains open beyond this trial.
 
 **Resume boundary.** All three slices excluded the corrected definition. Class paths survived across releases, and withdrawing the shared parent reduced warranted pairs from ten to four per view. Numerical conversion remains unlicensed. Keep the two-core baseline separate from these temporary views.
 
