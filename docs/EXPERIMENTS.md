@@ -17,6 +17,7 @@ Experiment register for [Cognitive Constructs](../README.md). See [execution rec
 | E-009 | [Role-separated units](#e-009-role-separated-units) | Bounded run | Five premises yielded ten class judgments in each view. Six lost support after withdrawal. |
 | E-010 | [Quantities and exact conversions](#e-010-quantities-and-exact-conversions) | Bounded run | [Automated review](#e-010-first-local-run) blocked January, admitted July and October and prevented stale conversions. |
 | E-011 | [Reusable scientific Silver](#e-011-reusable-scientific-silver) | Bounded run | [Revision and replay](#e-011-offline-release-check) across three historical views. |
+| E-012 | [Measurements, precision and uncertainty](#e-012-measurements-precision-and-uncertainty) | Passed in scope | [Offline results](#e-012-offline-results) for private synthetic reports and a persisted metrology extension. |
 
 ## Recording a run
 
@@ -613,3 +614,40 @@ The [revision controls](../experiments/knowledge/science/revision.py) ran 29 pre
 | Historical registry object bytes | 63,820,552 bytes |
 
 The conversion profile and ledger directly support fresh SI decisions. The system still needs reviewed correspondence and syntax rules for genuinely new representations. Persisted records should drive that investigation before the next acquisition.
+
+## E-012 measurements, precision and uncertainty
+
+### E-012 initial contract
+
+**Pre-run plan, 2027-01-01 UTC.** M-03. Test whether a reusable metrology interpretation supports exact changes of representation, scoped comparison and reversible evidence review while preventing extra certainty from arithmetic. Use E-011 event 5 offline with the E-007 Python dependencies and a separate local registry for metrology. Replicate E-010 to check shared arithmetic and E-011 consumption to detect baseline drift. Inspect the kernel’s finite support and audit contracts before binding. Keep fictional observations, expected results and checks outside the compiler.
+
+**Scope.** Pin BIPM, JCGM VIM, GUM and the locked QUDT records. Distinguish definitions, scoped mappings, event, report and assertion. Withhold unsupported methods, statistical models, nonlinear and offset conversions. Require explicit complete inputs, sensitivities, context and covariance before propagating a standard uncertainty. Hold out signed current. Refuse unlicensed units.
+
+**Independent controls fixed before evaluation.** A rod report of 12.30 cm with standard uncertainty 0.05 cm and resolution 0.01 cm gives 123/1000 m, 1/2000 m and 1/10000 m respectively. An expanded uncertainty of 0.10 cm at k = 2 scales to 1/1000 m at unchanged k. [12.25, 12.35] cm maps to [49/400, 247/2000] m. Preserve lexical form. −250 mA gives −1/4 A. Negative physical extent or uncertainty, reversed bounds, zero denominator, mismatched kind or invalidated permission must produce no number. For uncertainties 3 and 4 in common units, the difference variance is 25 with declared covariance 0 and 13 with covariance 6. Missing grounds withhold combined uncertainty.
+
+Exercise statistical overlap without equality, separation without logical contradiction, disjoint guaranteed exclusions and tolerance limits. Check two origins, duplicates, dependence, missing conditions, times, precision and missing uncertainty. Revoke and restore calibration and event evidence. Switch the prefix dependency between January and July and require no stale output. Retain historical proof and distinguish resource interruption from absent support.
+
+**Gate.** Require independent expected answers and exact arithmetic. Count all unexpected outputs, unjustified conclusions, false precision or accuracy, duplicate votes and stale reuse. Require zero in each category, identical offline replay at hash seeds 17 and 91 in separate processes, traceable grounds, unchanged parent objects and passing prior controls. Record empirical inputs separately from admitted scientific operations and synthetic fixtures. Document errors before any justified retry.
+
+### E-012 integration probes
+
+**Before rerunning the gate.** A direct import probe outside the registry run encountered the staging guard. Use the normal lifecycle. A prototype bound all three local references and both historical scopes. The private checks exposed explanation-key drift and a mismatched lower endpoint in the initial test generator. Set the left interval to [12, 13] against [12, 15], giving [−3, 1] under subtraction as required by the frozen expectation. Keep the original answers fixed. The offline gate below used the corrected input.
+
+### E-012 offline results
+
+**Passed within the registered scope, 2027-01-01 UTC.** Following [D-010](DECISIONS.md#d-010--measurement-priority), compile an explicitly addressed extension of [E-011 event 5](#e-011-binding-and-final-registry). [Replay instructions](../experiments/knowledge/metrology/README.md) · [Interpretation](FOUNDATIONAL-WORLD-MODEL.md#measurement-interpretation) · [Independent expectations](../experiments/e012/expectations.json) · [Checks](../experiments/e012/controls.py)
+
+| Layer | Observed scope |
+| --- | --- |
+| Bronze | Three complete local publisher PDFs, verified by [size and SHA-256](../experiments/knowledge/metrology/pins.json). Reused the parent’s BIPM tables and QUDT 3.5.5 evidence. |
+| Silver | 41 located interpretations (30 VIM, 10 GUM, one amendment), 27 scoped relations and 10 QUDT schema correspondences checked against the stored ledger. Nine correspondences for context, one deferred. |
+| Eligible | Four local rules for scaling, evidence, comparison and difference. Six parent base-kind scopes, with each conversion still subject to the original kind-specific grant. |
+| Observations | [Two synthetic reports](../experiments/e012/reports.json) of two events plus private variants and copies. No empirical acquisition or foundational publication of reports. |
+
+**Observed.** 85/85 dispositions matched. Twelve arithmetic or model results and eleven supported readings passed. All 62 other cases withheld a result number. Zero unexpected conclusions, invented precision or accuracy claims, duplicate independent votes, unauthorized numbers or stale answers in these controls. Exact examples include 12.30 cm → 123/1000 m with standard uncertainty 1/2000 m and resolution 1/10000 m. Signed current gave −1/4 A. For standard inputs 3 and 4, explicit covariances 0 and 6 gave difference variances 25 and 13. Declared hard enclosures yielded [−3, 1] for the difference. Separated statistical intervals stayed undecided. Disjoint guaranteed enclosures produced conflict.
+
+**Revision.** Copies and shared chains failed the independence gate. Missing conditions and failed calibration withheld support. Auditing the certificate or report removed its current support, preserved history and left the other witness usable. Reinstatement recovered support. Interrupted evaluation remained incomplete. A changed catalog and a receipt used outside its parent were refused. Separate offline consumers of events 1, 2 and 5 returned unknown, 123/1000 m and 123/1000 m for the same centimetre report. The unaffected prefix remained usable under event 1. These are versioned reads with recomputation. No live switch of the verified parent was required.
+
+**Reproduction.** The first corrected runs agreed. Readability cleanup and binding the request adapter changed the compiler fingerprint, so we rebuilt into clean local registries `.e007/e012/verified17` and `verified91` with hash seeds 17 and 91. Both produced Silver `04316e58447a6b0e01877a39349e74ef49839048e84bad0748431b838e01cb55` and byte-identical sorted answer and explanation logs (SHA-256 `b174986b504be2d4c69c997c5b8d20ef5ad71679e4d4bb6037765b9a337b6ff9`). A separate reader explained VIM 2.15 and evaluated caller data. The parent stayed at event 5. The 38 existing kernel and console checks and 53 pipeline, inspector, lifecycle and unit checks passed. E-010’s 162-query log and the full E-011 matrix (55 licensed, 17,615 withheld) each matched their prior file byte for byte. The E-011 audit retained 55 eligible, 2,886 deferred and four unknown units.
+
+**Limits.** Declared lineage can hide coordination. A certificate, covariance or completeness statement is supplied testimony. These checks establish conditional behavior on synthetic inputs. Real instrument validation, empirical calibration, nonlinear propagation, automatic covariance estimation, population inference and publication remain open.

@@ -1,0 +1,23 @@
+{
+  "length": {"value":"123/1000","standard":"1/2000","resolution":"1/10000","expanded":"1/1000","interval":["49/400","247/2000"]},
+  "signed":{"value":"-1/4","standard":"1/100","resolution":"1/1000","interval":["-3/10","-1/5"]},
+  "variance": {"0":"25","6":"13","-6":"37","12":"1","-12":"49"},
+  "enclosures":{"intersect":["12","13"],"difference":["-3","1"]},
+  "distinctions": {
+    "statistical overlap":"undetermined",
+    "statistical separation":"undetermined",
+    "tolerance":"requirement",
+    "disjoint hard bounds":"conflict",
+    "different time":"incompatible",
+    "different bearer":"incompatible",
+    "missing conditions":"unknown",
+    "copy":"dependent",
+    "shared chain":"dependent",
+    "unspecified lineage":"unknown",
+    "independent":"independent",
+    "failed calibration":"unknown",
+    "withdrawn":"unknown",
+    "reinstated":"supported",
+    "budget":"incomplete"
+  }
+}

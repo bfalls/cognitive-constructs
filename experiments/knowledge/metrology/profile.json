@@ -1,0 +1,312 @@
+{
+  "scope": "local-measurement/1",
+  "domains": {
+    "Length": "extent",
+    "Mass": "extent",
+    "Time": "duration",
+    "ElectricCurrent": "signed-direction",
+    "AmountOfSubstance": "extent",
+    "LuminousIntensity": "extent"
+  },
+  "links": {
+    "measurand": {
+      "specifies": [
+        "quantity",
+        "kind"
+      ]
+    },
+    "measurement": {
+      "targets": [
+        "measurand"
+      ],
+      "uses": [
+        "method",
+        "instrument"
+      ]
+    },
+    "result": {
+      "associated": [
+        "reading",
+        "uncertainty"
+      ]
+    },
+    "reading": {
+      "specializes": [
+        "value"
+      ]
+    },
+    "value": {
+      "expressed_with": [
+        "number",
+        "unit"
+      ]
+    },
+    "method": {
+      "distinguished_from": [
+        "procedure"
+      ]
+    },
+    "precision": {
+      "depends_on": [
+        "method"
+      ],
+      "distinct_from": [
+        "trueness",
+        "accuracy",
+        "resolution"
+      ]
+    },
+    "error": {
+      "requires_reference_for": [
+        "reading"
+      ]
+    },
+    "uncertainty": {
+      "distinct_from": [
+        "error",
+        "resolution",
+        "precision"
+      ]
+    },
+    "standard": {
+      "specializes": [
+        "uncertainty"
+      ]
+    },
+    "combined": {
+      "specializes": [
+        "standard"
+      ]
+    },
+    "expanded": {
+      "depends_on": [
+        "combined",
+        "coverage-factor"
+      ]
+    },
+    "coverage-interval": {
+      "associated": [
+        "coverage-probability"
+      ]
+    },
+    "calibration": {
+      "distinct_from": [
+        "traceability"
+      ]
+    },
+    "traceability": {
+      "requires": [
+        "traceability-chain"
+      ]
+    },
+    "compatibility": {
+      "requires": [
+        "uncertainty"
+      ]
+    }
+  },
+  "terms": {
+    "Quantity": [
+      "quantity",
+      "Class"
+    ],
+    "QuantityKind": [
+      "kind",
+      "Class"
+    ],
+    "QuantityValue": [
+      "value",
+      "Class"
+    ],
+    "Unit": [
+      "unit",
+      "Class"
+    ],
+    "numericValue": [
+      "number",
+      "AnnotationProperty"
+    ],
+    "hasQuantityKind": [
+      "kind",
+      "QuantityKind"
+    ],
+    "hasUnit": [
+      "unit",
+      "Unit"
+    ],
+    "quantityValue": [
+      "value",
+      "QuantityValue"
+    ],
+    "standardUncertainty": [
+      "standard",
+      "decimal"
+    ],
+    "relativeStandardUncertainty": [
+      "standard",
+      "double"
+    ]
+  },
+  "rules": {
+    "scale": {
+      "uses": [
+        "quantity",
+        "kind",
+        "unit",
+        "number",
+        "value",
+        "measurement",
+        "measurand",
+        "result",
+        "reading",
+        "instrument",
+        "method",
+        "procedure",
+        "resolution",
+        "standard",
+        "expanded",
+        "uncertainty",
+        "expansion",
+        "presentation",
+        "precision",
+        "repeatability",
+        "accuracy",
+        "error"
+      ],
+      "requires": [
+        "same kind",
+        "exact licensed positive linear ratio",
+        "event context",
+        "nonnegative widths",
+        "direction convention for signed current"
+      ],
+      "licenses": "Change the representation of a report while retaining its event and original wording."
+    },
+    "comparison": {
+      "uses": [
+        "measurand",
+        "measurement",
+        "precision",
+        "accuracy",
+        "trueness",
+        "error",
+        "resolution",
+        "compatibility",
+        "coverage-limit",
+        "coverage-factor",
+        "coverage-probability",
+        "coverage-interval",
+        "uncertainty"
+      ],
+      "requires": [
+        "same measurand",
+        "same time and conditions",
+        "eligible evidence",
+        "explicit guaranteed bounds for incompatibility"
+      ],
+      "licenses": "Compare reported estimates and declared intervals within one scope."
+    },
+    "evidence": {
+      "uses": [
+        "result",
+        "calibration",
+        "traceability",
+        "traceability-chain",
+        "reading",
+        "repeatability",
+        "precision"
+      ],
+      "requires": [
+        "eligible reports",
+        "accounted origins",
+        "current calibration",
+        "revision check"
+      ],
+      "licenses": "Identify support for an observation and independent reporting under the local evidence policy.",
+      "limitations": [
+        "No traceability certificate inferred",
+        "No numerical accuracy rating",
+        "Repeated representations share an event"
+      ]
+    },
+    "difference": {
+      "uses": [
+        "difference-model",
+        "correlated-inputs",
+        "covariance-law",
+        "correlation-warning",
+        "standard",
+        "combined",
+        "nonlinear-models"
+      ],
+      "requires": [
+        "complete linear model",
+        "comparable distinct events",
+        "two standard uncertainties",
+        "explicit covariance in squared result units",
+        "matching measurand digest and explicit covariance in the target unit squared"
+      ],
+      "licenses": "Compute the variance of a difference subject to the supplied model.",
+      "sensitivity": [
+        "1",
+        "-1"
+      ],
+      "model": "x-y"
+    }
+  },
+  "defer": {
+    "replicate-variance": "No statistical sample design.",
+    "uncorrelated-law": "No inferred zero covariance.",
+    "choice-of-factor": "No automatic coverage factor.",
+    "relativeStandardUncertainty": "Relative uncertainty is not a unit-bearing absolute width.",
+    "permissible-error": "A specification limit alone gives no observation."
+  },
+  "interpretation": {
+    "quantity": "A property whose magnitude can be expressed relative to a reference.",
+    "kind": "Common character of quantities suitable for a defined comparison.",
+    "unit": "Agreed reference of a specified kind used in expressing a quantity.",
+    "value": "Number and reference together expressing a magnitude.",
+    "number": "Numerical component relative to the selected reference.",
+    "measurement": "Procedure producing values attributed to a specified property.",
+    "measurand": "Quantity intended to be measured, including defining conditions.",
+    "method": "General organization of the operations used for measurement.",
+    "procedure": "Detailed instructions for realizing the measurement.",
+    "result": "Attributed values and accompanying information about their evaluation.",
+    "reading": "Measured quantity value attributed to the measurand in a report.",
+    "accuracy": "Qualitative closeness to a true value. A display digit count gives no such warrant.",
+    "trueness": "Agreement of a limiting repeat average with a reference.",
+    "precision": "Agreement of repeated values under specified conditions. A single display cannot establish it.",
+    "error": "Measured value less a specified reference value, with its sign.",
+    "repeatability": "Precision under repeatability conditions.",
+    "uncertainty": "Parameter describing dispersion of values attributed to a measurand, conditional on available information.",
+    "standard": "Uncertainty represented as a standard deviation.",
+    "combined": "Standard uncertainty obtained from a stated input model.",
+    "expanded": "Combined standard uncertainty multiplied by a declared coverage factor.",
+    "coverage-interval": "Interval assigned a stated coverage probability on specified information.",
+    "coverage-probability": "Probability for a stated coverage interval and basis.",
+    "coverage-factor": "Dimensionless multiplier greater than unity for expanded uncertainty.",
+    "calibration": "Relation from reference indications and uncertainties to use of the device under specified conditions.",
+    "traceability": "Result property requiring a documented calibration chain to a reference with uncertainty contributions.",
+    "traceability-chain": "Connected sequence of measurement standards and calibrations.",
+    "compatibility": "Agreement assessed relative to uncertainty in a difference and a chosen criterion.",
+    "instrument": "Device used in making a measurement.",
+    "resolution": "Smallest input change distinguishable by the measuring system in context.",
+    "permissible-error": "Specified extreme error limit under defined conditions.",
+    "difference-model": "Identify the output function and every relevant input before propagating uncertainty.",
+    "replicate-variance": "Evaluating scatter from a sample needs a defensible repeated-observation design.",
+    "uncorrelated-law": "The variance sum requires absent correlation to be justified.",
+    "correlated-inputs": "Correlated input estimates require joint treatment.",
+    "covariance-law": "Include the signed cross term with both sensitivities and the covariance.",
+    "correlation-warning": "Shared inputs and standards can couple results.",
+    "expansion": "An expanded uncertainty is a scaled standard uncertainty.",
+    "coverage-limit": "Coverage statements depend on a model. A numerical span alone is insufficient.",
+    "choice-of-factor": "The factor depends on intended coverage and available distributional information.",
+    "presentation": "Retain lexical reporting detail. Exact internal transformations do not improve observations.",
+    "nonlinear-models": "The amendment addresses significant nonlinearities. This profile defers them."
+  },
+  "intervals": {
+    "guaranteed": "conditional enclosure",
+    "tolerance": "requirement only",
+    "statistical": "reported coverage, never exhaustive"
+  }
+}

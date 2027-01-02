@@ -26,6 +26,8 @@ Resolve the following before treating any axiom set as established:
 
 ## Q-002 — Evidence eligibility and acceptance
 
+[E-012](EXPERIMENTS.md#e-012-offline-results) · Can independent records substantiate declared calibration, common influences and budget completeness when the reporting chain omits a shared dependency?
+
 - [E-003](EXPERIMENTS.md#e-003-consensus-independence-test) now checks declared upstream overlap and late reattribution. How can independent checks expose concealed dependence? How should a checker revise one report’s upstream set while retaining history and preventing an obsolete attribution from returning on audit reversal?
 
 **Status:** Open operational semantics. Automated provisional acceptance is an [accepted direction](DECISIONS.md#d-003--automated-learning-with-evidence-based-revision-protection); [EP-001–EP-005](AXIOMS.md#provisional-evidence-acceptance-policies) remain drafts related to A-001 through A-005.
@@ -145,6 +147,8 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 
 ## Q-012 — Scientific compilation and reuse
 
+[E-012](EXPERIMENTS.md#e-012-offline-results) · Can a second reader invalidate only affected metrology rules across a changed clause or interpretation and reproduce a clean rebuild?
+
 **Open.** Which [E-007](E-007.md#e-007-initial-ingestion-and-evaluation) mappings preserve entailment under local conflict? Which unsupported axioms invalidate a module boundary? How can a bounded lookup demonstrate coverage of new opposition and preserve all sufficient alternatives? What scale warrants persistent indexes, and which licensing constraints limit reproducibility?
 
 ## Q-013 — Research and task applicability
@@ -156,6 +160,8 @@ Answers should lead to a revised draft or an explicit adoption decision supporte
 **Open.** Under the [storage proposal](STORAGE-ARCHITECTURE.md), which index can certify opposing coverage after a newly discovered origin link? What freshness and rollback rules should govern disconnected readers after a critical correction? How should expert review, public challenges and disclosure restrictions interact? Which measured workload would justify moving beyond local persistence, and which percentile should govern each target?
 
 ## Q-015 — Ontology boundaries
+
+[E-012](EXPERIMENTS.md#e-012-offline-results) · Which QUDT correspondences preserve distinctions among a reported value, an observation and a measurement result across publishers?
 
 **Partially investigated.** The [occurs in review](E-007.md#occurs-in-review) leaves 0000066 unresolved across releases. What verified context model allows temporally qualified part chains? Can a boundary or coextensive region discriminate between the two readings? [E-009](EXPERIMENTS.md#e-009-role-separated-units) isolated class slots while retaining individual provenance. Which external restrictions, prefix versions and independent dimensional evidence must be checked before arithmetic? How can a dependency change reopen conversion review even when the extracted class graph is isomorphic?
 

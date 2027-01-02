@@ -10,6 +10,17 @@ The Foundational World Model supplies inherited concepts and evaluated domain kn
 
 Distinguish a proof relative to axioms, an exact definition such as a metre expressed in centimetres, a revisable empirical classification, and a model prediction conditional on pressure, composition and measurement regime. A measurement expressed in exact units can still be uncertain. A water phase claim needs conditions. A formal consistency check cannot establish empirical accuracy.
 
+### Measurement interpretation
+
+[E-012](EXPERIMENTS.md#e-012-offline-results) binds a reviewed local interpretation to one scientific release. The [VIM](https://doi.org/10.59161/jcgm200-2012) supplies vocabulary. The [GUM](https://doi.org/10.59161/jcgm100-2008e) and [amendment](https://doi.org/10.59161/jcgm100-amd-2026) constrain the model. [BIPM SI tables and scoped QUDT records](EXPERIMENTS.md#e-011-evidence-and-limits) provide the conversion basis and schema context. Each [clause](../experiments/knowledge/metrology/anchors.json) has a publisher, location and artifact. [Local relationships and permissions](../experiments/knowledge/metrology/profile.json) carry separate justification. Schema correspondence alone grants no calculation.
+
+A measurand identifies a particular property of a bearer under stated conditions and orientation. A reported quantity value pairs a numerical expression with a unit. An event identifies when and how the property was measured. Several statements can report one event. Preserve the original statement, reporter, dependencies, procedure, instrument and calibration chain alongside each derived view. Keep this testimony within the caller’s evidence scope.
+
+- A change of unit scales values, reference differences and endpoints by the licensed positive ratio. Widths and resolution scale by its magnitude. Factors and stated coverage retain their meaning. Preserve missing fields. Signed current needs a direction. A nonnegative extent can still have a negative difference from a reference.
+- Precision here records a reported replicate dispersion with conditions and count. Resolution describes the instrument. Accuracy is qualitative. A reported difference uses the supplied reference. None implies a known true value. Keep standard and expanded uncertainty distinct. Exact rational representation preserves the stated number without improving the measurement.
+- Compare the same measurand, conditions, direction, instant and procedure in a common unit. Only warranted closed enclosures license guaranteed intersection, subtraction or exclusion. Coverage intervals describe statistical overlap or separation. Tolerance limits express requirements. Overlap never establishes equality.
+- For the linear difference x − y, require the scoped report pair, complete stated budget, sensitivities (+1, −1), assumptions and explicit feasible covariance in squared output units. GUM §5.2 gives variance u₁² + u₂² − 2 cov(x,y). Retain an irrational standard uncertainty as a symbolic root. Zero covariance needs its own declaration. Shared origins need explicit treatment. The model remains conditional on supplied evidence.
+
 ### Research sources and their limits
 
 These are candidate inputs and primary references. Check each specific artifact, release, dependency and redistribution license at acquisition. A project homepage alone cannot pin a build.

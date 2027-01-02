@@ -60,3 +60,9 @@ Record accepted choices that affect future research or implementation, with enou
 **Accepted direction.** The owner instructed M-03 to integrate reusable, versioned scientific knowledge into the Foundational World Model and authorized automated evaluation, local implementation and execution. Keep prior experiments as controls and use [D-003](#d-003--automated-learning-with-evidence-based-revision-protection), D-005, D-006 and D-008 for revision, scope and publication. Extend automated review to supported SI base kinds in [E-011](EXPERIMENTS.md#e-011-reusable-scientific-silver). Scientific eligibility requires evidence for the specific operation.
 
 **Basis.** Owner agreement in [Knowledge Pipeline Review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d) after E-010 and the current explicit implementation instruction. Per-experiment compilation had left prior numerical evidence unavailable to fresh readers.
+
+## D-010 — Measurement priority
+
+**Accepted direction.** The owner moved M-03 to measurements, precision and uncertainty. [E-012](EXPERIMENTS.md#e-012-measurements-precision-and-uncertainty) builds on the [E-011 research release](EXPERIMENTS.md#e-011-binding-and-final-registry) under D-003, D-006 and D-009. The [minute and hour extension](STATUS.md#blockers-and-deferred-work) is deferred with its earlier resume step. Measurement evaluation can proceed independently.
+
+**Basis.** [Knowledge Pipeline Review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d) and the current owner instruction authorize bounded implementation and automated evaluation. Specific metrology interpretations remain subject to evidence.

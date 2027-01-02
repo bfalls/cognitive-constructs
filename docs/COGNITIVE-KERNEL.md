@@ -32,6 +32,10 @@ Supply the full declared dependencies externally. Two separately named feeds can
 
 The [E-007 adapter](../experiments/e007/bridge.py) exercises a finite, explicitly admitted subclass fragment under one interpretation per view. External IRIs identify child subjects and parameterize parent predicates. Premises refer to release-specific evidence and applicable rule instances. [Observed coverage](E-007.md#e-007-initial-scientific-ingestion) is limited to this fragment. Typed instance assertions, property context and anonymous restrictions remain outside this bridge. Compare any future indexed evaluation with complete rebuilding over the same inputs. The [task controller](ACTIVE-KNOWLEDGE-ACQUISITION.md#responsibilities-above-the-kernel) would supply new evidence through authorized revisions. Incomplete work cannot license an answer from an older snapshot.
 
+### Measurement evidence in the first slice
+
+The [E-012 adapter](../src/metrology/evidence.py) submits scoped report and calibration claims to the existing finite kernel. A usable report requires a current witness and its applicable dependencies. Copies retain their parent. Joint support requires distinct declared origins and disjoint dependency routes. This policy cannot detect concealed dependence or establish statistical independence. Audits change eligibility at a revision while preserving earlier explanations. An unfinished search stays incomplete. Arithmetic consumes a separate [scientific license](FOUNDATIONAL-WORLD-MODEL.md#measurement-interpretation). These [bounded results](EXPERIMENTS.md#e-012-offline-results) leave the general evidence policy open.
+
 ## Provably correct cognitive constructs
 
 A central inspiration is James Martin's book *System Design from Provably Correct Constructs: The Beginnings of True Software Engineering* (Prentice-Hall, ISBN 013881483X). Barnaby remembers owning the edition whose cover depicts a fantastical painting, as shown in the photograph shared during the original discussion.

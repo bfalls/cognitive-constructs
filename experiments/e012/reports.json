@@ -1,0 +1,116 @@
+[
+  {
+    "id": "a",
+    "property": {
+      "bearer": "sample-R",
+      "property": "span",
+      "kind": "Length",
+      "conditions": [
+        [
+          "position",
+          "horizontal"
+        ],
+        [
+          "environment",
+          "bench-1"
+        ]
+      ]
+    },
+    "event": {
+      "id": "event-a",
+      "time": 10,
+      "instrument": "gauge-A",
+      "method": "contact",
+      "procedure": "bench-length-v1"
+    },
+    "reading": {
+      "value": "12.30",
+      "unit": "cm"
+    },
+    "provenance": {
+      "reporter": "lab-a",
+      "origin": "upstream-a",
+      "dependencies": [
+        "artifact-a"
+      ],
+      "issued": 12
+    },
+    "calibration": {
+      "certificate": "A",
+      "instrument": "gauge-A",
+      "method": "contact",
+      "start": 0,
+      "end": 20,
+      "source": "certifier-a",
+      "traceability": [
+        "reference-a"
+      ],
+      "passed": true
+    },
+    "resolution": "0.01",
+    "uncertainty": {
+      "mode": "standard",
+      "width": "0.05"
+    },
+    "interval": {
+      "role": "guaranteed",
+      "low": "12.25",
+      "high": "12.35",
+      "basis": "conditional hard enclosure stipulated for this synthetic case"
+    }
+  },
+  {
+    "id": "b",
+    "property": {
+      "bearer": "sample-R",
+      "property": "span",
+      "kind": "Length",
+      "conditions": [
+        [
+          "position",
+          "horizontal"
+        ],
+        [
+          "environment",
+          "bench-1"
+        ]
+      ]
+    },
+    "event": {
+      "id": "event-b",
+      "time": 10,
+      "instrument": "gauge-B",
+      "method": "contact",
+      "procedure": "bench-length-v1"
+    },
+    "reading": {
+      "value": "123000",
+      "unit": "MicroM"
+    },
+    "provenance": {
+      "reporter": "lab-b",
+      "origin": "upstream-b",
+      "dependencies": [
+        "artifact-b"
+      ],
+      "issued": 13
+    },
+    "calibration": {
+      "certificate": "B",
+      "instrument": "gauge-B",
+      "method": "contact",
+      "start": 0,
+      "end": 20,
+      "source": "certifier-b",
+      "traceability": [
+        "reference-b"
+      ],
+      "passed": true
+    },
+    "resolution": "500",
+    "uncertainty": {
+      "mode": "standard",
+      "width": "250"
+    }
+  }
+]
