@@ -1,0 +1,39 @@
+[hidden] {display:none!important}
+#tools {display:flex;flex-wrap:wrap;padding:6px 16px;background:#14373e;gap:4px}
+#tools button {background:transparent;color:#ecf9f9;border:none;font-weight:550;font-size:14px}
+#tools button:is(:hover,[aria-pressed=true]),#desk .primary {background:#096e69;color:white}
+main :is(aside,section) {height:calc(100vh - 140px)}
+#desk {display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 104px);overflow-wrap:anywhere}
+#desk :is(button,input,textarea,select) {text-align:left;white-space:normal;max-width:100%}
+#desk button {margin:3px 5px 3px 0}
+#rail {border-right:1px solid #cededd;padding:20px;background:#e9f0ef}
+#rail button,#epoch {display:block;width:100%;margin:5px 0}
+#rail small,#scope {margin:10px 0}
+#sheet {padding:22px clamp(12px,4vw,60px);width:min(1100px,100%);background:white}
+#prompt {display:flex;gap:8px;align-items:center}
+#command {flex:1;min-width:0;font:16px ui-monospace,monospace;padding:11px}
+#examples button,#recent button {font-size:13px;background:transparent;border:none;color:#006761}
+#desk summary {cursor:pointer;color:#09645f;font-weight:600;padding:6px 0}
+#desk details {padding-left:12px;border-left:2px solid #d7e6e4;margin:5px 0}
+#desk details div {padding:4px}
+#desk small {color:#516870;display:block}
+#desk article {border-bottom:1px solid #d9e4e4;padding:10px 0}
+#answer,#feedback {margin-top:16px}
+#answer>h2 {font-size:22px}
+#answer p {white-space:pre-wrap;color:#26414a;font-size:15px}
+#feedback {color:#95461f}
+#reports fieldset {margin:14px 0;padding:16px;min-width:0;border:1px solid #ccd8da;border-radius:7px}
+#reports legend {font-weight:650}
+#reports label {display:inline-grid;gap:3px;margin:5px;vertical-align:top;font-size:14px}
+#reports textarea {font:inherit;border:1px solid #b5c6c9;border-radius:5px;padding:6px;min-height:72px;max-width:100%}
+#reports label:has(input[type=checkbox]) {display:block}
+@media(max-width:950px){
+  #desk {grid-template-columns:1fr}
+  #rail button {display:inline-block;width:auto;margin-right:6px}
+  #rail h2,#recent {display:none}
+  main :is(aside,section) {height:auto}
+}
+#answer details:has(>svg) {overflow:auto}
+#answer svg g {cursor:pointer}
+#answer svg g:is(:hover,:focus) rect {fill:#d6efea}
+#answer svg>text {paint-order:stroke;stroke:white;stroke-width:5px;font-size:13px}

@@ -1,4 +1,4 @@
-"""Loopback-only, read-only inspection. Never load the cognitive kernel here."""
+"""Loopback-only, read-only inspection. Scientific readers load lazily."""
 import argparse
 from contextlib import closing
 from dataclasses import dataclass
@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from pathlib import Path
 import sqlite3
+import sys
 from urllib.parse import parse_qsl, urlsplit
 
 ASSETS = Path(__file__).parent
@@ -205,13 +206,73 @@ class Catalog:
                     truncated=truncated, hops=hops, partial=bool(cursor))
 
 
-def serve(catalog, port, *, stop=None):
+def serve(catalog, port, *, stop=None, science=Path(".e007/e011/verified"),
+          metrology=Path(".e007/e012/verified17"), receipt=None):
+    work = None
+
+    class LocalServer(HTTPServer):
+        def get_request(self):
+            sock, peer = super().get_request()
+            sock.settimeout(5)
+            return sock, peer
+
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
 
+        def local(self):
+            host = f"127.0.0.1:{self.server.server_port}"
+            return (self.headers.get_all("Host") == [host] and
+                    self.headers.get_all("Origin", ["http://" + host]) == ["http://" + host]
+                    and self.headers.get("Sec-Fetch-Site") in (None, "same-origin", "none"))
+
+        def do_POST(self):
+            nonlocal work
+            if (not self.local() or not self.headers.get("Origin") or
+                    self.headers.get("X-Workbench") != "1"):
+                self.send_error(403)
+                return
+            if self.path != "/work":
+                self.send_error(404)
+                return
+            if (self.headers.get_content_type() != "application/json" or
+                    self.headers.get("Transfer-Encoding") or
+                    len(self.headers.get_all("Content-Length", [])) != 1):
+                self.send_error(400)
+                return
+            size = self.headers["Content-Length"]
+            if not size.isascii() or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= 32768:
+                self.send_error(413)
+                return
+            try:
+                raw = self.rfile.read(int(size))
+                if len(raw) != int(size):
+                    raise ValueError("Truncated request")
+                request = json.loads(raw.decode("utf-8"))
+                if type(request) is not dict:
+                    raise ValueError("Expected request object")
+                if work is None:
+                    # The offline readers check dependency versions in the baseline profile.
+                    lib = ASSETS.parents[1] / ".venv/lib"
+                    if lib.is_dir() and str(lib) not in sys.path:
+                        sys.path.append(str(lib))
+                    from .workbench import Workbench, PROOF
+                    work = Workbench(science, metrology, receipt or PROOF)
+                response = work.query(request)
+                data = json.dumps(response, allow_nan=False).encode()
+                if len(data) > 256 * 1024:
+                    self.send_error(413, "Narrow this evidence request")
+                    return
+            except (ImportError, OSError, sqlite3.Error):
+                data = json.dumps(dict(error="Reader unavailable. Check registry paths, history and pinned .venv/lib dependencies.")).encode()
+            except (ValueError, KeyError, TypeError, IndexError, AttributeError, ArithmeticError, RecursionError) as exc:
+                message = str(exc) if type(exc) is ValueError and "/" not in str(exc) else ""
+                data = json.dumps(dict(error=message[:200] or "Check request fields, event and reader compatibility.")).encode()
+            self.reply(data, "application/json")
+
         def do_GET(self):
-            if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
+            if not self.local():
                 self.send_error(403)
                 return
             url = urlsplit(self.path)
@@ -229,16 +290,22 @@ def serve(catalog, port, *, stop=None):
                     self.send_error(413, "Incomplete page")
                     return
                 mime = "application/json"
-            elif url.path in ("/", "/app.js", "/style.css", "/layout.js", "/viewer.js", "/requests.js"):
+            elif url.path in ("/", "/app.js", "/style.css", "/layout.js", "/viewer.js", "/requests.js", "/work.js", "/work.css"):
                 name = url.path[1:] or "index.html"
                 data = (ASSETS / name).read_bytes()
-                mime = {"/": "text/html", "/style.css": "text/css"}.get(url.path, "text/javascript")
+                mime = {"/": "text/html", "/style.css": "text/css", "/work.css": "text/css"}.get(url.path, "text/javascript")
             else:
                 self.send_error(404)
                 return
+            self.reply(data, mime)
+
+        def reply(self, data, mime):
             self.send_response(200)
+            self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Type", mime + "; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            self.send_header("Referrer-Policy", "same-origin")
             self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
@@ -247,14 +314,20 @@ def serve(catalog, port, *, stop=None):
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
-    with HTTPServer(("127.0.0.1", port), Handler) as http:
+    with LocalServer(("127.0.0.1", port), Handler) as http:
         print(f"http://127.0.0.1:{http.server_port}/", flush=True)
-        if stop is None:
-            http.serve_forever()
-        else:
-            http.timeout = 0.2
-            while not stop.exists():
-                http.handle_request()
+        try:
+            if stop is None:
+                http.serve_forever()
+            else:
+                http.timeout = 0.2
+                while not stop.exists():
+                    http.handle_request()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            if work:
+                work.close()
 
 
 def main():
@@ -263,10 +336,14 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     for field, default in vars(Limits()).items():
         parser.add_argument("--" + field, type=int, default=default)
+    parser.add_argument("--science", type=Path, default=Path(".e007/e011/verified"))
+    parser.add_argument("--metrology", type=Path, default=Path(".e007/e012/verified17"))
+    parser.add_argument("--receipt")
     args = vars(parser.parse_args())
+    config = {key: args.pop(key) for key in ("science", "metrology", "receipt")}
     path = args.pop("index")
     port = args.pop("port")
-    serve(Catalog(path, Limits(**args)), port)
+    serve(Catalog(path, Limits(**args)), port, **config)
 
 
 if __name__ == "__main__":

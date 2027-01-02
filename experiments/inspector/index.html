@@ -1,9 +1,52 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CC · Knowledge inspector</title><link rel="stylesheet" href="/style.css"></head>
+<title>CC · Scientific Knowledge Workbench</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/work.css"></head>
 <body>
-<header><h1>CC / Knowledge inspector</h1><span id="limits"></span></header>
+<header><h1>CC / Scientific Knowledge Workbench</h1><span id="limits"></span></header>
+<nav id="tools" aria-label="Workbench">
+<button data-view="graph" aria-pressed="true">Ontology inspector</button>
+<button data-view="search">Knowledge Explorer</button>
+<button data-view="help">Scientific Console</button>
+<button data-view="measure">Measurements</button>
+<button data-view="why">Evidence and Justifications</button>
+<button data-view="coverage">Knowledge Coverage</button>
+</nav>
+<div id="desk" hidden>
+<div id="rail">
+<label>Registry scope<select id="epoch"><option value="">Active event</option></select></label>
+<div id="scope"></div>
+<button id="events">Event history</button>
+<button id="sources">Sources</button>
+<button id="rules">Measurement rules</button>
+<button id="boundary">Interpretation boundary</button>
+<h2>Recent commands</h2><div id="recent"></div>
+</div>
+<div id="sheet">
+<form id="prompt" autocomplete="off"><input id="command" spellcheck="false" maxlength="2048" aria-label="Scientific command" placeholder="search metre"><button>Run</button></form>
+<div id="examples"></div>
+<div id="lab" hidden>
+<h2>Private observations</h2>
+<p>Stored in this page until cleared or closed. Synthetic examples describe fictional events.</p>
+<div class="bar"><button id="demo">Load synthetic pair</button><button id="clear">Clear reports</button></div>
+<form id="reports" autocomplete="off">
+<p>Enter exact magnitudes as text. Use registry identifiers or case-sensitive symbols. Enter integer times in one clock scope. A blank is missing testimony. Supply [] only for an explicitly empty list. Do not enter access credentials.</p>
+<div class="bar"><label>Operation <select id="operation"><option value="evaluate">Evaluate evidence</option><option value="scale">Arithmetic only</option><option value="compare">Compare</option><option value="difference">Difference</option></select></label>
+<label>Target unit <input id="unit" required size="9"></label></div>
+<div id="inputs"></div>
+<fieldset id="model" hidden><legend>Difference · first minus second</legend>
+<button type="button" id="bind">Inspect first report scope</button><small id="scopeCode"></small>
+<label>Scope digest<input name="scope"></label><label>Model basis<input name="basis"></label>
+<label>Covariance in target²<input name="covariance"></label>
+<label>Sensitivities, comma separated<input name="sensitivities"></label>
+<label>Assumptions, one per line<textarea name="assumptions"></textarea></label>
+<label><input type="checkbox" name="complete"> I declare this budget complete</label>
+</fieldset>
+<button class="primary">Run measurement</button>
+</form></div>
+<div id="feedback" role="status"></div>
+<div id="answer"></div>
+</div></div>
 <main>
 <aside>
 <label>Source and release<select id="src"></select></label>
@@ -55,4 +98,4 @@
 <script src="/requests.js"></script>
 <script src="/layout.js"></script>
 <script src="/viewer.js"></script>
-<script src="/app.js"></script></body></html>
+<script src="/app.js"></script><script src="/work.js"></script></body></html>

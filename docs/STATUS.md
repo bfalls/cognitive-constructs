@@ -6,7 +6,7 @@ Authoritative operational entry point. **Objective** — investigate whether exp
 
 **Active milestone M-03 · In progress.** Verify scientific knowledge compiled for the finite kernel under [D-005](DECISIONS.md#d-005--foundational-world-model-research). The local lifecycle tangent is closed. Scientific work resumed with E-009.
 
-**Active task** — M-03 follow-up selection after [E-012](EXPERIMENTS.md#e-012-offline-results) passed its synthetic measurement scope under [D-010](DECISIONS.md#d-010--measurement-priority). E-011 remains the versioned conversion authority.
+**Active task** — M-03 follow-up selection after [E-012](EXPERIMENTS.md#e-012-offline-results) passed its synthetic measurement scope under [D-010](DECISIONS.md#d-010--measurement-priority). E-011 remains the versioned conversion authority. The [Scientific Knowledge Workbench](../experiments/inspector/README.md#workbench-walkthrough) is available for private review. The published measurement remains to be selected.
 
 ## Next action
 
@@ -35,6 +35,7 @@ M-01 through M-08 follow the [development sequence](ARCHITECTURE.md#development-
 
 | Completed tangent | Completion evidence and return point |
 | --- | --- |
+| Scientific Knowledge Workbench | The owner authorized this temporary extension after E-012 in the implementation request following *Knowledge Pipeline Review*. [Browser and reader checks](../experiments/inspector/README.md#workbench-checks) passed on the existing local releases. The workbench reads one event at a time and binds private reports to a verified parent and receipt. Restored M-03 follow-up selection at the original resume boundary. |
 | Documentation librarian | [Navigation](../README.md#documentation), [run records](EXPERIMENTS.md#register) and [operator workflow](KNOWLEDGE-OPERATIONS.md#normal-operation) organized in commit `3b45c2a`. Returned to lifecycle implementation. |
 | D-006 local lifecycle | [E-008](EXPERIMENTS.md#e-008-local-knowledge-lifecycle) met bounded local Silver replay, activation, rollback and recovery needs. The isolated trial restored both cores at event 3. [Fresh registries](KNOWLEDGE-OPERATIONS.md#activate-in-a-local-trial) start at event 0. Returned to M-03 with [E-009](../experiments/e009/README.md). |
 

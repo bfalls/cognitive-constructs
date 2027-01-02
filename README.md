@@ -67,6 +67,10 @@ From the repository root with Python 3.11+ run `python3 -B -m unittest discover 
 
 Follow the [isolated installation and replay guide](experiments/e007/README.md) for the pinned BFO and RO cores. This study uses RDFLib in a separate evaluation environment. The existing kernel tests and console still use only the standard library. See [results](docs/E-007.md#e-007-initial-scientific-ingestion) for the fragment and limitations.
 
+## Scientific Knowledge Workbench
+
+Start the local inspector with `pnpm inspector` or `npm run inspector`. The [twelve browser exercises](experiments/inspector/README.md#workbench-walkthrough) cover scientific vocabulary, conversion grants, private measurement review and historical refusals. [Registry selection and validation](experiments/inspector/README.md#reader-scope) explains the required local artifacts. The synthetic pair tests the measurement reader. The next scientific task is [a published worked measurement](docs/STATUS.md#next-action).
+
 ## Inspect E-007 locally
 
 Use the [workbench launch instructions](experiments/inspector/README.md#launch) to inspect a bounded neighborhood from real Silver data. Compare [source interpretations](docs/E-007.md#occurs-in-review), trace separately authorized deductions and examine [resource limits](docs/E-007.md#e-007-source-comparison-and-inspection). This local inspection index is disposable.
