@@ -6,11 +6,11 @@ Authoritative operational entry point. **Objective** — investigate whether exp
 
 **Active milestone M-03 · In progress.** Verify scientific knowledge compiled for the finite kernel under [D-005](DECISIONS.md#d-005--foundational-world-model-research). The local lifecycle tangent is closed. Scientific work resumed with E-009.
 
-**Active task** — M-03 follow-up selection after [E-012](EXPERIMENTS.md#e-012-offline-results) passed its synthetic measurement scope under [D-010](DECISIONS.md#d-010--measurement-priority). E-011 remains the versioned conversion authority. The [Scientific Knowledge Workbench](../experiments/inspector/README.md#workbench-walkthrough) is available for private review. The published measurement remains to be selected.
+**Active task** — M-03 reusable evidence-supported relationships under [D-011](DECISIONS.md#d-011--scientific-computational-relationships). [E-013](EXPERIMENTS.md#e-013-execution) reproduced the published rounding independently. The existing reader cannot propagate this three-input model.
 
 ## Next action
 
-**Proposed follow-up.** Locate one openly reusable worked measurement with a documented measurand, conditions, calibration, dependency chain and independently published uncertainty calculation. Check the [evidence gaps](OPEN-QUESTIONS.md#q-002--evidence-eligibility-and-acceptance) before selecting it. Check the register and write the next contract before evaluating it. No new experiment assigned.
+Write a prospective contract for a reusable linear uncertainty propagation control. Specify signed sensitivities, joint covariance evidence, completeness and refusal when dependence is unresolved. Require equivalence with the E-012 two-input control before considering implementation. Physical support for E-013 requires the underlying series and evidence for the covariance terms.
 
 **Resume boundary.** Use E-011 event 5 at `.e007/e011/verified` and the [E-012 reader](../experiments/knowledge/metrology/README.md) at `.e007/e012/verified17`. Keep reports private. Minute and hour work remains [deferred](#blockers-and-deferred-work).
 
@@ -24,8 +24,8 @@ M-01 through M-08 follow the [development sequence](ARCHITECTURE.md#development-
 | M-02 | Scope the Foundational World Model | Completed for the [initial vocabulary and admission boundary](E-007.md#sources-and-admission-boundary). [Scientific mappings](FOUNDATIONAL-WORLD-MODEL.md) remain provisional. |
 | M-03 | Acquire Bronze and verify Silver records | In progress. [E-007](E-007.md#e-007-initial-scientific-ingestion) completed bounded BFO and RO core builds and classification. [E-009](EXPERIMENTS.md#e-009-role-separated-units) completed role-separated Units Ontology classification. [E-010](EXPERIMENTS.md#e-010-first-local-run) completed automated review and exact conversion in the length fixture. [E-011](EXPERIMENTS.md#e-011-binding-and-final-registry) passed bounded persistence, revision and fresh-process reuse. [E-012](EXPERIMENTS.md#e-012-offline-results) passed bounded measurement and revision checks. |
 | M-04 | Evaluate persistent Gold and bounded retrieval | Pending verified records and [reference equivalence](STORAGE-ARCHITECTURE.md#storage-boundary-and-equivalence). |
-| M-05 | Integrate scientific reasoning | Pending [counterexample and revision checks](OPEN-QUESTIONS.md#q-012--scientific-compilation-and-reuse) including incomplete searches. |
-| M-06 | Evaluate active acquisition and task reasoning | Pending [retention and plan verification](ACTIVE-KNOWLEDGE-ACQUISITION.md). |
+| M-05 | Integrate scientific reasoning and evaluate [dynamic path discovery and composition](ARCHITECTURE.md#computational-paths) | Pending [counterexample and revision checks](OPEN-QUESTIONS.md#q-012--scientific-compilation-and-reuse) including incomplete searches. |
+| M-06 | Evaluate active acquisition, task reasoning and autonomous prerequisite investigation | Pending [retention and plan verification](ACTIVE-KNOWLEDGE-ACQUISITION.md). |
 | M-07 | Ground natural language interaction | Pending [task and explanation interfaces](ARCHITECTURE.md#development-sequence). |
 | M-08 | Investigate autonomous software engineering | Pending independent evaluation and transfer. [E-006](OPEN-QUESTIONS.md#q-009--software-engineering-milestone-and-domain-independence) remains provisional. |
 

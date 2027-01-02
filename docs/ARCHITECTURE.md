@@ -252,3 +252,7 @@ The long-term architecture should not require an LLM to perform inference or pro
 | Language interface | Map language to semantic representations and semantic results back to language. |
 
 The [first executable slice](COGNITIVE-KERNEL.md#first-executable-slice) uses standard-library Python and finite ground rules for bounded experiments. Production storage and verification remain open. A graph is a candidate representation, not necessarily a complete solution for every kind of knowledge.
+
+## Computational paths
+
+[Accepted milestone direction](DECISIONS.md#d-011--scientific-computational-relationships). M-03 establishes what each relationship permits, from which evidence and under which conditions. M-05 must evaluate whether the system can discover and compose such relationships at query time. The concrete future acceptance case is to convert **1 light-year to miles** by finding and justifying intermediate relationships without unit-specific application code. Require a trace for each step and a refusal when a required premise is unavailable. M-06 evaluates [investigation of missing prerequisites](ACTIVE-KNOWLEDGE-ACQUISITION.md#computational-prerequisites). This case remains unimplemented.

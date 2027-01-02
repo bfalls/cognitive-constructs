@@ -136,3 +136,7 @@ The proof examples are finite controls. The tool performs no general OWL consist
 ## E-007 initial ingestion and evaluation
 
 See the [study design and scale gates](E-007.md#e-007-initial-ingestion-and-evaluation).
+
+## Reusable computational relationships
+
+For [M-03](DECISIONS.md#d-011--scientific-computational-relationships), distinguish a reported equation from permission to apply it. Record input roles, output quantity, evidence, dependencies and applicability. [E-013](EXPERIMENTS.md#e-013-optical-flat-calibration) tests this distinction for experimental scatter and propagated uncertainty.

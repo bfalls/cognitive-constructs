@@ -72,3 +72,7 @@ Promotion requires a new evaluation of scope, origin, independent grounds, expec
 
 For [E-006](EXPERIMENTS.md#e-006--software-engineering-as-a-learning-domain), compare a minimal change with broader refactoring and added dependencies. Require each edit to serve a requirement or verified prerequisite. Record environment, compiler version, source revision, diagnostics, execution traces, assertions, coverage and failures. A compilation failure can expose a missing prerequisite. A passing test licenses only the tested behavior. Isolate the suspected cause by a controlled change, recheck regressions and test the resulting rule on an unseen task against an answer-only patch and no-retention control. Measure unnecessary edits, harmful side effects, corrected predictions and transfer. Retain the justified condition and its limits rather than every implementation detail.
 
+
+## Computational prerequisites
+
+Under [D-011](DECISIONS.md#d-011--scientific-computational-relationships), evaluate M-06 by withholding a prerequisite from the [path case](ARCHITECTURE.md#computational-paths). Can the system independently identify the gap, investigate a permissible source, test applicability and return evidence for review or leave the calculation unresolved? This is a future evaluation.

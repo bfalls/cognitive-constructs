@@ -66,3 +66,7 @@ Record accepted choices that affect future research or implementation, with enou
 **Accepted direction.** The owner moved M-03 to measurements, precision and uncertainty. [E-012](EXPERIMENTS.md#e-012-measurements-precision-and-uncertainty) builds on the [E-011 research release](EXPERIMENTS.md#e-011-binding-and-final-registry) under D-003, D-006 and D-009. The [minute and hour extension](STATUS.md#blockers-and-deferred-work) is deferred with its earlier resume step. Measurement evaluation can proceed independently.
 
 **Basis.** [Knowledge Pipeline Review](https://chatgpt.com/c/6b3725f5-031c-83e8-84ba-253b528c673d) and the current owner instruction authorize bounded implementation and automated evaluation. Specific metrology interpretations remain subject to evidence.
+
+## D-011 — Scientific computational relationships
+
+**Accepted by owner in the post-workbench M-03 instruction.** M-03 should establish reusable, evidence-supported scientific computational relationships. M-05 should evaluate dynamic discovery and composition of computational paths. M-06 should evaluate autonomous investigation of missing computational prerequisites. This extends D-009 and D-010 without changing milestone order. The [future acceptance case](ARCHITECTURE.md#computational-paths) tests transfer beyond direct lookup.
